@@ -1,0 +1,35 @@
+name: Lấy chap và bìa
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Phần cần chạy (mega,drive,covers)"
+        default: "mega,drive,covers"
+  push:
+    branches: [main]
+    paths: ['tools/**', '.github/workflows/scrape.yml']
+permissions:
+  contents: write
+concurrency: scrape
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save --no-package-lock megajs@1
+      - run: node tools/scrape.mjs
+        env:
+          ONLY: ${{ github.event.inputs.only || 'mega,drive,covers' }}
+      - name: Lưu kết quả
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data covers
+          git diff --cached --quiet && exit 0
+          git commit -m "Cập nhật danh sách chap và bìa"
+          git pull --rebase
+          git push
