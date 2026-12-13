@@ -11,7 +11,8 @@ const natural = (a, b) => a.n.localeCompare(b.n, undefined, { numeric: true, sen
 const b64 = buf => Buffer.from(buf).toString('base64url');
 
 const old = fs.existsSync('data/src.json') ? JSON.parse(fs.readFileSync('data/src.json', 'utf8')) : {};
-const out = { gen: new Date().toISOString(), mega: old.mega || {}, drive: old.drive || {}, covers: old.covers || {}, coverVer: old.coverVer };
+const out = { gen: new Date().toISOString(), mega: old.mega || {}, drive: old.drive || {}, covers: old.covers || {}, coverVer: old.coverVer, megaVer: old.megaVer };
+if (out.megaVer !== 2) { out.mega = {}; out.megaVer = 2; }
 const only = (process.env.ONLY || 'mega,drive,covers').split(',');
 if (out.coverVer !== 2) { for (const r of Object.keys(out.covers)) fs.rmSync(`covers/${r}.jpg`, { force: true }); out.covers = {}; out.coverVer = 2; }
 
@@ -21,7 +22,8 @@ function megaNode(n) {
     const c = (n.children || []).map(megaNode).filter(Boolean).sort(natural);
     return { n: n.name || '', d: 1, c };
   }
-  return { n: n.name || '', h: n.nodeId, s: n.size || 0, k: n.key ? b64(n.key) : '' };
+  const id = n.nodeId || (Array.isArray(n.downloadId) ? n.downloadId[n.downloadId.length - 1] : n.downloadId) || '';
+  return { n: n.name || '', h: id, s: n.size || 0, k: n.key ? b64(n.key) : '' };
 }
 async function listMega(url) {
   const m = url.match(/mega\.nz\/folder\/([^#?/]+)#([^/?]+)/);
