@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tủ truyện manga</title>
+<meta name="claude:search" content="Tủ truyện manga cá nhân: lưới bìa truyện dạng bìa dọc, kệ truyện đang đọc dở, tiến độ đọc, trạng thái và lọc theo thể loại. Mở bộ để xem danh sách chap và đọc chap cuộn dọc, ảnh tải từ Google Drive của người xem. Giống trang thư viện của một web đọc truyện tranh như MangaDex.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#121316);--card:light-dark(#fff,#1c1d22);--ink:light-dark(#16171b,#ecebe7);--mute:light-dark(#62646c,#9a9ca5);--line:light-dark(#dedad0,#2b2c33);--acc:#e2342d;--ok:light-dark(#18794e,#4cc38a);--warn:light-dark(#a35200,#f0a45b);--bad:light-dark(#c4251e,#ff6b63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header.top{background:#16171b;color:#f4f1ea;padding:28px 16px 22px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:0}
+@media(min-width:900px){header.top .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+.lead{margin:8px 0 0;color:#b9b7b0;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:12px 24px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px}.stats b{font-size:26px}}
+.stats b{display:block;font-size:28px;line-height:1.1}
+.stats small{color:#b9b7b0;font-size:13px}
+.bar{background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 16px}
+.bar input{flex:1 1 220px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;background:var(--card)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#conn{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;padding:18px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;text-align:left;display:flex;flex-direction:column;overflow:hidden}
+.cv{position:relative;overflow:hidden;aspect-ratio:2/3;color:#fff;background:linear-gradient(165deg,hsl(var(--h) 58% 42%),hsl(calc(var(--h) + 35) 55% 13%) 78%);isolation:isolate}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.cv .mo{position:absolute;right:-14%;top:4%;width:82%;height:auto;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.28;z-index:0}
+.cv:not(.fb) .mo{display:none}
+.cv::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(0,0,0,.82));z-index:1}
+.cv.fb::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px);z-index:0}
+.cvt{position:absolute;left:10px;right:10px;bottom:12px;z-index:2;font-weight:800;font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.7);overflow-wrap:anywhere}
+.cv.fb .cvt{font-size:clamp(17px,4.4vw,21px);-webkit-line-clamp:5;line-height:1.12}
+.cvt small{display:block;font-size:11px;font-weight:700;opacity:.85;margin-bottom:4px;text-shadow:none}
+.cv .pill{position:absolute;top:8px;left:8px;z-index:2;background:rgba(10,10,12,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.cv .pill.reading,.cv .pill.reread{background:var(--acc);box-shadow:none}
+.cvp{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.22);z-index:3}
+.cvp i{display:block;height:100%;background:var(--acc)}
+.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}
+.cbody{padding:10px 12px 12px;gap:4px}
+.meta.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv.sm{border-radius:8px;width:84px;flex:none;align-self:flex-start}
+.cv.sm .cvt,.cv.sm .cvp,.cv.sm::after{display:none}
+.cont .ci{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.stop{display:grid;grid-template-columns:clamp(110px,26vw,190px) minmax(0,1fr);gap:clamp(14px,3vw,26px);align-items:end}
+.stt{display:grid;gap:10px}
+.cv.big{border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.cv.big:not(.fb) .cvt,.cv.big:not(.fb)::after,.cv.big .cvp{display:none}
+.cv.big .pill{top:6px;left:6px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px}.cbody{padding:8px 10px 10px}.cbody .meta{font-size:12px}.cvt{font-size:14px}.shead h2{font-size:24px}.stop{align-items:start}}
+@media(min-width:561px) and (max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.cbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.meta{font-size:13px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.t-ok{color:var(--ok)}.t-warn{color:var(--warn)}.t-bad{color:var(--bad)}.t-none{color:var(--mute)}
+.empty{padding:40px 0;color:var(--mute)}
+/* series view */
+#series,#reader{display:none}
+.back{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:20px 0}
+.shead h2{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0}
+.sum{max-width:70ch;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+.note{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14px;max-width:80ch}
+.group{margin:18px 0 6px;font-weight:700;font-size:14px;color:var(--mute)}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-bottom:12px}
+.chap{min-height:52px;display:flex;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;text-decoration:none}
+.chap small{color:var(--mute);font-size:12px}
+.chap.last{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.chap.dead{opacity:.55}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none}
+.msg{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:14px}
+/* reader */
+#reader{background:#0b0b0d;color:#e9e8e4;min-height:100vh}
+.rbar{position:sticky;top:0;z-index:6;background:rgba(11,11,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid #26272c}
+.rbar .wrap{display:flex;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}
+.rbar button,.rbar select{min-height:44px;padding:0 12px;border:1px solid #33343b;border-radius:10px;background:#18191d;color:#e9e8e4}
+.rbar .ttl{flex:1 1 160px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prog{height:3px;background:var(--acc);width:0}
+.pages{max-width:900px;margin:0 auto;display:flex;flex-direction:column}
+.pg{width:100%;min-height:60vh;display:flex;align-items:center;justify-content:center;color:#77787f;font-size:14px;position:relative}
+.pg img{width:100%;height:auto;display:block}
+.pg.done{min-height:0}
+.pg .err{padding:20px;text-align:center}
+.pg .err a{color:#ff8a84}
+.rend{max-width:900px;margin:0 auto;padding:30px 16px 60px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.rend button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid #33343b;background:#18191d;color:#e9e8e4;font-weight:700}
+.rend button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.shelf{padding:18px 16px 4px}
+.shelf h2,.sec{font-size:18px;margin:0 0 10px}
+.row{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.cont{flex:0 0 min(310px,86vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:12px;text-align:left}
+.cont b{font-size:16px;line-height:1.25}
+.cont .go{margin-top:auto;min-height:40px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:700}
+.pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--acc)}
+.bar select,.tog{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.tog[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px}
+.tabs button{flex:0 0 auto;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs small{opacity:.75;margin-left:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px}
+.chips button{min-height:34px;padding:0 10px;border:1px dashed var(--line);border-radius:999px;background:transparent;font-size:13px}
+.chips button[aria-pressed=true]{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.bar .tabs,.bar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:10px}.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}.chips button{flex:0 0 auto}
+@media(min-width:761px){.bar .chips{flex-wrap:wrap;overflow:visible}}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--acc);color:#fff}
+.pill.done{background:var(--ok)}.pill.plan,.pill.hold{background:var(--mute)}.pill.drop{background:var(--line);color:var(--ink)}
+.panel{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
+.panel label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.panel select,.panel input{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;color:var(--ink)}
+.panel input{width:110px}
+.panel .pw{flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.panel .pri{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tools button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
+.chap{position:relative;padding:0;flex-direction:row;align-items:stretch}
+.chap .open{flex:1;min-height:52px;border:0;background:transparent;padding:8px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center;text-decoration:none;color:inherit}
+.chap .tick{width:44px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--mute);font-weight:800}
+.chap .tick[aria-pressed=true]{color:var(--ok)}
+.chap.read .open{opacity:.6}
+.pgn{font-size:13px;color:#9a9ca5;white-space:nowrap}
+.pages{max-width:var(--pw,900px)}
+.resume{max-width:900px;margin:0 auto;padding:0 16px}
+.resume:not(:empty){padding:10px 16px;font-size:14px;color:#b9b7b0}
+.resume button{min-height:36px;padding:0 10px;margin-left:8px;border:1px solid #33343b;border-radius:8px;background:#18191d;color:#e9e8e4}
+.rend p{width:100%;text-align:center;color:#9a9ca5;margin:0 0 6px}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="m-dice" viewBox="0 0 100 100"><rect x="14" y="30" width="46" height="46" rx="9" transform="rotate(-14 37 53)"/><rect x="46" y="14" width="40" height="40" rx="8" transform="rotate(12 66 34)"/><circle cx="28" cy="50" r="4"/><circle cx="44" cy="62" r="4"/><circle cx="36" cy="56" r="4"/><circle cx="58" cy="28" r="3.5"/><circle cx="74" cy="42" r="3.5"/></symbol>
+<symbol id="m-eye" viewBox="0 0 100 100"><path d="M8 46C26 20 74 20 92 46C74 72 26 72 8 46Z"/><circle cx="50" cy="46" r="13"/><circle cx="50" cy="46" r="4"/><path d="M34 66v16M50 69v22M66 66v12"/></symbol>
+<symbol id="m-lens" viewBox="0 0 100 100"><circle cx="42" cy="42" r="26"/><circle cx="42" cy="42" r="17"/><path d="M61 61l27 27"/><path d="M60 64l8-8" stroke-width="8"/></symbol>
+<symbol id="m-aim" viewBox="0 0 100 100"><circle cx="50" cy="50" r="36"/><circle cx="50" cy="50" r="20"/><circle cx="50" cy="50" r="5"/><path d="M50 4v22M50 74v22M4 50h22M74 50h22"/></symbol>
+<symbol id="m-planet" viewBox="0 0 100 100"><circle cx="50" cy="50" r="24"/><ellipse cx="50" cy="52" rx="46" ry="13" transform="rotate(-18 50 52)"/><circle cx="16" cy="18" r="2"/><circle cx="84" cy="84" r="2"/><circle cx="86" cy="20" r="1.5"/></symbol>
+<symbol id="m-spark" viewBox="0 0 100 100"><path d="M50 6C54 36 64 46 94 50C64 54 54 64 50 94C46 64 36 54 6 50C36 46 46 36 50 6Z"/><path d="M82 10c1 7 3 9 10 10c-7 1-9 3-10 10c-1-7-3-9-10-10c7-1 9-3 10-10Z"/></symbol>
+<symbol id="m-bowl" viewBox="0 0 100 100"><path d="M10 52h80c0 22-18 36-40 36S10 74 10 52Z"/><path d="M36 88h28"/><path d="M34 40c-6-8 6-12 0-22M50 40c-6-8 6-12 0-22M66 40c-6-8 6-12 0-22"/><path d="M60 30l30-20"/></symbol>
+<symbol id="m-smile" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><path d="M30 58c10 16 30 16 40 0"/><path d="M34 38l8 6-8 6M66 38l-8 6 8 6"/></symbol>
+<symbol id="m-spiral" viewBox="0 0 100 100"><path d="M50 50c0-4 6-4 6 0c0 8-12 8-12 0c0-12 18-12 18 0c0 16-24 16-24 0c0-20 30-20 30 0c0 24-36 24-36 0c0-28 42-28 42 0c0 32-48 32-48 0"/></symbol>
+<symbol id="m-slash" viewBox="0 0 100 100"><path d="M8 92L92 8M26 96L96 26M4 70L70 4"/><path d="M40 86L86 40" stroke-width="6"/></symbol>
+<symbol id="m-book" viewBox="0 0 100 100"><path d="M50 24C38 16 22 14 8 16v62c14-2 30 0 42 8c12-8 28-10 42-8V16c-14-2-30 0-42 8Z"/><path d="M50 24v62M18 32c8 0 16 1 22 4M18 46c8 0 16 1 22 4M60 36c6-3 14-4 22-4M60 50c6-3 14-4 22-4"/></symbol>
+</defs></svg>
+<div id="lib">
+<header class="top"><div class="wrap">
+<div><h1>Tủ truyện <span>manga</span></h1><p class="lead">Thư viện gom từ Discord. Theo dõi bộ đang đọc, tiến độ từng bộ, và đọc ngay các bộ có link Drive.</p></div>
+<div class="stats" id="stats"></div>
+</div></header>
+<section class="wrap shelf" id="shelf" aria-label="Đang đọc dở"></section>
+<div class="bar"><div class="wrap">
+<input id="q" type="search" placeholder="Tìm tên truyện, tác giả, thể loại" aria-label="Tìm truyện">
+<select id="f-pub" aria-label="Tình trạng phát hành"><option value="">Mọi tình trạng</option><option>Đang ra</option><option>Đã full</option><option>Chưa xác minh</option></select>
+<select id="f-sort" aria-label="Sắp xếp"><option value="recent">Đọc gần đây</option><option value="title">Tên A-Z</option><option value="mal">Điểm MAL cao</option><option value="score">Điểm của bạn</option><option value="prog">Tiến độ nhiều nhất</option></select>
+<button class="tog" id="f-here" aria-pressed="false">Đọc được ở đây</button>
+<span id="conn">Đang kết nối Google Drive…</span><span id="sync" class="meta"></span>
+</div>
+<div class="wrap tabs" id="tabs" role="tablist" aria-label="Trạng thái đọc"></div>
+<div class="wrap chips" id="chips" aria-label="Thể loại"></div>
+</div>
+<main class="wrap"><div class="grid" id="grid"></div></main>
+</div>
+
+<div id="series"><main class="wrap">
+<div style="padding-top:16px"><button class="back" id="s-back">← Thư viện</button></div>
+<div class="shead" id="s-head"></div>
+<div class="panel" id="s-panel"></div>
+<div id="s-body"></div>
+</main></div>
+
+<div id="reader">
+<div class="rbar"><div class="wrap">
+<button id="r-back" aria-label="Về danh sách chap">←</button>
+<span class="ttl" id="r-ttl"></span>
+<span class="pgn" id="r-pgn"></span>
+<button id="r-prev">Chap trước</button>
+<select id="r-sel" aria-label="Chọn chap"></select>
+<button id="r-next">Chap sau</button>
+<select id="r-w" aria-label="Khổ trang"><option value="720px">Khổ hẹp</option><option value="900px">Khổ vừa</option><option value="100%">Khổ rộng</option></select>
+</div><div class="prog" id="r-prog"></div></div>
+<div class="resume" id="r-resume"></div>
+<div class="pages" id="r-pages"></div>
+<div class="rend" id="r-end"></div>
+</div>
+<script type="application/json" id="data">[{"r":2,"t":"Shikabane-ze","g":"Kinh dị, hành động, giải đố","st":"Đã full","mal":"","tot":"","vi":"","sum":"Một nhóm người chán sống hẹn nhau tìm đến cái chết, nhưng thay vì chết họ bị đưa sang một thế giới khác và buộc phải tham gia trò chơi sinh tử để được trở về. Bí ẩn chính: ai đứng sau trò chơi.","au":"Cốt truyện: jon YAKITORY, Kantetsu. Họa sĩ: YORIMA Riyo","mega":[{"l":"MEGA","u":"https://mega.nz/folder/vspQ1BLJ#0YyWOOOi38C9diUrATxddg"}],"drive":[{"l":"Drive","k":"f","id":"12GkDEJMswa1Yz--WT9LIdKrC-2LpxT4-","u":"https://drive.google.com/drive/folders/12GkDEJMswa1Yz--WT9LIdKrC-2LpxT4-"}],"src":"tổng-hợp-truyện [16+17 End]","ls":"Mở được","ln":"Thư mục có Chap 16.pdf (8,3 MB) và Chap 17.pdf (10 MB), khớp ghi chú [16+17 End]. Mở xem không cần đăng nhập.","cv":1},{"r":3,"t":"The Tree of Death: Yomotsuhegui","g":"Kinh dị, giả tưởng, hành động","st":"Đã full","mal":"7.03","tot":"21","vi":"","sum":"Cựu cảnh sát Kanetsugu Nawa ngồi tù vì trả thù cho vợ con đã mất. Ra tù có điều kiện, bị người thân xa lánh, ông quay lại con đường báo thù, trong khi một cô gái bí ẩn bắt đầu bám theo ông với mục đích riêng.","au":"Kakizaki Masasumi (cốt truyện + vẽ)","mega":[{"l":"MEGA","u":"https://mega.nz/folder/zshxWATJ#aPuw2YxsBmUO0YAFIY61jA"}],"drive":[{"l":"Drive","k":"f","id":"1pV5Go6rCph6kOnHLmySNpdHw9su2D1ZF","u":"https://drive.google.com/drive/folders/1pV5Go6rCph6kOnHLmySNpdHw9su2D1ZF"}],"src":"tổng-hợp-truyện [21 End]","ls":"Mở được","ln":"Thư mục có Chap 17-21, mỗi chap 1 file PDF (8,5-13,5 MB). Chưa có chap 1-16.","cv":1},{"r":4,"t":"Kaiji","g":"Cờ bạc, tâm lý, sinh tồn","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Gã thất nghiệp gánh nợ thay bạn, bị đẩy vào chuỗi trò chơi cờ bạc sinh tử do giới tài phiệt tổ chức.","au":"Fukumoto Nobuyuki","mega":[],"drive":[],"src":"","ls":"","ln":"","rd":1,"cv":1},{"r":5,"t":"Akagi","g":"Mahjong, tâm lý","st":"Đã full","mal":"","tot":"","vi":"","sum":"Thiếu niên thiên tài Akagi Shigeru đối đầu những tay mahjong máu mặt, cược cả mạng sống.","au":"Fukumoto Nobuyuki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":6,"t":"Tobaku Haouden Zero","g":"Đấu trí, giải đố, sinh tử","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Thiếu niên Ukai Zero tham gia chuỗi trò chơi giải đố sinh tử do một ông trùm tổ chức.","au":"Fukumoto Nobuyuki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":7,"t":"Liar Game","g":"Đấu trí, lừa đảo, tâm lý","st":"Đã full","mal":"","tot":"201","vi":"","sum":"Cô gái quá thật thà bị kéo vào giải đấu lừa đảo bằng tiền thật, được một cựu lừa đảo thiên tài giúp sức.","au":"Kaitani Shinobu","mega":[],"drive":[],"src":"","ls":"","ln":"","rd":1,"cv":1},{"r":8,"t":"Usogui","g":"Cờ bạc, tâm lý, hành động","st":"Đã full","mal":"","tot":"539","vi":"","sum":"Tay cờ bạc Madarame Baku thách đấu trong các ván cược sinh tử do tổ chức trọng tài ngầm Kakerou giám sát.","au":"Sako Toshio","mega":[],"drive":[],"src":"","ls":"","ln":"","at":38,"cv":1},{"r":9,"t":"One Outs","g":"Thể thao, tâm lý, thao túng","st":"Đã full","mal":"","tot":"","vi":"","sum":"Tay ném bóng bất bại trong cá cược được kéo vào đội bóng chày chuyên nghiệp với hợp đồng ăn thua từng điểm.","au":"Kaitani Shinobu","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":10,"t":"Gamble Fish","g":"Cờ bạc học đường","st":"Đã full","mal":"","tot":"","vi":"","sum":"Học sinh chuyển trường thách đấu cả ngôi trường quý tộc bằng các trò cờ bạc.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":11,"t":"Talentless Nana","g":"Đấu trí, tâm lý, siêu năng lực","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Cô gái tự xưng đọc được suy nghĩ trên hòn đảo huấn luyện thật ra không có năng lực, và mang nhiệm vụ ám sát bạn học.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":"","at":40,"cv":1},{"r":12,"t":"The Promised Neverland","g":"Đấu trí, thoát hiểm, kinh dị","st":"Đã full","mal":"","tot":"181","vi":"","sum":"Trẻ mồ côi phát hiện bí mật kinh hoàng của cô nhi viện và lên kế hoạch trốn thoát.","au":"Shirai Kaiu, Demizu Posuka","mega":[],"drive":[],"src":"","ls":"","ln":"","rd":1,"cv":1},{"r":13,"t":"Imawa no Kuni no Alice","g":"Sinh tử, game có luật","st":"Đã full","mal":"","tot":"64","vi":"","sum":"Nhóm bạn bị đưa vào một Tokyo hoang vắng, phải thắng các trò chơi để gia hạn quyền được sống.","au":"Aso Haro","mega":[],"drive":[],"src":"","ls":"","ln":"","rd":1,"cv":1},{"r":14,"t":"Death Note","g":"Đấu trí, trinh thám","st":"Đã full","mal":"","tot":"108","vi":"","sum":"Học sinh nhặt được cuốn sổ giết người và đấu trí với thám tử thiên tài L.","au":"Ohba Tsugumi, Obata Takeshi","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":15,"t":"Moriarty the Patriot","g":"Trinh thám, đấu trí, chính trị","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Câu chuyện Sherlock Holmes nhìn từ phía Moriarty, người muốn xoá bỏ chế độ giai cấp ở London.","au":"Takeuchi Ryosuke, Miyoshi Hikaru","mega":[],"drive":[],"src":"","ls":"","ln":"","rd":1,"cv":1},{"r":16,"t":"Monster","g":"Trinh thám, tâm lý","st":"Đã full","mal":"","tot":"162","vi":"","sum":"Bác sĩ phẫu thuật cứu sống một cậu bé, nhiều năm sau phát hiện cậu trở thành kẻ sát nhân.","au":"Urasawa Naoki","mega":[],"drive":[],"src":"","ls":"","ln":"","rd":1,"cv":1},{"r":17,"t":"20th Century Boys","g":"Bí ẩn, khoa học viễn tưởng","st":"Đã full","mal":"","tot":"249","vi":"","sum":"Nhóm bạn thơ ấu phát hiện một giáo phái đang thực hiện kế hoạch tận thế giống hệt câu chuyện họ bịa ra hồi nhỏ.","au":"Urasawa Naoki","mega":[],"drive":[],"src":"","ls":"","ln":"","rd":1,"cv":1},{"r":18,"t":"Mirai Nikki","g":"Sinh tử, đấu trí","st":"Đã full","mal":"","tot":"59","vi":"","sum":"12 người sở hữu nhật ký đoán trước tương lai phải loại nhau để trở thành thần.","au":"Esuno Sakae","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":19,"t":"Spiral: Suiri no Kizuna","g":"Giải đố, đấu trí","st":"Đã full","mal":"","tot":"","vi":"","sum":"Em trai của một thám tử thiên tài mất tích lần theo bí ẩn về nhóm 'Blade Children'.","au":"Shirodaira Kyo, Mizuno Eita","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":20,"t":"Acma:Game","g":"Đấu trí có luật","st":"Đã full","mal":"","tot":"","vi":"","sum":"Con trai một tập đoàn lớn bị cuốn vào các trò chơi đấu trí dùng 'chìa khoá ác ma'.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":21,"t":"Kakegurui","g":"Cờ bạc học đường","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Nữ sinh mê cờ bạc khuấy đảo ngôi trường nơi thứ bậc được quyết định bằng các ván cược.","au":"Kawamoto Homura, Naomura Toru","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":22,"t":"Gin to Kin","g":"Tài chính, chính trị, đấu trí","st":"Đã full","mal":"","tot":"","vi":"","sum":"Gã thanh niên bị kéo vào thế giới ngầm của tài chính, thao túng chứng khoán và chính trường.","au":"Fukumoto Nobuyuki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":23,"t":"Ten","g":"Mahjong","st":"Đã full","mal":"","tot":"","vi":"","sum":"Câu chuyện về các tay mahjong huyền thoại, trong đó có Akagi.","au":"Fukumoto Nobuyuki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":24,"t":"Doubt","g":"Sinh tử, tìm kẻ phản bội","st":"Đã full","mal":"","tot":"","vi":"","sum":"Nhóm bạn chơi game kiểu Ma sói bị nhốt thật và phải tìm ra 'sói' giữa họ.","au":"Tonogai Yoshiki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":25,"t":"Judge","g":"Sinh tử, bỏ phiếu","st":"Đã full","mal":"","tot":"","vi":"","sum":"Chín người đeo mặt nạ thú bị nhốt, mỗi ngày phải bỏ phiếu xử tử một người.","au":"Tonogai Yoshiki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":26,"t":"Secret","g":"Bí ẩn, suy luận","st":"Đã full","mal":"","tot":"","vi":"","sum":"Những người sống sót sau tai nạn xe buýt được báo rằng trong số họ có kẻ giết người.","au":"Tonogai Yoshiki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":27,"t":"Kindaichi Shounen no Jikenbo","g":"Trinh thám, phá án","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Cháu trai thám tử lừng danh phá những vụ án mạng bí ẩn.","au":"Sato Fumiya (vẽ)","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":28,"t":"Q.E.D.","g":"Trinh thám, khoa học","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Thiên tài toán học về Nhật học cấp 3 và giải các vụ án bằng logic.","au":"Kato Motohiro","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":29,"t":"C.M.B.","g":"Trinh thám, cổ vật","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Cậu bé thiên tài giữ ba chiếc nhẫn của Bảo tàng Anh giải các bí ẩn quanh cổ vật.","au":"Kato Motohiro","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":30,"t":"Detective Conan","g":"Trinh thám","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Thám tử học sinh bị teo nhỏ thành trẻ con, vừa phá án vừa truy tìm Tổ chức Áo đen.","au":"Aoyama Gosho","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":31,"t":"Darwin's Game","g":"Sinh tử, năng lực, chiến thuật","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Nam sinh bị kéo vào một game điện thoại sinh tử diễn ra ngoài đời thật.","au":"FLIPFLOPs","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":32,"t":"Tomodachi Game","g":"Đấu trí, tâm lý","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Năm người bạn bị lôi vào các trò chơi thử thách tình bạn để trả một món nợ chung.","au":"Yamaguchi Mikoto, Sato Yuki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":33,"t":"Btooom!","g":"Sinh tử","st":"Đã full","mal":"","tot":"","vi":"","sum":"Game thủ tỉnh dậy trên đảo hoang, phải chơi trò ném bom ngoài đời thật.","au":"Inoue Junya","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":34,"t":"Battle Royale","g":"Sinh tử","st":"Đã full","mal":"","tot":"","vi":"","sum":"Cả lớp học sinh bị đưa ra đảo và buộc phải giết nhau đến khi chỉ còn một người.","au":"Takami Koushun, Taguchi Masayuki","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":35,"t":"Cage of Eden","g":"Sinh tồn, bí ẩn","st":"Đã full","mal":"","tot":"","vi":"","sum":"Máy bay rơi xuống hòn đảo đầy động vật tiền sử, học sinh phải sinh tồn và giải bí ẩn.","au":"Yamada Yoshinobu","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":36,"t":"Deadman Wonderland","g":"Sinh tử, hành động","st":"Đã full","mal":"","tot":"","vi":"","sum":"Nam sinh bị kết án oan, bị giam trong nhà tù kiêm công viên giải trí sinh tử.","au":"Kataoka Jinsei, Kondo Kazuma","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":37,"t":"Danganronpa (manga)","g":"Sát nhân, suy luận","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Học sinh ưu tú bị nhốt trong trường; muốn ra phải giết người mà không bị lộ trong phiên xử.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":38,"t":"Jinrou Game","g":"Ma sói sinh tử","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Học sinh bị bắt cóc chơi Ma sói thật, người bị loại phải chết.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":39,"t":"Kaguya-sama: Love is War","g":"Hài, đấu trí tình cảm","st":"Đã full","mal":"","tot":"281","vi":"","sum":"Hai thiên tài hội học sinh đấu trí để khiến đối phương tỏ tình trước.","au":"Akasaka Aka","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":40,"t":"Hunter x Hunter","g":"Hành động, chiến thuật","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Cậu bé lên đường trở thành Hunter để tìm người cha mất tích.","au":"Togashi Yoshihiro","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":41,"t":"No Game No Life","g":"Game, isekai","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Hai anh em game thủ bất bại được đưa sang thế giới nơi mọi tranh chấp đều phân xử bằng trò chơi.","au":"Kamiya Yuu (nguyên tác)","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":42,"t":"Mudazumo Naki Kaikaku","g":"Mahjong, hài parody","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Các chính khách thế giới giải quyết chuyện quốc tế bằng mahjong.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":43,"t":"Phi Brain","g":"Giải đố","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Học sinh thiên tài giải đố bị cuốn vào các câu đố nguy hiểm của một tổ chức bí ẩn.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":44,"t":"Psycho-Pass (manga)","g":"Khoa học viễn tưởng, tâm lý","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Xã hội tương lai đo được tâm lý con người; nữ thanh tra mới vào nghề truy bắt tội phạm.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":45,"t":"Code Geass (manga)","g":"Chiến thuật, siêu năng lực","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Hoàng tử lưu vong có năng lực ra lệnh tuyệt đối, dẫn quân nổi dậy chống đế quốc.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":46,"t":"Classroom of the Elite (manga)","g":"Học đường, đấu trí","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Ngôi trường tinh anh nơi các lớp cạnh tranh bằng điểm; nam chính che giấu thực lực.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":47,"t":"Hyouka (manga)","g":"Bí ẩn đời thường","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Nam sinh lười biếng giải những bí ẩn nhỏ trong câu lạc bộ văn học cổ điển.","au":"","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":48,"t":"World Trigger","g":"Hành động, chiến thuật đội","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Các đội của Border bảo vệ thành phố khỏi Neighbor và thi đấu xếp hạng với nhau.","au":"Ashihara Daisuke","mega":[],"drive":[],"src":"","ls":"","ln":""},{"r":49,"t":"Gantz:E","g":"Kinh dị, giả tưởng, hành động, sinh tồn","st":"Chưa xác minh","mal":"","tot":"","vi":"46","sum":"Thời Edo, hai nông dân Hanbei và Masakichi bị quả cầu Gantz triệu hồi, giao nhiệm vụ săn những mục tiêu như Miyamoto Musashi.","au":"Oku Hiroya (cốt truyện); Kagetsu Jin (vẽ)","mega":[{"l":"Chap 1-46","u":"https://mega.nz/folder/m0IlHSSS#VeMm5LjESlZexrMvJ6bPcA"}],"drive":[],"src":"tổng-hợp-truyện [51]","ls":"","ln":""},{"r":50,"t":"Denjin N","g":"Kinh dị, trinh thám","st":"Đã full","mal":"","tot":"37","vi":"","sum":"Otaku bất hạnh luôn dõi theo bạn gái cũ nay là idol; sau khi tự sát, anh trở thành thực thể kiểu Skynet điều khiển được mọi thiết bị điện tử.","au":"Kuraishi Yuu, Tanaka Kuu (cốt truyện); Inabe Kazu (vẽ)","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/DwREzDLR#Yv-uFK3wFSwtfkKh-4LQpg"}],"drive":[],"src":"tổng-hợp-truyện [37 End]","ls":"","ln":""},{"r":51,"t":"The Horror Mansion - Zangekikan","g":"Kinh dị","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Tuyển tập truyện ngắn kinh dị, từ tâm linh đến những chuyện đời thường rợn người.","au":"OCHAZUKE Nori","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/DxxhyQwJ#Mcbm6swoprHBA-vhN4dI3g"},{"l":"Vol 2","u":"https://mega.nz/folder/zxIiRKgJ#NvwPUBAWtHTqwwkzUe5TYQ"},{"l":"Vol 3","u":"https://mega.nz/folder/D54GXAJQ#rnAP_Qwi8G2ELbva_vnNag"},{"l":"Vol 4","u":"https://mega.nz/folder/LwBHkYAb#9TE40tGoTAGfzH10SykJiA"}],"drive":[],"src":"tổng-hợp-truyện [33]","ls":"","ln":""},{"r":52,"t":"Witch Hunter (manhwa)","g":"Hành động, siêu nhiên, phiêu lưu","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Phù thủy gây chiến với loài người bằng quái vật Supporter; Tasha Godspell là một trong những thợ săn phù thủy mạnh nhất.","au":"CHO Jung-man","mega":[{"l":"Chap 203","u":"https://mega.nz/folder/DpQHXKjS#L16o-DuXxmUvjK-XRv-xbA"},{"l":"Chap 204","u":"https://mega.nz/folder/Wgp1jDJb#mDjFOKuie9csFBX_-XEkJw"}],"drive":[],"src":"tổng-hợp-truyện [251]","ls":"","ln":""},{"r":53,"t":"Monkey Hunting","g":"Hành động, kinh dị, viễn tưởng, sinh tồn","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Hai cha con đi cắm trại thì gặp bầy khỉ đột biến chuyên săn người.","au":"Riki Jama, Masuda Toshinari (cốt truyện); Hiraoka Hiroshi (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/b0oV1D6Z#vePVblpbFjMAdi7zyZfp_Q"},{"l":"Chap 2","u":"https://mega.nz/folder/TkZT1YjK#SnMfTUi3GdxIqZfJieetYw"}],"drive":[{"l":"Chap 14","k":"p","id":"18bbyieP_56ro2j-MUiH0N4z_gtvhEqLw","u":"https://drive.google.com/file/d/18bbyieP_56ro2j-MUiH0N4z_gtvhEqLw/view"}],"src":"tổng-hợp-truyện [17]","ls":"Mở được","ln":"Chap 14.pdf, 18 trang.","cv":1},{"r":54,"t":"Rooster Fighter","g":"Kinh dị, hành động, viễn tưởng, hài","st":"Đang ra","mal":"","tot":"","vi":"15","sum":"Chú gà trống Keiji lên đường trả thù con quỷ đã giết em gái mình.","au":"Sakuratani Shuu","mega":[],"drive":[{"l":"Chap 1-15","k":"f","id":"1RaOSYws4FddbVAWvTA3t6FSQv6yJD7B8","u":"https://drive.google.com/drive/folders/1RaOSYws4FddbVAWvTA3t6FSQv6yJD7B8"}],"src":"tổng-hợp-truyện [16]","ls":"Mở được","ln":"Đủ chap 1-15 (19 thư mục, chap 5, 6, 7, 9 chia .1/.2), 572 trang ảnh, không thiếu trang. Chap 11 có thể trùng 1 trang.","cv":1},{"r":55,"t":"Darwin's Deadly Sins (Darwin no Taizai)","g":"Kinh dị, hành động, viễn tưởng","st":"Đang ra","mal":"","tot":"","vi":"6","sum":"Darwin mở cổng địa ngục thả 62 con quỷ để thử xem loài người có tiến hoá tiếp không, rồi hối hận và cùng loài người đẩy lùi chúng.","au":"Ogi Otsubasa (cốt truyện); Kondo Yukio (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/Oxo1zT4I#BEHTeDeTNTL5TbsSfN4VDw"},{"l":"Chap 2","u":"https://mega.nz/folder/20hzVboK#t3kIWOqDw_xOsFUFFKJaGA"},{"l":"Chap 3","u":"https://mega.nz/folder/L0pDwILA#LMRk-1adIwNmarQa9x-FIQ"},{"l":"Chap 4","u":"https://mega.nz/folder/OlZCUDzQ#dVGm92dFwjgWJsWqs1bsxw"},{"l":"Chap 5","u":"https://mega.nz/folder/v9gD0A6B#7b28IsuwhZLsksgr01SXAw"},{"l":"Chap 6","u":"https://mega.nz/folder/b8ZGiAjZ#QONk8JliRmwRR9FWiH9Tkw"}],"drive":[],"src":"tổng-hợp-truyện [21.2]","ls":"","ln":""},{"r":56,"t":"Mahou Shoujo Of the End","g":"Kinh dị, hành động","st":"Đã full","mal":"","tot":"","vi":"","sum":"Một ngày 'phép thuật' xuất hiện và tàn sát mọi người; Kogami cùng bạn thơ ấu phải sống sót.","au":"SATOU Kentarou","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/m5ACDbCR#NN54Dh-eNlFse8KbBz2C_w"},{"l":"Vol 2","u":"https://mega.nz/folder/LwpimRTT#aLHkkWlreW_QsxfMxdU9jg"}],"drive":[],"src":"tổng-hợp-truyện [63 End]","ls":"","ln":""},{"r":57,"t":"Kaminagashijima - Rinne no Miko","g":"Hành động, giả tưởng, sinh tồn","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Nhóm thiếu nữ bị đưa đến thế giới song song và bị sinh vật bí ẩn săn lùng.","au":"Takashi Sougetsu","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/ngYWmJgQ#YT6RyvWUFE_BHgqMeeX9OA"}],"drive":[],"src":"tổng-hợp-truyện [8]","ls":"","ln":""},{"r":58,"t":"Mokushiroku no Yonkishi","g":"Hành động, giả tưởng","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Phần 2 của Thất hình đại tội: bốn hiệp sĩ được tiên tri sẽ huỷ diệt vương quốc Camelot.","au":"Suzuki Nakaba","mega":[{"l":"Chap 175","u":"https://mega.nz/folder/PowH2bBC#wBt6xaXAHkzWtyIXXpejCQ"},{"l":"Chap 176","u":"https://mega.nz/folder/39xUWa6R#VPv9R1wWekazgDRBXxaixQ"},{"l":"Chap 177","u":"https://mega.nz/folder/Ow50AARQ#Au3no7I2YSP4TqMAxPSzpg"}],"drive":[],"src":"tổng-hợp-truyện [264]","ls":"","ln":""},{"r":59,"t":"Fushi to Batsu","g":"Kinh dị, giả tưởng, hành động, sinh tồn, 18+","st":"Đang ra","mal":"","tot":"","vi":"13","sum":"Chàng trai kẹt trong khách sạn khi đại dịch zombie bùng nổ, bất đắc dĩ trở thành người hùng.","au":"Satou Kentarou","mega":[],"drive":[{"l":"Chap 1-13","k":"f","id":"1fq4LT38Pwjn3C0IBRq20aWqucEXTB4Zo","u":"https://drive.google.com/drive/folders/1fq4LT38Pwjn3C0IBRq20aWqucEXTB4Zo"}],"src":"tổng-hợp-truyện [14.1]","ls":"Cần xem lại","ln":"13 chap, 547 trang ảnh. Chap 7 thiếu trang 2 và 40. Chap 10 chỉ có 11 trang (các chap khác 35-67), có thể chưa đủ.","cv":1},{"r":60,"t":"Psycho x Past: Ryouki Satsujin Sennyuu Sousa","g":"Kinh dị, hành động, trinh thám","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Cảnh sát Godai bị đuổi khỏi đội vì bạo lực, hợp tác với Hidaka, người có thể đưa người về quá khứ, để phá các vụ án.","au":"Shingo Honda","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/LwgRVJSQ#fvnB1TeWt3WBN95uBuPVuQ"}],"drive":[],"src":"tổng-hợp-truyện","ls":"","ln":""},{"r":61,"t":"Jinrui-Shoku: Blight of Man","g":"Kinh dị, hành động","st":"Đang ra","mal":"","tot":"","vi":"10","sum":"Xác chết bị ma nhập thành Mummy; Seita bị bạn thân ăn mất 'con mắt âm dương' và cùng bạn điều tra bí ẩn.","au":"Mitsuchiyomaru (cốt truyện); Satou Yuuki (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/fsoRUCza#6eHZ37lS-zo5NcZH4ZqRaA"},{"l":"Chap 2","u":"https://mega.nz/folder/KlYh1KzR#8ddcNc7YpdApUuL6OYsViw"},{"l":"Chap 3","u":"https://mega.nz/folder/WgwhyI5Z#UVVtEySgqArrYVjAvQEQcQ"},{"l":"Chap 4","u":"https://mega.nz/folder/W4Q3gQKK#QTUNanVsYXO15W5c7XVPBA"},{"l":"Chap 5","u":"https://mega.nz/folder/TwBnyCZZ#eSb79fEw9xVllQqbmvgmxA"},{"l":"Chap 6","u":"https://mega.nz/folder/i8JSyRgQ#PApzYBoJKoXBe9sXMCh6CQ"},{"l":"Chap 7","u":"https://mega.nz/folder/W4ZhlQQS#BOvosXHDgdLalnSU7ItCVA"},{"l":"Chap 8","u":"https://mega.nz/folder/71oQgazC#MZtZ64kyt-HR8Wt8Bx4rEg"},{"l":"Chap 9","u":"https://mega.nz/folder/m8BQ1YqC#UeKe9rF7ByiMcz5rQR63aQ"},{"l":"Chap 10","u":"https://mega.nz/folder/PhBWDIgB#UbnEc9rOSZJ0o0H1pm8mew"}],"drive":[],"src":"tổng-hợp-truyện [21]","ls":"","ln":""},{"r":62,"t":"Sarumane","g":"Hành động, kinh dị, sinh tồn","st":"Chưa xác minh","mal":"","tot":"","vi":"4","sum":"Ngôi làng miền núi sống nhờ săn bắn đón một người lạ né tránh ánh mắt; đêm đó một 'vị khách' khác lẻn vào làng.","au":"Yoshida Kaoru","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/O1BQUKgD#JiDWVVpdHLOhv08OQrN99w"},{"l":"Chap 2","u":"https://mega.nz/folder/ahxEjALZ#c_2cCTW8rtPS5c-_0RV9yQ"},{"l":"Chap 3","u":"https://mega.nz/folder/jgZWRYjI#2HZGMtunkhAAgAvCbpZ6IA"},{"l":"Chap 4","u":"https://mega.nz/folder/Cs5H2ZpB#fuBMTELykazljKEugoX53A"}],"drive":[],"src":"tổng-hợp-truyện [15]","ls":"","ln":""},{"r":63,"t":"Tyranno","g":"Hành động, hài, ecchi, 18+","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Khu ăn chơi Kamata đầy tội phạm; cảnh sát mới Nonogami chứng kiến nữ cảnh sát 'Tyranno' giải quyết mọi vụ án bằng bạo lực áp đảo.","au":"Katsunari Mano (cốt truyện); Shinji Otani / Lotus (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/XtAl3Y7K#dhp6igttacrg-uxpRa5XKA"},{"l":"Chap 2","u":"https://mega.nz/folder/7lJHgQib#bwnweptu0QCl7dZB_NjhOQ"},{"l":"Chap 3","u":"https://mega.nz/folder/KpYGzLCA#PpM1BSHMcJ1XnFvSCkFBdQ"},{"l":"Chap 14","u":"https://mega.nz/folder/np5EEazR#dupDEGP5gr-jOCN5HVAfmA"}],"drive":[{"l":"Chap 20","k":"p","id":"1oCUkrpR7CPCbjcEvhqlrbkieXBUl0wXq","u":"https://drive.google.com/file/d/1oCUkrpR7CPCbjcEvhqlrbkieXBUl0wXq/view"}],"src":"tổng-hợp-truyện [20]","ls":"Mở được","ln":"Chap 20.pdf.","cv":1},{"r":64,"t":"Bartlet Fairy Basslet","g":"Hành động, giả tưởng","st":"Chưa xác minh","mal":"","tot":"","vi":"2","sum":"Công chúa Brunhilde tỉnh dậy sau 1000 năm, khi vương quốc cô bảo vệ đã lụi tàn.","au":"Yagi Norihiro","mega":[],"drive":[{"l":"Chap 1","k":"p","id":"1-RRsH-uQyJ1g5NBaJ0u9jhKJfjvCcNYm","u":"https://drive.google.com/file/d/1-RRsH-uQyJ1g5NBaJ0u9jhKJfjvCcNYm/view"},{"l":"Chap 2","k":"p","id":"1FGkOo9L7Hy_nS6eRW2bQJo1WvmB7V5-5","u":"https://drive.google.com/file/d/1FGkOo9L7Hy_nS6eRW2bQJo1WvmB7V5-5/view"}],"src":"tổng-hợp-truyện [6]","ls":"Mở được","ln":"Chap 1.pdf, Chap 2.pdf.","cv":1},{"r":65,"t":"Beet the Vandel Buster","g":"Hành động, viễn tưởng, phiêu lưu","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Thời đại quái vật Vandel thống trị; Beet thừa hưởng 5 vũ khí Saiga và quyết tiêu diệt toàn bộ Vandel.","au":"Sanjo Riku (cốt truyện); Inada Koji (vẽ)","mega":[],"drive":[{"l":"Chap 1","k":"p","id":"10StCpPc9Zyu5u-UsyV5jaawE7BpzxeC-","u":"https://drive.google.com/file/d/10StCpPc9Zyu5u-UsyV5jaawE7BpzxeC-/view"},{"l":"Chap 2.1","k":"p","id":"1YrjGSVmZRttQfeHPg5Zwu4s3uvcrXfxr","u":"https://drive.google.com/file/d/1YrjGSVmZRttQfeHPg5Zwu4s3uvcrXfxr/view"}],"src":"tổng-hợp-truyện [2.1]","ls":"Mở được","ln":"Chap 1.pdf, Chap 2.1.pdf.","cv":1},{"r":66,"t":"Noah of the Blood Sea (Chikai no Noah)","g":"Kinh dị, hành động, shoujo","st":"Đã full","mal":"","tot":"25","vi":"","sum":"Một gia đình lên du thuyền sang trọng rồi phát hiện đây là bữa tiệc của bọn vampire ăn thịt người.","au":"Satomi Yuu","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/7kBExSBA#7vehTFxKN3-F83ZCEyk89g"},{"l":"Vol 2","u":"https://mega.nz/folder/KtZmDY5Q#tluwvuI0Xjw6U7Sj004jeQ"}],"drive":[],"src":"tổng-hợp-truyện [End]","ls":"","ln":""},{"r":67,"t":"Noisering","g":"Kinh dị, sinh tồn, hành động, viễn tưởng","st":"Chưa xác minh","mal":"","tot":"","vi":"2","sum":"Sau trận động đất Shizuoka, thanh niên mù Yadorigi dùng sonar dẫn tàu lặn khảo sát đáy biển và phát hiện một thứ đáng sợ.","au":"Aki Kanya (cốt truyện); Tsubasa (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/q5IADSYb#UyAEQFzAFOVI_4eNdEQcPQ"},{"l":"Chap 2","u":"https://mega.nz/folder/r452XSiQ#QAYYzjcTLrjCfIcufXGXBA"}],"drive":[],"src":"tổng-hợp-truyện [13]","ls":"","ln":""},{"r":68,"t":"Terra Formars","g":"Kinh dị, giả tưởng, hành động","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Năm 2577, phi hành đoàn lên Sao Hoả gặp loài gián đột biến hình người; nhân loại gửi chiến binh ưu tú để giành lại hành tinh.","au":"Sasuga Yu (cốt truyện); Tachibana Kenichi (vẽ)","mega":[{"l":"Chap 220-234 (1)","u":"https://mega.nz/folder/j4YgxRhB#IHVuliNDg_Zmhh6Ib8m-XQ"},{"l":"Chap 220-234 (2)","u":"https://mega.nz/folder/H0pCCKgA#T1EXXVyO6RIxya9U83KuCQ"}],"drive":[],"src":"tổng-hợp-truyện [256]","ls":"","ln":""},{"r":69,"t":"Centuria","g":"Hành động, dark fantasy, sinh tồn, kinh dị","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Cậu bé nô lệ Julian nhận sức mạnh và 100 mạng sống của những người chết trên tàu, rồi bảo vệ bé Diana trước lời tiên tri tai hoạ.","au":"Kuramori Toru","mega":[],"drive":[{"l":"Chap 68.5","k":"p","id":"1uxsRg-mY5Vu7k5ZD6sHKJJrgqRjLhcw_","u":"https://drive.google.com/file/d/1uxsRg-mY5Vu7k5ZD6sHKJJrgqRjLhcw_/view"},{"l":"Chap 69","k":"p","id":"17AQY38aQB8v29fVsKm8BkHs2NgblKJhk","u":"https://drive.google.com/file/d/17AQY38aQB8v29fVsKm8BkHs2NgblKJhk/view"}],"src":"tổng-hợp-truyện [70]","ls":"Mở được","ln":"Chap 68.5.pdf, Chap 69.pdf.","cv":1},{"r":70,"t":"Dear Anemone","g":"Kinh dị, sinh tồn, hành động","st":"Chưa xác minh","mal":"","tot":"","vi":"3","sum":"Nhóm người đặt chân lên hòn đảo từng thí nghiệm sinh học trên người, nơi động thực vật đã tiến hoá thành hệ sinh thái quái dị.","au":"Matsui Rin","mega":[],"drive":[{"l":"Chap 1","k":"p","id":"1k6Z0h0ArlOgFPLfA3VXI08IGpboSSSdS","u":"https://drive.google.com/file/d/1k6Z0h0ArlOgFPLfA3VXI08IGpboSSSdS/view"},{"l":"Chap 2","k":"p","id":"1OdRHWCki-qMZugVBpQHw8XfNVosPHCeq","u":"https://drive.google.com/file/d/1OdRHWCki-qMZugVBpQHw8XfNVosPHCeq/view"},{"l":"Chap 3","k":"p","id":"1HGCUW8w_kGBmKFomoNI833yxn4HV-Zsx","u":"https://drive.google.com/file/d/1HGCUW8w_kGBmKFomoNI833yxn4HV-Zsx/view"}],"src":"tổng-hợp-truyện [6]","ls":"Mở được","ln":"Chap 1.pdf, Chap 2.pdf, Chap 3.pdf.","cv":1},{"r":71,"t":"LOSTEND","g":"Kinh dị, sinh tồn, hành động","st":"Chưa xác minh","mal":"","tot":"","vi":"3","sum":"Sau khi chết, một người cha chọn leo lên đỉnh núi có cánh cổng hồi sinh, vượt quái vật và kẻ điên để về bảo vệ con gái.","au":"Makoto Nosu (cốt truyện); Harukawa Yamame (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/7oQH1LpT#D_Myx055TqoYlUN3J1McTw"},{"l":"Chap 2","u":"https://mega.nz/folder/egRXjSCJ#2oMwNbmBsn7J1xxxMYOE2g"},{"l":"Chap 3","u":"https://mega.nz/folder/jtgH2BzZ#7bKmnUPxjXfuB5DcrVCWHA"}],"drive":[],"src":"tổng-hợp-truyện [22]","ls":"","ln":""},{"r":72,"t":"Kanreki Hime (The Sweet Sixty Princess)","g":"Hài, tâm lý","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Nhóm ông chú gần 60 sống chung thử thuốc biến thành thiếu nữ, và một người uống thật.","au":"Oku Hiroya","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/n1JAgY5C#oIIaUXQCv0oHLJIA7RqVaA"},{"l":"Chap 2","u":"https://mega.nz/folder/OoBgSTRa#jE3Ve7ILserDXNxDZrMnyQ"},{"l":"Chap 3","u":"https://mega.nz/folder/ntA1XbjD#5xrqRL4memo_SpVOY3Cw-Q"}],"drive":[{"l":"Chap 8","k":"p","id":"1rnta7BTbNZiP7eLavvBO5DcBvUd68NOC","u":"https://drive.google.com/file/d/1rnta7BTbNZiP7eLavvBO5DcBvUd68NOC/view"}],"src":"tổng-hợp-truyện [9]","ls":"Mở được","ln":"Chap 8.pdf.","cv":1},{"r":73,"t":"The Witch and the Mercenary (Majo to Youhei)","g":"Hành động, giả tưởng","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Lính đánh thuê Zig sau trận chiến với một phù thuỷ đã đồng ý giúp cô trốn khỏi cuộc săn đuổi, cùng đến vùng đất mới.","au":"Chouhoukiteki Kaeru (cốt truyện); Miyagi Makoto (vẽ)","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/DwZyDZDK#tTHVQC-Mq6aoDUpcERhesQ"},{"l":"Vol 2","u":"https://mega.nz/folder/m842XBAY#twUp0DnfJmL-oduZdUqW8Q"},{"l":"Vol 3","u":"https://mega.nz/folder/Hk4XQRzR#VV6TPOe6CtTnEqKvYOZB0g"},{"l":"Vol 4","u":"https://mega.nz/folder/blwDjQSY#orAK9dQQ5I64ntuL8Me4eQ"},{"l":"Vol 5","u":"https://mega.nz/folder/K0gUCQQR#r37T-K6vrJRueapDYmHPWw"},{"l":"Chap 51","u":"https://mega.nz/folder/joYmHCLL#MLHKcyAwMMUZ_mVmqWKsdg"},{"l":"Chap 52","u":"https://mega.nz/folder/f9YUmbhD#jZ_S2YvnTemzpAcnjuKn5w"},{"l":"Chap 53","u":"https://mega.nz/folder/Klx3BADA#1DtO2B5_-SH5dpdLLqSkAg"},{"l":"Chap 54","u":"https://mega.nz/folder/fkZ3XJaY#XLOsRw8xYK6B2ayjua4nKw"},{"l":"Chap 55","u":"https://mega.nz/folder/3hwiSRzL#4EbnelDSxov-M--zjS2Iig"}],"drive":[],"src":"tổng-hợp-truyện [73]","ls":"","ln":""},{"r":74,"t":"Shin Ekiben Hitoritabi - Tori Tetsu Nana-hen","g":"Ẩm thực, du lịch, đời thường, hài","st":"Chưa xác minh","mal":"","tot":"","vi":"3","sum":"Nhà báo trẻ mê tàu Shiratori Nana đi khắp nơi viết về cơm hộp nhà ga (ekiben).","au":"Sakurai Kan, Hayase Jun","mega":[],"drive":[{"l":"Chap 1","k":"p","id":"1Q0zdviVTGBOlt3-EDcZyvZ_7ugk0ixsw","u":"https://drive.google.com/file/d/1Q0zdviVTGBOlt3-EDcZyvZ_7ugk0ixsw/view"},{"l":"Chap 2","k":"p","id":"1mNmLwqXgiHDXn55xvAUTquccr_Cw32zj","u":"https://drive.google.com/file/d/1mNmLwqXgiHDXn55xvAUTquccr_Cw32zj/view"},{"l":"Chap 3","k":"p","id":"1ON2fyxfzC-qJ9Uy4Pi4ZK3dNoBtcDovu","u":"https://drive.google.com/file/d/1ON2fyxfzC-qJ9Uy4Pi4ZK3dNoBtcDovu/view"}],"src":"tổng-hợp-truyện [5]","ls":"Mở được","ln":"shin ekiben 1.pdf, 2.pdf, 3.pdf."},{"r":75,"t":"No Cats Were Harmed in This Comic","g":"Kinh dị","st":"Chưa xác minh","mal":"","tot":"","vi":"2","sum":"Truyện kinh dị về loài mèo (bài giới thiệu chỉ toàn 'meow').","au":"Jun Hanyunyu","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/fsR1WSzK#vfQdj3paz1zyxKklzP8UAg"}],"drive":[{"l":"Chap 2","k":"p","id":"1OsehLavWgm9MnUijuGrwte4gO-HEHrJu","u":"https://drive.google.com/file/d/1OsehLavWgm9MnUijuGrwte4gO-HEHrJu/view"}],"src":"tổng-hợp-truyện [3]","ls":"Mở được","ln":"Chap 2.pdf.","cv":1},{"r":76,"t":"Ibutsu Konnyuu","g":"Kinh dị, 18+","st":"Đã full","mal":"","tot":"29","vi":"","sum":"Tuyển tập 29 truyện ngắn kinh dị, kỳ quái.","au":"Kago Shintaro","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/61QRVTya#_pYoSY0H2_sQEWXasrDnkw"},{"l":"Chap 2","u":"https://mega.nz/folder/6kZR1J5B#Y1fbdKD3g6lLKGrp6T2z_g"},{"l":"Chap 3","u":"https://mega.nz/folder/LtAB0ADT#o6ZKTmWoRBa-YeLzUo7rog"},{"l":"Chap 4","u":"https://mega.nz/folder/i9YwAJAZ#bCSpzhxDd9b7j6PfWzkMoA"},{"l":"Chap 24","u":"https://mega.nz/folder/voAAUIxS#ZCSMeWHbIsrAxur2-NNjoQ"}],"drive":[],"src":"tổng-hợp-truyện [16]","ls":"","ln":""},{"r":77,"t":"MAD","g":"Hành động, viễn tưởng, sinh tồn","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Thiên thạch mang sinh vật ngoài hành tinh xoá sổ gần hết loài người; người sống sót phải trốn chạy và chống trả.","au":"Takakuchi Yanagi","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/y9xTkZjD#qqB-trcpFzBenUiwyK90Dw"},{"l":"Vol 2","u":"https://mega.nz/folder/fgxzSYrZ#OsykdJw9s4MYTOPjftwVHg"},{"l":"Vol 3","u":"https://mega.nz/folder/L0ol2IZC#tv-nacpGDsovrCRfnWlo0Q"},{"l":"Chap 55.5","u":"https://mega.nz/folder/a0BRlLLD#mD4G2a29FEc5F5UR2yDo4w"}],"drive":[],"src":"tổng-hợp-truyện [59]","ls":"","ln":""},{"r":78,"t":"Hoàng Tử Thiên Tài (The Genius Prince's Guide to Raising a Nation Out of Debt)","g":"Hài, hành động, chính trị, quân sự, giả tưởng","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Hoàng tử Wein tài giỏi điều hành vương quốc nghèo nhưng chỉ mong 'bán nước' để về hưu sớm, ai ngờ dân lại ngày càng tôn sùng anh.","au":"Toba Tooru, Emuda","mega":[],"drive":[{"l":"Chap 16.4-23.1","k":"f","id":"1Be4kpoCHoLfW6poNZuf0eJRYfQYSRJae","u":"https://drive.google.com/drive/folders/1Be4kpoCHoLfW6poNZuf0eJRYfQYSRJae"}],"src":"tổng-hợp-truyện [26]","ls":"Cần xem lại","ln":"Thư mục thật có chap 17-26, khác nhãn 16.4-23.1. Chap 17-23.1 là ảnh (306 trang), chap 23.2-26 là PDF 'vip'. Chap 18 lẫn trang ghi số chap 57-60 bản Anh. Chap 20 thiếu trang 3 và 6, chap 21 thiếu trang 111.","cv":1},{"r":79,"t":"Futari Solo Camp","g":"Cắm trại, đời thường, hài, lãng mạn","st":"Chưa xác minh","mal":"","tot":"","vi":"23","sum":"Anh chàng thích cắm trại một mình bị một cô gái thiếu kinh nghiệm đòi đi theo học cắm trại.","au":"Debata Yudai","mega":[],"drive":[{"l":"Vol 1","k":"f","id":"1RZfLlempY3mTwlrTPnL5MHhMMhxEUWZC","u":"https://drive.google.com/drive/folders/1RZfLlempY3mTwlrTPnL5MHhMMhxEUWZC"},{"l":"Vol 2","k":"f","id":"1tR8cyEAvL03VLTiYTv6K6hO6pRAJhlJu","u":"https://drive.google.com/drive/folders/1tR8cyEAvL03VLTiYTv6K6hO6pRAJhlJu"},{"l":"Vol 3","k":"f","id":"1P2EpPcV2atcy2FRLZHx_Xl-1o6IoNeLx","u":"https://drive.google.com/drive/folders/1P2EpPcV2atcy2FRLZHx_Xl-1o6IoNeLx"},{"l":"Vol 4","k":"f","id":"1b4vawlHAhXeFR4ukhO5sEkoU8TWBam4_","u":"https://drive.google.com/drive/folders/1b4vawlHAhXeFR4ukhO5sEkoU8TWBam4_"}],"src":"tổng-hợp-truyện [28]","ls":"Cần xem lại","ln":"4 tập, chap 1-23 (12 và 12.5 chung thư mục), 571 trang ảnh. Chap 13 bắt đầu từ trang 3, chap 17 thiếu trang 5, chap 18 thiếu trang 28.","cv":1},{"r":80,"t":"Tokyo Satsujin Gakuen","g":"Học đường, hành động","st":"Chưa xác minh","mal":"","tot":"","vi":"2","sum":"Ngôi trường đào tạo sát thủ để tiêu diệt kẻ xấu.","au":"Biguma (cốt truyện); Masuya Ryuutarou (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/CtR3yRQZ#dc7PzwFB6J9_C74x3Si__g"}],"drive":[{"l":"Chap 2","k":"p","id":"18zjsGrwmMoU0HMby0XW9d0JxrLkKS6b7","u":"https://drive.google.com/file/d/18zjsGrwmMoU0HMby0XW9d0JxrLkKS6b7/view"}],"src":"tổng-hợp-truyện [2]","ls":"Mở được","ln":"Chap 2.pdf.","cv":1},{"r":81,"t":"Only I Know That the World Will End","g":"Hành động, isekai, kinh dị","st":"Đã full","mal":"","tot":"","vi":"","sum":"Nhân viên văn phòng Akira có kỹ năng hồi sinh và quay lại thời điểm cũ, dùng nó để sống sót cùng bạn thơ ấu khi quái vật tràn vào thế giới.","au":"Haijima Shigeru (cốt truyện); Tsubasa (vẽ)","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/HsoAWJaZ#xtHLOZcF-0KMptD-mA-pCg"},{"l":"Chap 11","u":"https://mega.nz/folder/LhwWAZSA#twl7fOXJVKgOHfIB2DKHbg"},{"l":"Chap 12","u":"https://mega.nz/folder/6xZAhYxJ#dwwIvdE69daQEKnC16Lunw"},{"l":"Chap 13","u":"https://mega.nz/folder/q0QzAbBD#sPeoroHNiXnAWU8-oDX1Cg"},{"l":"Chap 14","u":"https://mega.nz/folder/bgBhwCaK#-cOesip1a5sRiZlnZZXwDQ"},{"l":"Chap 15","u":"https://mega.nz/folder/30oUBKaZ#E1Wsor35Jx1uUZdMSi7r-A"}],"drive":[],"src":"tổng-hợp-truyện [16]","ls":"","ln":""},{"r":82,"t":"The Cave Man (Doukutsu Ningen)","g":"Kinh dị, sinh tồn, hành động, tâm lý","st":"Chưa xác minh","mal":"","tot":"","vi":"2","sum":"Nhóm bạn khám phá hang động trên núi Shirao và lạc vào một thế giới khác đầy điều kinh hoàng.","au":"Okada Takuya","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/a4ZyWSYT#rMteB5x3hlUHabvqEqcpNA"},{"l":"Chap 2","u":"https://mega.nz/folder/foBn2QIY#46IGxFveDgnrgIJsE_3y_g"}],"drive":[],"src":"tổng-hợp-truyện [8]","ls":"","ln":""},{"r":83,"t":"Tàu, cơm hộp và những chuyến đi (Ekiben Hitoritabi)","g":"Ẩm thực, du lịch, đời thường, hài","st":"Chưa xác minh","mal":"","tot":"","vi":"34","sum":"Người đàn ông 35 tuổi mê tàu hoả đi khắp Nhật Bản, thưởng thức cơm hộp ga tàu và văn hoá từng vùng.","au":"Sakurai Kan, Hayase Jun","mega":[],"drive":[{"l":"Vol 1","k":"f","id":"1lUGiaaJStlKjzStLUDnEs9I0h4WBN0A5","u":"https://drive.google.com/drive/folders/1lUGiaaJStlKjzStLUDnEs9I0h4WBN0A5"},{"l":"Vol 2","k":"f","id":"1S1V1doPkIhNg6LyyaqvSM65vCe4jlNSo","u":"https://drive.google.com/drive/folders/1S1V1doPkIhNg6LyyaqvSM65vCe4jlNSo"},{"l":"Vol 3","k":"f","id":"13B3ltDIWvxIqHT4rSlNVCOy87C1LDxHU","u":"https://drive.google.com/drive/folders/13B3ltDIWvxIqHT4rSlNVCOy87C1LDxHU"}],"src":"tổng-hợp-truyện [38]","ls":"Lỗi một phần","ln":"3 tập, chap 1-34, 539 trang ảnh. Thư mục Chap 23 trống. Không có chap 30. Chap 27 thiếu trang 16.","cv":1},{"r":84,"t":"Bushinden (Võ thần truyện)","g":"Hành động, võ thuật, viễn tưởng","st":"Chưa xác minh","mal":"","tot":"","vi":"7","sum":"Touma không dùng được phép thuật nên bị hiến tế lên đảo quỷ, được một Á Thần nhận làm đệ tử và trở nên vô địch.","au":"Miku (cốt truyện); Kanata Kitomo (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/65ITiaRT#-qcYo4OFJobQk_EG71Z9jg"},{"l":"Chap 2","u":"https://mega.nz/folder/T8RnEIgQ#vhRwExRTQApR3vPiHIv8cA"},{"l":"Chap 3","u":"https://mega.nz/folder/X8oliaqb#aitLrIBysEDJPsSHxave5g"},{"l":"Chap 4+5","u":"https://mega.nz/folder/m4J2RKRA#LXGiEAuj179pQsurv60SmQ"},{"l":"Chap 6","u":"https://mega.nz/folder/rxAVjQDS#5hhCLbGP74igRdAuJhQflA"},{"l":"Chap 7","u":"https://mega.nz/folder/ipQWRawD#KgEjMjxttORCjZSMjIXRDw"}],"drive":[],"src":"tổng-hợp-truyện [11.3]","ls":"","ln":""},{"r":85,"t":"Haguremono-tachi no Maou-jou Kaitakuki","g":"Hành động, viễn tưởng, phiêu lưu","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Công chúa bị nguyền rủa cùng binh đoàn những kẻ bị xã hội ruồng bỏ biến lâu đài Ma Vương đổ nát thành nơi trú ẩn thịnh vượng.","au":"Issa Sasakura (cốt truyện); Nishioka Tomozo (vẽ)","mega":[],"drive":[],"src":"tổng-hợp-truyện [3.1]","ls":"","ln":""},{"r":86,"t":"Drama Queen","g":"Hài, tội phạm","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Người ngoài hành tinh định cư ở Nhật; cô công nhân Nomamoto kết bạn với Kitami, người có gia đình bị người ngoài hành tinh giết hại.","au":"Ichikawa Kuraku","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/qkJiUBJb#-oAQqJEOzOrRNi2Gw4I5OQ"},{"l":"Vol 2","u":"https://mega.nz/folder/z1oGBLzJ#XEP3L6snC7QGbGE1IQKhjQ"},{"l":"Chap 21","u":"https://mega.nz/folder/H9R2lSrB#PT5e5pddaBezGlhUL60yeQ"}],"drive":[],"src":"tổng-hợp-truyện [45]","ls":"","ln":""},{"r":87,"t":"Sentai Taboo","g":"Kinh dị, sinh tồn, hành động, viễn tưởng, 18+","st":"Chưa xác minh","mal":"","tot":"","vi":"2","sum":"Cross Red của đội siêu nhân Cross Rangers phạm điều cấm kỵ với Cross Pink, mở ra chuỗi ngày đen tối và đầy huỷ hoại.","au":"Eduard Balust (cốt truyện); TK2 (vẽ)","mega":[],"drive":[{"l":"Chap 1","k":"p","id":"1qk3lr-9LJOaQvKFgxFH26lY27qfPd71u","u":"https://drive.google.com/file/d/1qk3lr-9LJOaQvKFgxFH26lY27qfPd71u/view"},{"l":"Chap 2","k":"p","id":"1T96sGFE--a-O8KOqFolx54-dBm7gcByd","u":"https://drive.google.com/file/d/1T96sGFE--a-O8KOqFolx54-dBm7gcByd/view"}],"src":"tổng-hợp-truyện [2]","ls":"Mở được","ln":"Chap 1.pdf, Chap 2.pdf.","cv":1},{"r":88,"t":"Choujin X","g":"Kinh dị, sinh tồn, hành động","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Hai bạn thân Tokio và Azuma phải trở thành Choujin, sinh vật có siêu năng lực, để sống sót trước một kẻ thù cũ.","au":"Ishida Sui","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/j4gRCSAJ#GB9A9pl8aI3zw8FfY66_Yw"},{"l":"Vol 2","u":"https://mega.nz/folder/blJnBYiK#nJCtyLe9BHoENSiliosAwQ"},{"l":"Vol 3","u":"https://mega.nz/folder/ikBmVKSZ#9PgScy0njMpcpwE9gwijDQ"},{"l":"Vol 4","u":"https://mega.nz/folder/7p4gnCjT#MjGdqv1N-xgwpz7Faa2DiA"}],"drive":[],"src":"tổng-hợp-truyện [48.3]","ls":"","ln":""},{"r":89,"t":"Shibito no Koe o Kiku ga Yoi","g":"Kinh dị, tâm linh","st":"Đã full","mal":"","tot":"","vi":"","sum":"Cậu bé nhìn thấy linh hồn, cùng hồn ma cô bạn thân phá những vụ án tâm linh; gồm nhiều truyện ngắn kinh dị.","au":"Hiyodori Sachiko","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/qhgxUQ7T#uX8EipLYRAGtAUmpCkCXKg"},{"l":"Vol 2","u":"https://mega.nz/folder/fgpXUQxR#VgvbaWD-JqbsaRUDORRzmQ"},{"l":"Vol 3","u":"https://mega.nz/folder/XloH0A7a#44jTBsuAKY737WEP5jIzoA"},{"l":"Vol 4","u":"https://mega.nz/folder/6hxW1aQS#wsqmd7PQaNuT5xj0ej_GiQ"},{"l":"Vol 5","u":"https://mega.nz/folder/H9BC1DwT#ldeod8S57fLpiBhLAYUBSw"}],"drive":[],"src":"tổng-hợp-truyện [47]","ls":"","ln":""},{"r":90,"t":"Ank: A Mirroring Ape","g":"Kinh dị, giả tưởng, hành động","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Con tinh tinh Ank khiến người dân Kyoto đột nhiên tàn sát lẫn nhau; nhà nghiên cứu Suzuki Nozomu đứng ra ngăn thảm hoạ.","au":"Kiwamu Sato, Yuu Oohashi (cốt truyện); Inabe Kazu (vẽ)","mega":[{"l":"Chap 1.1","u":"https://mega.nz/folder/zwwkGT4K#F-RXcIVfJn36Ccy-eNqkyw"},{"l":"Chap 2","u":"https://mega.nz/folder/zk5lyYLD#RvLVKO16jtcbHOwlPDIu2Q"}],"drive":[],"src":"tổng-hợp-truyện [7]","ls":"","ln":""},{"r":91,"t":"Godmother (Quỷ Mẫu)","g":"Kinh dị","st":"Chưa xác minh","mal":"","tot":"","vi":"1","sum":"Nữ sinh Trung Quốc sang Yokohama sống với cụ cố và gặp hàng loạt nỗi kinh hoàng trong khu phố Tàu.","au":"Shimokawa Rin","mega":[],"drive":[{"l":"Chap 1","k":"p","id":"1PHQE8vYT9uojLdVVskMRGk19bGSklgiv","u":"https://drive.google.com/file/d/1PHQE8vYT9uojLdVVskMRGk19bGSklgiv/view"}],"src":"tổng-hợp-truyện","ls":"Mở được","ln":"Chap 1.pdf.","cv":1},{"r":92,"t":"Higher Tribe: Hametsu no Sanmyaku","g":"Hành động, viễn tưởng, sinh tồn, kinh dị","st":"Chưa xác minh","mal":"","tot":"","vi":"2","sum":"Đội khảo sát ở Hokkaido khai quật một xác ướp trong hang băng; một thành viên bắt đầu biến đổi thành thứ không còn là người.","au":"Takahashi Kozo","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/21BmTCqB#hnP2OR7J4NPKngv-3eQkjA"},{"l":"Chap 2","u":"https://mega.nz/folder/CsgjAIqb#RxC0C-O-_AwfgDxdYtTrkA"}],"drive":[],"src":"tổng-hợp-truyện [10]","ls":"","ln":""},{"r":93,"t":"Wild Strawberry","g":"Kinh dị, sinh tồn, giả tưởng, hành động","st":"Đã full","mal":"","tot":"","vi":"","sum":"Thực vật hút dinh dưỡng từ con người; người nghèo không có vaccine phải chờ chết, còn em gái nam chính lại điều khiển được virus.","au":"Yonemoto Ire","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/LgYFgRza#i4f0Jt2sqfykccvTyLXXIQ"}],"drive":[],"src":"tổng-hợp-truyện [50 End]","ls":"","ln":""},{"r":94,"t":"Sugarless","g":"Đánh nhau, học đường","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Nam chính đánh nhau để giành vị trí số 1 của trường.","au":"Hosokawa Masami","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/ykoQVRbb#RkCQDRz3yYMkeK7VwC6t-w"},{"l":"Vol 2","u":"https://mega.nz/folder/7wxEgDSK#HYpgcBrRPsk1ikGAZY9BLQ"},{"l":"Chap 16","u":"https://mega.nz/folder/DhAQmTRa#YrLDdMkdEUmI6WrrP-TCkg"},{"l":"Chap 17","u":"https://mega.nz/folder/u8pQmSbb#CrYmAiwTB52o5SCiCqr1Sg"},{"l":"Chap 18","u":"https://mega.nz/folder/jghQBb4Z#gLx2_7TN-RFlI9exFjjmxQ"}],"drive":[],"src":"tổng-hợp-truyện [30]","ls":"","ln":""},{"r":95,"t":"Shin Gunjou Senki","g":"Kinh dị, hành động, lịch sử, sinh tồn","st":"Đang ra","mal":"","tot":"","vi":"2","sum":"Hai anh em bị đưa về thời Chiến Quốc và đứng ở hai phe đối địch, cùng lúc một nhà tù đầy tội phạm hiện đại cũng bị dịch chuyển về đó.","au":"Kasahara Masaki, Ajichika","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/bwoiUA5T#tFyDRM0Qi5Hkautia9FKtQ"},{"l":"Chap 2","u":"https://mega.nz/folder/n8I0AR5a#HWmJI9oc23OJw3TzQ0yG8Q"}],"drive":[],"src":"tổng-hợp-truyện [29]","ls":"","ln":""},{"r":96,"t":"Shangri-La Frontier","g":"Hành động, giả tưởng, game","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Game thủ chuyên chơi game rác Rakurou thử thách game thực tế ảo đỉnh cao Shangri-La Frontier với 30 triệu người chơi.","au":"Katarina (cốt truyện); Fuji Ryousuke (vẽ)","mega":[{"l":"Chap 156-170","u":"https://mega.nz/folder/vkJwSaJR#ArpsKU80xW0B60eyESbElw"},{"l":"Chap 171-180","u":"https://mega.nz/folder/ah503T5Y#VecIB7mhOnIC-1zwUEuMPQ"},{"l":"Chap 181-190","u":"https://mega.nz/folder/b1wzybYQ#Lvi-TEPuJoYtn4BOxg0p7Q"},{"l":"Chap 191","u":"https://mega.nz/folder/PxZEkLya#dRHGKYdiWnZYTAb_bI-9dg"}],"drive":[],"src":"tổng-hợp-truyện [223]","ls":"","ln":""},{"r":97,"t":"Shinobigoto","g":"Hành động, shounen","st":"Đang ra","mal":"","tot":"","vi":"3","sum":"Ninja trẻ thuộc tổ chức bí mật của chính phủ được giao bảo vệ một nữ sinh đặc biệt suốt 3 năm cấp 3.","au":"Takegushi Ippon (cốt truyện); Mitarashi Santa (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/6o5B1LqL#u65BCKWdotY9UNj-Iedi3A"},{"l":"Chap 2","u":"https://mega.nz/folder/78wA2ZCI#L8XwjiJ6-blTfiwsPE1twA"},{"l":"Chap 3","u":"https://mega.nz/folder/KhQxiQIY#rjI2m5KtAbG-NdugkQU8Cg"}],"drive":[],"src":"tổng-hợp-truyện [14]","ls":"","ln":""},{"r":98,"t":"Nue's Exorcist (Âm Dương Sư Của Nue)","g":"Hành động, hài, siêu nhiên","st":"Chưa xác minh","mal":"","tot":"","vi":"4","sum":"Cậu học sinh nhút nhát nhìn thấy linh hồn ký khế ước với Nue, linh hồn bị phong ấn trong trường, để cùng chiến đấu với ác linh.","au":"Kawae Kouta","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/38gmwTLb#s9pwLpJ-14NIvnowSdLBSQ"},{"l":"Chap 2","u":"https://mega.nz/folder/z1Z3RKhK#MtOIOMukwEEdRabYi4rG1w"},{"l":"Chap 3","u":"https://mega.nz/folder/r4YVBLrD#L_BfiVNYvWqX3C2Er7Tp4Q"},{"l":"Chap 4","u":"https://mega.nz/folder/X44Q1bII#4VHanJU_SR_X8nGkxJ1DCQ"}],"drive":[],"src":"tổng-hợp-truyện [9]","ls":"","ln":""},{"r":99,"t":"Silent Hill f","g":"Hành động, kinh dị, sinh tồn","st":"Đang ra","mal":"","tot":"","vi":"","sum":"Nữ sinh Hinako ở thị trấn núi Ebisugaoka đang dần suy tàn; một ngày bình thường bỗng thay đổi khi 'con quái vật' xuất hiện.","au":"Ryukishi07 (cốt truyện); Ame Goukin (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/PwwHETqa#s91FuCdLPV6EcR1Td-VbLA"},{"l":"Chap 1.2","u":"https://mega.nz/folder/Hl5yQTQC#g5A5k7EIvtZzykivY9cXwQ"}],"drive":[],"src":"tổng-hợp-truyện [5.1]","ls":"","ln":""},{"r":100,"t":"Revenge of the Pig (Buta no Fukushuu)","g":"Kinh dị, sinh tồn, hành động, isekai, 18+","st":"Chưa xác minh","mal":"","tot":"","vi":"","sum":"Cậu học sinh bị bắt nạt được bộ tộc lợn cưu mang ở dị giới; khi bạn cùng lớp tàn sát bộ tộc, cậu lên đường trả thù tất cả.","au":"Nitou Sau (cốt truyện); Kuroda Takayoshi (vẽ)","mega":[{"l":"Vol 1","u":"https://mega.nz/folder/T8Q3jSqJ#0olKUdJHo37dpMMFCHr5vQ"},{"l":"Vol 2","u":"https://mega.nz/folder/ztI2hbKQ#gcYh4ul5qS-BeDQao_Mkmg"},{"l":"Chap 21","u":"https://mega.nz/folder/ukxyxD6Y#bkrg2qejKZw-zL_Y_vXWRg"},{"l":"Chap 22","u":"https://mega.nz/folder/TthDzaiB#uH5MSOseXyjDKTkgNHCSfw"},{"l":"Chap 23","u":"https://mega.nz/folder/DpY0TCrJ#2Ed7EqIHI3Iu8zc7KXY1iQ"}],"drive":[],"src":"tổng-hợp-truyện [24]","ls":"","ln":""},{"r":101,"t":"Diagnosis From a Fallen Angel (Datenshi no Karte)","g":"Hành động, drama, ecchi, 18+","st":"Đang ra","mal":"","tot":"","vi":"2","sum":"Cô gái 'mang thông điệp của thiên thần' trừng trị những kẻ phạm tội lách luật mà cảnh sát bó tay.","au":"Tsukasa Shiori (cốt truyện); Soune Amaya (vẽ)","mega":[{"l":"Chap 1","u":"https://mega.nz/folder/GlgHASYD#82y9tsENZaLUJ_eXmLw5vw"},{"l":"Chap 2","u":"https://mega.nz/folder/2oBQhJJS#JIw5Q8PgjAvAk9TuYR6njA"}],"drive":[],"src":"tổng-hợp-truyện [12]","ls":"","ln":""}]</script><script>{
+const D=JSON.parse(document.getElementById('data').textContent);
+const DM=new Map(D.map(d=>[d.r,d]));
+const SV='Google Drive';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const coll=new Intl.Collator('vi',{numeric:true,sensitivity:'base'});
+const byTitle=(a,b)=>coll.compare(a.title||'',b.title||'');
+const FOLDER='application/vnd.google-apps.folder';
+let mcp=null, mcpState='wait';
+const tone=s=>s==='Mở được'?'t-ok':s==='Cần xem lại'?'t-warn':s?'t-bad':'t-none';
+const hue=t=>{let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))%360;return h};
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+
+/* ---------- reading state (MangaDex-style lists) ---------- */
+const STS=[['reading','Đang đọc'],['plan','Dự định đọc'],['reread','Đọc lại'],['hold','Tạm dừng'],['done','Đã đọc xong'],['drop','Bỏ dở']];
+const STN=Object.fromEntries(STS);
+const KEY='manga-lib-v2',NKEY='manga-chapcount-v1',PKEY='manga-prefs-v1';
+const lsGet=(k,f)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||f}catch(e){return f}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function sanitize(v){
+  const o={};if(!v||typeof v!=='object')return o;
+  if(STN[v.st])o.st=v.st;
+  o.read={};if(v.read&&typeof v.read==='object')for(const k of Object.keys(v.read).slice(0,2000))if(typeof k==='string'&&k.length<300)o.read[k]=1;
+  if(v.last&&typeof v.last==='object'&&Number.isInteger(v.last.i))o.last={i:v.last.i,name:String(v.last.name||'').slice(0,200),pg:Number.isInteger(v.last.pg)?v.last.pg:0};
+  if(num(v.ch))o.ch=num(v.ch);
+  if(num(v.score)&&v.score<=10)o.score=Math.round(v.score);
+  o.t=+v.t||0;return o;
+}
+let S={};{const raw=lsGet(KEY,{});for(const r in raw)if(DM.has(+r))S[r]=sanitize(raw[r])}
+{const old=lsGet('manga-reader-v1',null);if(old)for(const r in old)if(DM.has(+r)&&!S[r]&&old[r]&&Number.isInteger(old[r].i))S[r]={st:'reading',read:{},last:{i:old[r].i,name:String(old[r].name||''),pg:0},t:1}}
+const NCH=lsGet(NKEY,{});
+const PREF=Object.assign({w:'900px'},lsGet(PKEY,{}));
+const saveLocal=()=>lsSet(KEY,S);
+function seed(d){return d.rd?{st:'done',read:{},t:0}:d.at?{st:'reading',ch:d.at,read:{},t:0}:{read:{},t:0}}
+const st=r=>S[r]||seed(DM.get(r));
+function setS(r,patch,lazy){const b=st(r);S[r]={...b,read:{...(b.read||{})},...patch,t:Date.now()};saveLocal();queueSync(r,lazy?5000:700)}
+const ckey=c=>(c.g?c.g+' | ':'')+c.name;
+function progress(d){
+  const s=st(d.r),rc=Object.keys(s.read||{}).length,tot=num(NCH[d.r])||num(d.vi)||num(d.tot);
+  let done=Math.max(rc,num(s.ch));if(s.st==='done'&&tot)done=tot;
+  const pct=tot?Math.min(100,Math.round(100*done/tot)):null;
+  const label=tot?`${done}/${tot} chap`:done?`Tới chap ${done}`:'';
+  return {done,tot,pct,label};
+}
+const bar=p=>p.pct==null?'':`<div class="pbar" aria-hidden="true"><i style="width:${p.pct}%"></i></div>`;
+
+/* ---------- sync across devices (private per account) ---------- */
+let db=null,uid=null,synced=false;const timers={},writing={},again={};
+function setSync(k){const el=$('#sync');if(!el)return;el.textContent={ok:'Tiến độ đồng bộ theo tài khoản của bạn',slow:'Chưa tải được tiến độ đã lưu, đang thử lại',local:'Tiến độ lưu trên trình duyệt này',err:'Không lưu được tiến độ lên tài khoản, vẫn lưu trên trình duyệt này'}[k]||''}
+function queueSync(r,ms){if(!db)return;clearTimeout(timers[r]);timers[r]=setTimeout(()=>push(r),ms)}
+async function push(r){
+  if(!db||!synced||!S[r])return;
+  if(writing[r]){again[r]=1;return}
+  writing[r]=1;
+  try{await db.collection('data/users/'+uid).doc('s'+r).set(JSON.parse(JSON.stringify(S[r])))}
+  catch(e){if(e&&e.code==='unavailable'){again[r]=1}else setSync('err')}
+  finally{writing[r]=0;if(again[r]){again[r]=0;setTimeout(()=>push(r),1500+Math.random()*1000)}}
+}
+async function startSync(){
+  try{
+    const [x,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!x||!u){setSync('local');return}
+    const id=await u.id();if(!id){setSync('local');return}
+    db=x;uid=id;
+    const timer=setTimeout(()=>{if(!synced)setSync('slow')},10000);
+    db.collection('data/users/'+uid).onSnapshot(snap=>{
+      let ch=false;const remote={};
+      for(const doc of snap.docs){
+        const m=/^s(\d+)$/.exec(doc.id);if(!m||!doc.exists)continue;
+        const r=+m[1];if(!DM.has(r))continue;
+        const v=sanitize(doc.data());remote[r]=v.t;
+        if(!S[r]||v.t>(S[r].t||0)){S[r]=v;ch=true}
+      }
+      if(!snap.metadata.fromCache&&!synced){
+        synced=true;clearTimeout(timer);setSync('ok');
+        for(const r in S)if(S[r].t>(remote[r]||0))queueSync(+r,300+Math.random()*2000);
+      }
+      if(ch){saveLocal();refresh()}
+    },()=>{clearTimeout(timer);db=null;setSync('local')});
+  }catch(e){setSync('local')}
+}
+
+/* ---------- library ---------- */
+const F={tab:'all',pub:'',sort:'recent',here:false,q:'',gen:new Set()};
+const GENRES=(()=>{const c={};for(const d of D)for(let g of String(d.g||'').toLowerCase().split(/[,/;]| và /)){g=g.trim();if(g)c[g]=(c[g]||0)+1}
+  return Object.entries(c).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]).map(x=>x[0])})();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+const MOTIFS=[
+ [/cờ bạc|mahjong|lừa đảo|tài chính|game|đấu trí|giải đố|bỏ phiếu/,'dice'],
+ [/kinh dị|sát nhân|ma sói/,'eye'],
+ [/trinh thám|bí ẩn|suy luận|phá án|cổ vật/,'lens'],
+ [/sinh tồn|sinh tử|thoát hiểm/,'aim'],
+ [/viễn tưởng|khoa học/,'planet'],
+ [/giả tưởng|isekai|siêu nhiên|năng lực/,'spark'],
+ [/ẩm thực|du lịch|đời thường/,'bowl'],
+ [/hài/,'smile'],
+ [/tâm lý|chính trị|chiến thuật|thao túng/,'spiral'],
+ [/hành động|thể thao|phiêu lưu/,'slash']];
+const motif=d=>{const g=String(d.g||'').toLowerCase();for(const [re,m] of MOTIFS)if(re.test(g))return m;return 'book'};
+const g1=d=>String(d.g||'').split(/[,/;]/)[0].trim();
+function cover(d,cls=''){
+  const s=st(d.r),p=progress(d),h=hue(d.t);
+  const pill=cls!=='sm'&&s.st?`<span class="pill ${s.st}">${STN[s.st]}</span>`:'';
+  const pb=p.pct!=null&&p.done?`<span class="cvp"><i style="width:${p.pct}%"></i></span>`:'';
+  const art=d.cv?`<img src="covers/${d.r}.jpg" alt="" loading="lazy" decoding="async">`:'';
+  return `<div class="cv ${cls} ${d.cv?'':'fb'}" style="--h:${h}"><svg class="mo" viewBox="0 0 100 100" aria-hidden="true"><use href="#m-${motif(d)}"/></svg>${art}${pill}<span class="cvt">${!d.cv&&g1(d)?`<small>${esc(cap(g1(d)))}</small>`:''}${esc(d.t)}</span>${pb}</div>`;
+}
+document.addEventListener('error',e=>{const im=e.target;if(im&&im.tagName==='IMG'&&im.parentNode&&im.parentNode.classList.contains('cv')){im.parentNode.classList.add('fb');im.remove()}},true);
+function stats(){
+  let reading=0,done=0;for(const d of D){const s=st(d.r).st;if(s==='reading'||s==='reread')reading++;if(s==='done')done++}
+  $('#stats').innerHTML=[[D.length,'bộ trong thư viện'],[reading,'bộ đang đọc'],[done,'bộ đã đọc xong'],[D.filter(d=>d.drive.length).length,'bộ đọc được ở đây']].map(([n,l])=>`<div><b>${n}</b><small>${l}</small></div>`).join('');
+}
+function goHash(d){const s=st(d.r);return s.last&&d.drive.length?`doc-${d.r}-${s.last.i}`:`bo-${d.r}`}
+function shelf(){
+  const list=D.filter(d=>{const s=st(d.r).st;return s==='reading'||s==='reread'}).sort((a,b)=>(st(b.r).t||0)-(st(a.r).t||0)||coll.compare(a.t,b.t));
+  if(!list.length){$('#shelf').innerHTML=`<h2 class="sec">Đang đọc dở</h2><p class="meta">Chưa có bộ nào. Mở một bộ và chọn trạng thái "Đang đọc", hoặc đọc một chap có ảnh, bộ đó sẽ hiện ở đây.</p>`;return}
+  $('#shelf').innerHTML=`<h2 class="sec">Đang đọc dở <small class="meta">(${list.length})</small></h2><div class="row">${list.map(d=>{const s=st(d.r),p=progress(d);
+    const where=s.last?s.last.name+(s.last.pg?`, trang ${s.last.pg+1}`:''):s.ch?`Tới chap ${s.ch}`:'Chưa ghi chap';
+    return `<div class="cont">${cover(d,'sm')}<div class="ci"><b>${esc(d.t)}</b><span class="meta">${esc(where)}</span>${bar(p)}${p.label&&p.label!==where?`<span class="meta">${esc(p.label)}</span>`:''}<button class="go" data-go="${esc(goHash(d))}">${s.last&&d.drive.length?'Đọc tiếp':'Mở bộ'}</button></div></div>`}).join('')}</div>`;
+}
+function tabs(){
+  const cnt={all:D.length,none:0};for(const [k] of STS)cnt[k]=0;
+  for(const d of D){const s=st(d.r).st;cnt[s||'none']++}
+  const T=[['all','Tất cả'],...STS,['none','Chưa xếp']];
+  $('#tabs').innerHTML=T.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${F.tab===k}">${l}<small>${cnt[k]}</small></button>`).join('');
+}
+function chips(){$('#chips').innerHTML=GENRES.map(g=>`<button data-g="${esc(g)}" aria-pressed="${F.gen.has(g)}">${esc(cap(g))}</button>`).join('')+(F.gen.size?'<button data-g="" aria-pressed="false">Bỏ lọc thể loại</button>':'')}
+function lib(){
+  stats();shelf();tabs();chips();
+  const qq=F.q.trim().toLowerCase();
+  let list=D.filter(d=>{
+    const s=st(d.r),g=String(d.g||'').toLowerCase();
+    if(F.tab==='none'?s.st:F.tab!=='all'&&s.st!==F.tab)return false;
+    if(F.pub&&d.st!==F.pub)return false;
+    if(F.here&&!d.drive.length)return false;
+    for(const x of F.gen)if(!g.includes(x))return false;
+    return !qq||[d.t,d.au,d.g].join(' ').toLowerCase().includes(qq);
+  });
+  const S2={title:(a,b)=>coll.compare(a.t,b.t),mal:(a,b)=>num(b.mal)-num(a.mal)||coll.compare(a.t,b.t),score:(a,b)=>(st(b.r).score||0)-(st(a.r).score||0)||coll.compare(a.t,b.t),
+    prog:(a,b)=>(progress(b).pct??-1)-(progress(a).pct??-1)||coll.compare(a.t,b.t),recent:(a,b)=>(st(b.r).t||0)-(st(a.r).t||0)||coll.compare(a.t,b.t)};
+  list.sort(S2[F.sort]||S2.title);
+  $('#grid').innerHTML=list.length?list.map(d=>{
+    const s=st(d.r),p=progress(d);
+    return `<button class="card" data-r="${d.r}">${cover(d)}<div class="cbody">
+    <div class="meta one">${esc(d.g||'Chưa rõ thể loại')}</div>
+    <div class="meta">${esc(d.st||'')}${d.mal?' · MAL '+esc(d.mal):''}${s.score?' · Bạn chấm '+s.score:''}</div>
+    ${d.drive.length?`<div><span class="tag ${tone(d.ls)}">${esc(d.ls||'Chưa kiểm tra')}</span></div>`:''}
+    ${p.label?`<div class="meta">${esc(p.label)}</div>`:''}</div></button>`}).join(''):'<p class="empty">Không có bộ nào khớp.</p>';
+}
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash='bo-'+c.dataset.r});
+$('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+$('#q').addEventListener('input',e=>{F.q=e.target.value;lib()});
+$('#f-pub').addEventListener('change',e=>{F.pub=e.target.value;lib()});
+$('#f-sort').addEventListener('change',e=>{F.sort=e.target.value;lib()});
+$('#f-here').addEventListener('click',e=>{F.here=!F.here;e.currentTarget.setAttribute('aria-pressed',F.here);lib()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){F.tab=b.dataset.tab;lib()}});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;if(!g)F.gen.clear();else F.gen.has(g)?F.gen.delete(g):F.gen.add(g);lib()});
+
+/* ---------- drive calls ---------- */
+const CACHE={cache:{staleTime:6*3600e3,gcTime:7*864e5}};
+function errText(e){
+  const c=e&&e.code;
+  if(c==='needs_reauth')return 'Kết nối Google Drive đã hết hạn. Kết nối lại trong claude.ai, mục Settings → Connectors.';
+  if(c==='server_not_connected')return 'Google Drive chưa được kết nối. Kiểm tra claude.ai, mục Settings → Connectors.';
+  if(c==='approval_required'||c==='not_in_manifest'||c==='consent_required')return 'Trang cần bạn cho phép dùng Google Drive. Bấm thử lại để được hỏi.';
+  if(c==='selection_required')return 'Bạn có nhiều kết nối Google Drive, hãy chọn một khi được hỏi.';
+  if(c==='server_unavailable')return 'Google Drive chưa trả lời, thử lại sau ít phút.';
+  if(c==='response_too_large')return 'Ảnh quá lớn để tải qua kết nối.';
+  if(c==='held_export'&&e.message)return e.message;
+  return 'Không tải được từ Google Drive'+(e&&e.message?': '+e.message:'.');
+}
+function payloadOf(r){
+  let p=r&&r.payload;
+  if(typeof p==='string'){try{p=JSON.parse(p)}catch(e){}}
+  return p||{};
+}
+async function call(tool,input,opt){
+  try{return await mcp.callTool(SV,tool,input,opt)}
+  catch(e){if(e&&e.retryable){await new Promise(r=>setTimeout(r,(e.retryAfterMs||1200)+Math.random()*600));return mcp.callTool(SV,tool,input,opt)}throw e}
+}
+const kids={};
+async function children(id){
+  if(kids[id])return kids[id];
+  let all=[],tok;
+  do{
+    const inp={query:`parentId = '${id}'`,excludeContentSnippets:true,pageSize:1000};
+    if(tok)inp.pageToken=tok;
+    const p=payloadOf(await call('search_files',inp,CACHE));
+    all=all.concat(p.files||[]);tok=p.nextPageToken;
+  }while(tok&&all.length<5000);
+  return kids[id]=all.sort(byTitle);
+}
+const isImg=f=>/^image\//.test(f.mimeType||'');
+const isPdf=f=>f.mimeType==='application/pdf';
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const fileUrl=f=>safeUrl(f.viewUrl)||('https://drive.google.com/file/d/'+encodeURIComponent(f.id)+'/view');
+
+/* ---------- chapters ---------- */
+const CH={};
+async function chapters(d){
+  if(CH[d.r])return CH[d.r];
+  const out=[];
+  for(const L of d.drive){
+    if(L.k==='p'){out.push({g:'',name:L.l,pdf:L.u});continue}
+    let kid;
+    try{kid=await children(L.id)}catch(e){out.push({g:L.l,name:L.l,err:errText(e),open:L.u});continue}
+    const fold=kid.filter(f=>f.mimeType===FOLDER),files=kid.filter(f=>f.mimeType!==FOLDER);
+    const grp=d.drive.filter(x=>x.k==='f').length>1?L.l:'';
+    if(!kid.length){out.push({g:grp,name:L.l,open:L.u,hidden:true});continue}
+    if(files.some(isImg)&&!fold.length){out.push({g:grp,name:L.l,folder:L.id,open:L.u});continue}
+    for(const f of files.filter(isPdf))out.push({g:grp,name:f.title.replace(/\.pdf$/i,''),pdf:fileUrl(f)});
+    for(const f of fold)out.push({g:grp,name:f.title.trim(),folder:f.id,open:safeUrl(f.viewUrl)});
+  }
+  return CH[d.r]=out;
+}
+async function pagesOf(ch){
+  if(ch.pages)return ch.pages;
+  let kid=await children(ch.folder);
+  let imgs=kid.filter(isImg),pdfs=kid.filter(isPdf);
+  if(!imgs.length&&!pdfs.length){
+    for(const f of kid.filter(f=>f.mimeType===FOLDER)){const k2=await children(f.id);imgs=imgs.concat(k2.filter(isImg));pdfs=pdfs.concat(k2.filter(isPdf))}
+  }
+  ch.pdfs=pdfs;return ch.pages=imgs;
+}
+
+/* ---------- series view ---------- */
+let cur=null,pendingSeries=null;
+const readable=c=>!!(c.folder||c.pdf);
+function panel(d){
+  const s=st(d.r),p=progress(d);
+  const opts=`<option value="">Chưa xếp</option>`+STS.map(([k,l])=>`<option value="${k}"${s.st===k?' selected':''}>${l}</option>`).join('');
+  const sc=`<option value="">Chưa chấm</option>`+[10,9,8,7,6,5,4,3,2,1].map(n=>`<option value="${n}"${s.score===n?' selected':''}>${n}</option>`).join('');
+  const go=s.last&&d.drive.length?`<button class="pri" id="s-go" data-go="doc-${d.r}-${s.last.i}">Đọc tiếp: ${esc(s.last.name)}</button>`:'';
+  $('#s-panel').innerHTML=`<label>Trạng thái đọc<select id="s-st">${opts}</select></label>
+  <label>Điểm của bạn<select id="s-score">${sc}</select></label>
+  <label>Đang đọc tới chap<input id="s-ch" type="number" min="0" step="0.1" inputmode="decimal" value="${s.ch||''}"></label>
+  <div class="pw"><span>Tiến độ: <b>${esc(p.label||'chưa có')}</b>${p.pct!=null?` (${p.pct}%)`:''}</span>${bar(p)}</div>${go}`;
+}
+$('#s-panel').addEventListener('change',e=>{
+  if(!cur)return;const r=cur.r;
+  if(e.target.id==='s-st'){const v=e.target.value;setS(r,{st:STN[v]?v:undefined});panel(cur)}
+  if(e.target.id==='s-score'){setS(r,{score:num(e.target.value)||undefined})}
+  if(e.target.id==='s-ch'){const v=num(e.target.value);const s=st(r);setS(r,{ch:v||undefined,st:v&&!s.st?'reading':s.st});panel(cur)}
+});
+$('#s-panel').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+async function showSeries(r){
+  const d=DM.get(r);if(!d){location.hash='';return}
+  cur=d;view('series');
+  const f=[['Tình trạng',d.st],['Tác giả',d.au],['Điểm MAL',d.mal],['Tổng chap gốc',d.tot],['Chap tiếng Việt',d.vi],['Discord',d.src]].filter(x=>x[1]);
+  $('#s-head').innerHTML=`<div class="stop">${cover(d,'big')}<div class="stt"><h2>${esc(d.t)}</h2><div class="facts">${f.map(([k,v])=>`<span>${k}: <b>${esc(v)}</b></span>`).join('')}</div></div></div>
+  ${d.g?`<div class="facts">Thể loại: <b>${esc(d.g)}</b></div>`:''}
+  ${d.sum?`<p class="sum">${esc(d.sum)}</p>`:''}
+  ${d.ln?`<div class="note"><b>${esc(d.ls)}.</b> ${esc(d.ln)}</div>`:''}`;
+  panel(d);
+  renderChaps(d);
+}
+async function renderChaps(d){
+  const body=$('#s-body');
+  const extra=`${d.mega.length||d.drive.length?`<div class="group">Mở ngoài trang</div><div class="links">${d.drive.map(L=>`<a href="${esc(L.u)}" target="_blank" rel="noopener">Drive: ${esc(L.l)}</a>`).join('')}${d.mega.map(L=>`<a href="${esc(L.u)}" target="_blank" rel="noopener">${esc(L.l)}</a>`).join('')}</div>`:''}`;
+  if(!d.drive.length){body.innerHTML=`<p class="msg">Bộ này chưa có link Drive nên chưa đọc được ở đây. Bạn vẫn ghi tiến độ bằng ô "Đang đọc tới chap" phía trên.</p>${extra}`;return}
+  if(!mcp){body.innerHTML=`<p class="msg">${mcpState==='wait'?'Đang kết nối Google Drive…':'Trang này chưa dùng được Google Drive của bạn, nên chỉ mở được chap qua link bên dưới.'}</p>${extra}`;if(mcpState==='wait')pendingSeries=d.r;return}
+  if(!CH[d.r])body.innerHTML='<p class="msg">Đang đọc danh sách chap từ Drive…</p>';
+  let ch;try{ch=await chapters(d)}catch(e){body.innerHTML=`<p class="msg">${esc(errText(e))}</p>${extra}`;return}
+  if(cur!==d)return;
+  const n=ch.filter(readable).length;
+  if(n&&NCH[d.r]!==n){NCH[d.r]=n;lsSet(NKEY,NCH);panel(d)}
+  const s=st(d.r),last=s.last&&s.last.i,rd=s.read||{};
+  let html=`<div class="tools"><button data-all="1">Đánh dấu đã đọc hết</button><button data-all="0">Bỏ đánh dấu tất cả</button></div>`,g=null;
+  ch.forEach((c,i)=>{
+    if(c.g!==g){if(g!==null)html+='</div>';g=c.g;html+=(g?`<div class="group">${esc(g)}</div>`:'<div class="group">Chap</div>')+'<div class="chaps">'}
+    const k=ckey(c),isR=!!rd[k],cls=`chap${i===last?' last':''}${isR?' read':''}${readable(c)?'':' dead'}`;
+    const tick=readable(c)?`<button class="tick" data-k="${esc(k)}" aria-pressed="${isR}" aria-label="${isR?'Bỏ đánh dấu đã đọc':'Đánh dấu đã đọc'} ${esc(c.name)}">✓</button>`:'';
+    const sub=i===last?'Đang đọc':isR?'Đã đọc':'';
+    if(c.folder)html+=`<div class="${cls}"><button class="open" data-i="${i}">${esc(c.name)}<small>${sub||'Đọc'}</small></button>${tick}</div>`;
+    else if(c.pdf)html+=`<div class="${cls}"><a class="open" href="${esc(c.pdf)}" target="_blank" rel="noopener">${esc(c.name)}<small>${sub?sub+', ':''}PDF, mở trên Drive</small></a>${tick}</div>`;
+    else html+=`<div class="${cls}"><a class="open" href="${esc(c.open)}" target="_blank" rel="noopener">${esc(c.name)}<small>${esc(c.err||(c.hidden?'Kết nối không thấy file, mở trên Drive':'Mở trên Drive'))}</small></a></div>`;
+  });
+  body.innerHTML=html+'</div>'+extra;
+}
+$('#s-body').addEventListener('click',e=>{
+  if(!cur)return;const d=cur;
+  const o=e.target.closest('button.open');if(o){location.hash=`doc-${d.r}-${o.dataset.i}`;return}
+  const t=e.target.closest('button.tick');
+  if(t){const k=t.dataset.k,s=st(d.r),rd={...(s.read||{})};if(rd[k])delete rd[k];else rd[k]=1;
+    setS(d.r,{read:rd,st:s.st||'reading'});t.setAttribute('aria-pressed',!!rd[k]);t.parentElement.classList.toggle('read',!!rd[k]);panel(d);return}
+  const a=e.target.closest('[data-all]');
+  if(a&&CH[d.r]){const rd={};if(a.dataset.all==='1')for(const c of CH[d.r])if(readable(c))rd[ckey(c)]=1;
+    setS(d.r,{read:rd});renderChaps(d);panel(d)}
+});
+$('#s-back').addEventListener('click',()=>location.hash='');
+
+/* ---------- reader ---------- */
+let urls=[],io=null,io2=null,io3=null,queue=[],active=0,token=0,rd=null;
+function cleanup(){token++;active=0;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];queue=[];for(const o of [io,io2,io3])if(o)o.disconnect();$('#r-pages').innerHTML='';$('#r-end').innerHTML='';$('#r-resume').innerHTML='';$('#r-pgn').textContent=''}
+function b64Blob(b64,type){const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type})}
+function imgFrom(res){
+  for(const c of res.content||[]){
+    if(c.type==='image'&&c.data)return b64Blob(c.data,c.mimeType||'image/jpeg');
+    if(c.type==='resource'&&c.resource&&c.resource.blob)return b64Blob(c.resource.blob,c.resource.mimeType||'image/jpeg');
+  }
+  const p=payloadOf(res);
+  const b=p.content&&p.content!=='(file sent separately)'?p.content:p.data||p.base64;
+  if(typeof b==='string'&&b.length>100)return b64Blob(b,p.mimeType||'image/jpeg');
+  return null;
+}
+function pump(){
+  while(active<3&&queue.length){
+    const el=queue.shift();if(el.dataset.st)continue;el.dataset.st='1';active++;
+    const t=token,f=rd.pages[+el.dataset.n];
+    call('download_file_content',{fileId:f.id},CACHE).then(res=>{
+      if(t!==token)return;const bl=imgFrom(res);
+      if(!bl)throw {code:'x',message:'không đọc được dữ liệu ảnh'};
+      const u=URL.createObjectURL(bl);urls.push(u);
+      const im=new Image();im.alt=`Trang ${+el.dataset.n+1}`;im.src=u;el.textContent='';el.appendChild(im);el.classList.add('done');
+    }).catch(e=>{if(t!==token)return;el.innerHTML=`<div class="err">Trang ${+el.dataset.n+1}: ${esc(errText(e))}<br><a href="${esc(fileUrl(f))}" target="_blank" rel="noopener">Mở trang này trên Drive</a> · <button class="retry">Thử lại</button></div>`;el.dataset.st=''})
+    .finally(()=>{if(t===token){active--;pump()}});
+  }
+}
+function want(el){const n=+el.dataset.n;const all=[...$('#r-pages').children];for(let k=n;k<Math.min(n+4,all.length);k++)if(!all[k].dataset.st&&!queue.includes(all[k]))queue.push(all[k]);pump()}
+$('#r-pages').addEventListener('click',e=>{if(e.target.classList.contains('retry')){const el=e.target.closest('.pg');el.textContent='Đang tải…';queue.unshift(el);pump()}});
+async function showReader(r,i){
+  const d=DM.get(r);if(!d)return;
+  if(!mcp){if(mcpState==='wait'){view('reader');$('#r-pages').innerHTML='<div class="pg">Đang kết nối Google Drive…</div>';return}location.hash='bo-'+r;return}
+  cleanup();view('reader');cur=d;
+  const t=token;
+  $('#r-pages').innerHTML='<div class="pg">Đang đọc danh sách trang…</div>';
+  let ch;try{ch=await chapters(d)}catch(e){$('#r-pages').innerHTML=`<div class="pg">${esc(errText(e))}</div>`;return}
+  const list=ch.map((c,k)=>({c,k})).filter(x=>x.c.folder);
+  const c=ch[i];if(!c||!c.folder){location.hash='bo-'+r;return}
+  const name=(c.g?c.g+' · ':'')+c.name;
+  $('#r-ttl').textContent=`${d.t} · ${name}`;
+  $('#r-sel').innerHTML=list.map(x=>`<option value="${x.k}"${x.k===i?' selected':''}>${esc((x.c.g?x.c.g+' · ':'')+x.c.name)}</option>`).join('');
+  const pos=list.findIndex(x=>x.k===i),prev=list[pos-1],next=list[pos+1];
+  $('#r-prev').disabled=!prev;$('#r-next').disabled=!next;
+  $('#r-prev').onclick=()=>prev&&(location.hash=`doc-${r}-${prev.k}`);
+  $('#r-next').onclick=()=>next&&(location.hash=`doc-${r}-${next.k}`);
+  let pages;try{pages=await pagesOf(c)}catch(e){if(t===token)$('#r-pages').innerHTML=`<div class="pg">${esc(errText(e))}</div>`;return}
+  if(t!==token)return;
+  rd={pages};
+  const s0=st(r),resume=s0.last&&s0.last.i===i&&s0.last.pg>0&&s0.last.pg<pages.length?s0.last.pg:0;
+  setS(r,{last:{i,name,pg:resume},st:!s0.st||s0.st==='plan'||s0.st==='hold'?'reading':s0.st});
+  const pdfLinks=(c.pdfs||[]).map(f=>`<a href="${esc(fileUrl(f))}" target="_blank" rel="noopener" style="color:#ff8a84">${esc(f.title)}</a>`).join(' · ');
+  if(!pages.length){$('#r-pages').innerHTML=`<div class="pg"><div class="err">${pdfLinks?'Chap này là PDF: '+pdfLinks:'Thư mục chap này trống trên Drive.'}</div></div>`}
+  else{
+    $('#r-pages').innerHTML=pages.map((f,n)=>`<div class="pg" data-n="${n}">Trang ${n+1}/${pages.length}</div>`).join('');
+    io=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting)want(en.target)},{rootMargin:'1200px 0px'});
+    let lastSaved=resume;
+    io2=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting){const n=+en.target.dataset.n;$('#r-pgn').textContent=`Trang ${n+1}/${pages.length}`;
+      if(n!==lastSaved&&t===token){lastSaved=n;const s=st(r);setS(r,{last:{i,name,pg:n}},true)}}},{rootMargin:'-45% 0px -50% 0px'});
+    for(const el of $('#r-pages').children){io.observe(el);io2.observe(el)}
+  }
+  const isLast=!next;
+  const markRead=()=>{const s=st(r);const k=ckey(c);if(s.read&&s.read[k])return false;setS(r,{read:{...(s.read||{}),[k]:1}});return true};
+  $('#r-end').innerHTML=`<p id="e-note"></p>${pdfLinks?`<p>${pdfLinks}</p>`:''}<button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Chap sau: ${esc(next.c.name)}</button>`:`<button class="pri" id="e-done">Đánh dấu đã đọc xong cả bộ</button>`}`;
+  $('#e-list').onclick=()=>location.hash='bo-'+r;
+  if(next)$('#e-next').onclick=()=>location.hash=`doc-${r}-${next.k}`;
+  else $('#e-done').onclick=()=>{setS(r,{st:'done'});$('#e-done').textContent='Đã chuyển bộ này sang "Đã đọc xong"';$('#e-done').disabled=true};
+  if(pages.length){io3=new IntersectionObserver(es=>{for(const en of es)if(en.isIntersecting&&t===token){markRead();$('#e-note').textContent=isLast?'Bạn đã đọc tới chap mới nhất có trên Drive.':'Đã đánh dấu chap này là đã đọc.';io3.disconnect()}});io3.observe($('#r-end'))}
+  scrollTo(0,0);
+  if(resume){
+    $('#r-resume').innerHTML=`Đang mở tiếp từ trang ${resume+1}.<button id="r-top">Đọc từ trang 1</button>`;
+    $('#r-top').onclick=()=>{$('#r-resume').innerHTML='';scrollTo(0,0)};
+    requestAnimationFrame(()=>{const el=$('#r-pages').children[resume];if(el)el.scrollIntoView({block:'start'})});
+  }
+}
+$('#r-sel').addEventListener('change',e=>location.hash=`doc-${cur.r}-${e.target.value}`);
+$('#r-back').addEventListener('click',()=>location.hash='bo-'+cur.r);
+$('#r-w').value=PREF.w;$('#r-pages').style.setProperty('--pw',PREF.w);
+$('#r-w').addEventListener('change',e=>{PREF.w=e.target.value;lsSet(PKEY,PREF);$('#r-pages').style.setProperty('--pw',PREF.w)});
+addEventListener('scroll',()=>{if($('#reader').style.display!=='block')return;const h=document.documentElement;$('#r-prog').style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'},{passive:true});
+addEventListener('keydown',e=>{if($('#reader').style.display!=='block'||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('#r-next').click();if(e.key==='ArrowLeft')$('#r-prev').click()});
+
+/* ---------- routing ---------- */
+function view(v){for(const id of ['lib','series','reader'])$('#'+id).style.display=id===v?'block':'none';if(v!=='reader')cleanup()}
+function route(){
+  const h=location.hash.slice(1);let m;
+  if(m=h.match(/^doc-(\d+)-(\d+)$/))showReader(+m[1],+m[2]);
+  else if(m=h.match(/^bo-(\d+)$/)){showSeries(+m[1]);scrollTo(0,0)}
+  else{cur=null;view('lib');lib()}
+}
+function refresh(){
+  const v=['lib','series','reader'].find(id=>$('#'+id).style.display==='block');
+  if(v==='lib')lib();
+  else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
+}
+addEventListener('hashchange',route);
+route();
+startSync();
+
+/* ---------- connect ---------- */
+(async()=>{
+  try{mcp=window.claude&&await window.claude.use('mcp')}catch(e){mcp=null}
+  mcpState=mcp?'ok':'none';
+  $('#conn').textContent=mcp?'Đọc từ Google Drive của bạn':'Không dùng được Google Drive ở đây, chap mở qua link';
+  if(location.hash.startsWith('#bo-')||location.hash.startsWith('#doc-'))route();
+})();
+}
+</script></body></html>
