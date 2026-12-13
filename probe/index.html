@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>probe</title>
+<style>body{font:13px monospace}img{width:120px;border:1px solid #999}</style>
+<pre id="out">start</pre>
+<img id="cv" src="https://uploads.mangadex.org/covers/32c51d2c-a90e-4937-ae35-b1d78fbff3f7/db9313f3-d9d8-401a-9263-9f07fefd7650.jpg.256.jpg">
+<iframe src="https://drive.google.com/file/d/18bbyieP_56ro2j-MUiH0N4z_gtvhEqLw/preview" width="300" height="200"></iframe>
+<script type="module">
+const o=document.getElementById('out');const log=s=>o.textContent+='\n'+s;
+document.getElementById('cv').onload=e=>log('IMG ok '+e.target.naturalWidth+'x'+e.target.naturalHeight);
+document.getElementById('cv').onerror=()=>log('IMG fail');
+try{const r=await fetch('https://api.mangadex.org/manga?title=Akagi&limit=1');log('MD api '+r.status+' '+(await r.text()).slice(0,80))}catch(e){log('MD api ERR '+e)}
+try{const {File}=await import('https://esm.sh/megajs@1.3.7');
+ const f=File.fromURL('https://mega.nz/folder/O1BQUKgD#JiDWVVpdHLOhv08OQrN99w');await f.loadAttributes();
+ log('MEGA root '+f.name+' kids '+(f.children||[]).length);
+ const walk=(n,d)=>{for(const c of n.children||[]){log(' '.repeat(d)+c.name+' '+(c.size||'')+(c.directory?'/':''));if(d<2)walk(c,d+1)}};walk(f,1);
+ const imgs=[];const coll=n=>{for(const c of n.children||[]){if(c.directory)coll(c);else imgs.push(c)}};coll(f);
+ if(imgs[0]){const b=await imgs[0].downloadBuffer();log('MEGA dl '+imgs[0].name+' '+b.length);const u=URL.createObjectURL(new Blob([b]));const im=new Image();im.src=u;im.width=120;document.body.append(im)}
+}catch(e){log('MEGA ERR '+e)}
+log('done');
+</script>
