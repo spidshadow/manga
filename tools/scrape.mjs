@@ -11,8 +11,9 @@ const natural = (a, b) => a.n.localeCompare(b.n, undefined, { numeric: true, sen
 const b64 = buf => Buffer.from(buf).toString('base64url');
 
 const old = fs.existsSync('data/src.json') ? JSON.parse(fs.readFileSync('data/src.json', 'utf8')) : {};
-const out = { gen: new Date().toISOString(), mega: old.mega || {}, drive: old.drive || {}, covers: old.covers || {} };
+const out = { gen: new Date().toISOString(), mega: old.mega || {}, drive: old.drive || {}, covers: old.covers || {}, coverVer: old.coverVer };
 const only = (process.env.ONLY || 'mega,drive,covers').split(',');
+if (out.coverVer !== 2) { for (const r of Object.keys(out.covers)) fs.rmSync(`covers/${r}.jpg`, { force: true }); out.covers = {}; out.coverVer = 2; }
 
 // ---------- Mega ----------
 function megaNode(n) {
@@ -82,30 +83,48 @@ async function save(url, file) {
   if (b.length < 3000) throw new Error('ảnh quá nhỏ');
   fs.writeFileSync(file, b);
 }
+const STOP = new Set(['cốt', 'truyện', 'họa', 'hoạ', 'nguyên', 'tác', 'tranh', 'story', 'art', 'and', 'the']);
+const toks = s => new Set(norm(s).split(' ').filter(w => w.length >= 3 && !STOP.has(w)));
+function authorOk(it, people) {
+  if (!it.au) return null;
+  const a = toks(it.au);
+  return people.some(p => [...toks(p)].some(w => a.has(w)));
+}
 async function findCover(it) {
   const want = new Set(names(it).map(norm));
+  const cands = [];
   for (const q of names(it)) {
-    const u = 'https://api.mangadex.org/manga?limit=10&includes[]=cover_art&title=' + encodeURIComponent(q) +
-      ['safe', 'suggestive', 'erotica', 'pornographic'].map(x => '&contentRating[]=' + x).join('');
-    const j = await getJSON(u); await sleep(300);
+    let j;
+    try {
+      j = await getJSON('https://api.mangadex.org/manga?limit=15&includes[]=cover_art&includes[]=author&includes[]=artist&title=' + encodeURIComponent(q) +
+        ['safe', 'suggestive', 'erotica', 'pornographic'].map(x => '&contentRating[]=' + x).join(''));
+    } catch (e) { continue; }
+    await sleep(300);
     for (const m of j.data || []) {
+      if (cands.some(c => c.id === m.id)) continue;
       const all = [...Object.values(m.attributes.title || {}), ...(m.attributes.altTitles || []).flatMap(o => Object.values(o))];
       if (!all.some(x => want.has(norm(x)))) continue;
       const cv = (m.relationships || []).find(x => x.type === 'cover_art');
       if (!cv?.attributes?.fileName) continue;
-      return { src: 'mangadex', id: m.id, name: m.attributes.title.en || Object.values(m.attributes.title)[0], url: `https://uploads.mangadex.org/covers/${m.id}/${cv.attributes.fileName}.512.jpg` };
+      const people = (m.relationships || []).filter(x => x.type === 'author' || x.type === 'artist').map(x => x.attributes?.name || '');
+      cands.push({ src: 'mangadex', id: m.id, people, name: m.attributes.title.en || Object.values(m.attributes.title)[0], url: `https://uploads.mangadex.org/covers/${m.id}/${cv.attributes.fileName}.512.jpg` });
     }
   }
-  for (const q of names(it)) {
-    const j = await getJSON('https://api.jikan.moe/v4/manga?limit=10&q=' + encodeURIComponent(q)); await sleep(1200);
+  for (const q of names(it).slice(0, 3)) {
+    let j;
+    try { j = await getJSON('https://api.jikan.moe/v4/manga?limit=10&q=' + encodeURIComponent(q)); } catch (e) { await sleep(1500); continue; }
+    await sleep(1200);
     for (const m of j.data || []) {
       const all = [m.title, m.title_english, m.title_japanese, ...(m.title_synonyms || []), ...(m.titles || []).map(x => x.title)];
       if (!all.some(x => want.has(norm(x)))) continue;
       const img = m.images?.jpg?.large_image_url || m.images?.jpg?.image_url;
-      if (img) return { src: 'myanimelist', id: m.mal_id, name: m.title, url: img };
+      if (img) cands.push({ src: 'myanimelist', id: m.mal_id, people: (m.authors || []).map(a => a.name), name: m.title, url: img });
     }
   }
-  return null;
+  if (!cands.length) return null;
+  if (it.au) return cands.find(c => authorOk(it, c.people)) || null;
+  const md = cands.filter(c => c.src === 'mangadex');
+  return md.length === 1 ? md[0] : (!md.length && cands.length === 1 ? cands[0] : null);
 }
 
 // ---------- chạy ----------
@@ -126,7 +145,7 @@ for (const it of input) {
     try {
       const c = await findCover(it);
       if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name }; }
-      log.push(`bìa ${it.r} ${it.t}: ${c ? c.src + ' ' + c.name : 'không thấy'}`);
+      log.push(`bìa ${it.r} ${it.t}: ${c ? c.src + ' ' + c.name + ' / ' + c.people.join(', ') : 'không thấy'}`);
     } catch (e) { log.push(`bìa ${it.r} ${it.t}: lỗi ${e.message}`); }
   }
 }
