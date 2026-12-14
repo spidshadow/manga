@@ -216,7 +216,8 @@
   "drive": [],
   "au": "Fukumoto Nobuyuki",
   "cvq": [
-   "Ten: Tenhoudouri no Kaidanji"
+   "Ten - Tenhoudouri no Kaidanji",
+   "Ten Tenhoudouri no Kaidanji"
   ]
  },
  {
@@ -260,7 +261,8 @@
   "cvq": [
    "The Kindaichi Case Files",
    "Kindaichi Shounen no Jikenbo"
-  ]
+  ],
+  "cvid": "mangadex:ced910fb-8542-48bd-b87a-5ff662185295"
  },
  {
   "r": 28,
@@ -392,7 +394,8 @@
   "drive": [],
   "au": "Kamiya Yuu (nguyên tác)",
   "cvq": [
-   "No Game No Life"
+   "No Game No Life",
+   "No Game, No Life"
   ]
  },
  {
@@ -545,7 +548,8 @@
   "cvq": [
    "Zangekikan",
    "Kyoufu no Yakata Zangekikan"
-  ]
+  ],
+  "cvid": "mangadex:a5d0a2eb-2640-43b4-bc1a-68430060bdce"
  },
  {
   "r": 52,
@@ -782,7 +786,8 @@
   "au": "Shingo Honda",
   "cvq": [
    "Psycho x Past"
-  ]
+  ],
+  "cvid": "mangadex:05d90d16-6530-46c9-8593-80664caf4871"
  },
  {
   "r": 61,
@@ -1168,7 +1173,8 @@
   "au": "Kago Shintaro",
   "cvq": [
    "Ibutsu Konnyuu"
-  ]
+  ],
+  "cvid": "mangadex:e37d5f6a-a165-4f17-a4a7-51eba677ec8d"
  },
  {
   "r": 77,
@@ -1359,7 +1365,8 @@
   "au": "Miku (cốt truyện); Kanata Kitomo (vẽ)",
   "cvq": [
    "Bushinden"
-  ]
+  ],
+  "cvid": "mangadex:295f7b2e-4e75-49de-84a3-dfefe3b95342"
  },
  {
   "r": 85,
@@ -1628,7 +1635,8 @@
   "au": "Katarina (cốt truyện); Fuji Ryousuke (vẽ)",
   "cvq": [
    "Shangri-La Frontier: Kusoge Hunter, Kamige ni Idoman to su"
-  ]
+  ],
+  "cvid": "mangadex:29ab6984-7c1d-4d45-b925-25aa082b492e"
  },
  {
   "r": 97,
@@ -2128,7 +2136,8 @@
   "cvq": [
    "Worst Gaiden: Zetton Sensei",
    "Zetton Sensei"
-  ]
+  ],
+  "cvid": "mangadex:05c29e85-71c1-4f78-95cd-a03e68d9523c"
  },
  {
   "r": 127,
@@ -2391,7 +2400,8 @@
   "au": "",
   "cvq": [
    "Kiriko"
-  ]
+  ],
+  "cvid": "mangadex:ff581dd8-000e-4584-8ee3-d852c5f325ce"
  },
  {
   "r": 147,
@@ -2431,7 +2441,8 @@
   "cvq": [
    "Worst Gaiden: Dokuro",
    "Dokuro"
-  ]
+  ],
+  "cvid": "mangadex:9ccf4f07-818a-4a8d-8caa-6538b06447f6"
  },
  {
   "r": 150,
@@ -2941,7 +2952,8 @@
   "cvq": [
    "Worst Gaiden: Saburoku Santa",
    "Na mo naki Karasutachi"
-  ]
+  ],
+  "cvid": "mangadex:c5ed17f7-d52b-48f6-b574-fadcf75ab0d1"
  },
  {
   "r": 191,
@@ -3039,7 +3051,8 @@
   "cvq": [
    "Kuzu: Another Crows",
    "Kuzu"
-  ]
+  ],
+  "cvid": "mangadex:081d25db-d663-4eed-9899-fba7cb246ba3"
  },
  {
   "r": 197,
@@ -3126,7 +3139,8 @@
   "au": "",
   "cvq": [
    "Hideout"
-  ]
+  ],
+  "cvid": "mangadex:060efa4f-3cfc-4555-b6a8-634d7dc84aa9"
  },
  {
   "r": 202,
