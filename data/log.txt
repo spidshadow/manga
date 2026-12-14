@@ -1,13 +1,13 @@
-bìa 5 Akagi: không thấy
+bìa 5 Akagi: mangadex Akagi: Yami ni Oritatta Tensai / Fukumoto Nobuyuki, Fukumoto Nobuyuki
 bìa 23 Ten: không thấy
 bìa 26 Secret: không thấy
 bìa 27 Kindaichi Shounen no Jikenbo: không thấy
-bìa 37 Danganronpa (manga): không thấy
+bìa 37 Danganronpa (manga): mangadex Danganronpa - Kibou no Gakuen to Zetsubou no Koukousei / Spike Chunsoft, Touya Hajime
 bìa 41 No Game No Life: không thấy
-bìa 43 Phi Brain: không thấy
-bìa 44 Psycho-Pass (manga): không thấy
-bìa 45 Code Geass (manga): không thấy
-bìa 46 Classroom of the Elite (manga): không thấy
+bìa 43 Phi Brain: mangadex Phi Brain: Puzzle of God / Yatate Hajime, Togawa Yoshiki
+bìa 44 Psycho-Pass (manga): mangadex Psycho-Pass - Kanshikan Tsunemori Akane / Urobuchi Gen, Miyoshi Hikaru
+bìa 45 Code Geass (manga): mangadex Code Geass: Lelouch of the Rebellion / Taniguchi Goro, Okouchi Ichiro, Majiko!
+bìa 46 Classroom of the Elite (manga): mangadex Classroom of the Elite / Kinugasa Shougo, Ichino Yuyu, Kawaisounako
 bìa 50 Denjin N: không thấy
 bìa 51 The Horror Mansion - Zangekikan: không thấy
 bìa 60 Psycho x Past: Ryouki Satsujin Sennyuu Sousa: không thấy
@@ -15,11 +15,11 @@ bìa 74 Shin Ekiben Hitoritabi - Tori Tetsu Nana-hen: không thấy
 bìa 76 Ibutsu Konnyuu: không thấy
 bìa 77 MAD: không thấy
 bìa 84 Bushinden (Võ thần truyện): không thấy
-bìa 89 Shibito no Koe o Kiku ga Yoi: không thấy
+bìa 89 Shibito no Koe o Kiku ga Yoi: mangadex Shibito no Koe wo Kiku ga Yoi / Uguisu Sachiko, Uguisu Sachiko
 bìa 96 Shangri-La Frontier: không thấy
 bìa 126 Worst Gaiden: Zetton-sensei, Mr.Zetton: không thấy
-bìa 133 Crows Gaiden - Harumichi: không thấy
-bìa 136 OverBleed - Gekiryuuchi: không thấy
+bìa 133 Crows Gaiden - Harumichi: mangadex Harumichi / Suzuki Dai, Suzuki Dai
+bìa 136 OverBleed - Gekiryuuchi: mangadex Gekiryuuchi / Jun Sang Young, Park Joong Gi
 bìa 144 Manga of the dead: không thấy
 bìa 145 Lone wolf: không thấy
 bìa 146 Kiriko: không thấy
@@ -31,6 +31,6 @@ bìa 182 Polarity: không thấy
 bìa 183 Gakuran Hachinengumi: không thấy
 bìa 190 Worst Gaiden Saburoku Santa - Na mo naki Karasutachi: không thấy
 bìa 192 Thám Linh Vlog: không thấy
-bìa 194 Tam thể: không thấy
+bìa 194 Tam thể: mangadex The Three-Body Problem / Liu Cixin, 幻创未来
 bìa 196 Kuzu Another Crows: không thấy
 bìa 201 Hideout: không thấy
