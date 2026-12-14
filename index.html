@@ -4,12 +4,15 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tủ truyện manga</title>
-<meta name="claude:search" content="Tủ truyện manga cá nhân: lưới bìa truyện dạng bìa dọc, kệ truyện đang đọc dở, tiến độ đọc, trạng thái và lọc theo thể loại. Mở bộ để xem danh sách chap và đọc chap cuộn dọc, ảnh tải từ Google Drive của người xem. Giống trang thư viện của một web đọc truyện tranh như MangaDex.">
+<title>Tủ truyện Ngựa ml</title>
+<link rel="icon" type="image/png" href="icons/app-truyen.png">
+<link rel="apple-touch-icon" href="icons/app-truyen-180.png">
+<meta name="theme-color" content="#2a1a10">
+<meta name="claude:search" content="Tủ truyện Ngựa ml, tủ truyện manga cá nhân: lưới bìa truyện dạng bìa dọc, kệ truyện đang đọc dở, tiến độ đọc, trạng thái và lọc theo thể loại. Mở bộ để xem danh sách chap và đọc chap cuộn dọc, ảnh tải từ Google Drive của người xem. Giống trang thư viện của một web đọc truyện tranh như MangaDex.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#121316);--card:light-dark(#fff,#1c1d22);--ink:light-dark(#16171b,#ecebe7);--mute:light-dark(#62646c,#9a9ca5);--line:light-dark(#dedad0,#2b2c33);--acc:#e2342d;--ok:light-dark(#18794e,#4cc38a);--warn:light-dark(#a35200,#f0a45b);--bad:light-dark(#c4251e,#ff6b63)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#121316);--card:light-dark(#fff,#1c1d22);--ink:light-dark(#16171b,#ecebe7);--mute:light-dark(#62646c,#9a9ca5);--line:light-dark(#dedad0,#2b2c33);--acc:#e8893b;--onacc:#24140a;--acct:light-dark(#a4500e,#f0a05a);--ok:light-dark(#18794e,#4cc38a);--warn:light-dark(#a35200,#f0a45b);--bad:light-dark(#c4251e,#ff6b63)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -17,12 +20,14 @@ a{color:inherit}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header.top{background:#16171b;color:#f4f1ea;padding:28px 16px 22px}
+header.top{background:#2a1a10;color:#f7efdc;padding:28px 16px 22px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:0}
 @media(min-width:900px){header.top .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:end}}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
 h1 span{color:var(--acc)}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:64px;height:64px;border-radius:16px;flex:none;background:#f6eedb}
+@media(max-width:600px){.brand img{width:48px;height:48px;border-radius:12px}}
 .lead{margin:8px 0 0;color:#b9b7b0;max-width:60ch}
 .stats{display:grid;grid-template-columns:repeat(4,auto);gap:12px 24px}
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stats div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px}.stats b{font-size:26px}}
@@ -94,7 +99,7 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 #sy textarea{height:120px;font:12px/1.4 monospace;margin-top:6px}
 #sy .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 #sy button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
-#sy button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+#sy button.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .msg{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:14px}
 /* reader */
 #reader{background:#0b0b0d;color:#e9e8e4;min-height:100vh}
@@ -116,34 +121,34 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 .pg .err a{color:#ff8a84}
 .rend{max-width:900px;margin:0 auto;padding:30px 16px 60px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .rend button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid #33343b;background:#18191d;color:#e9e8e4;font-weight:700}
-.rend button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.rend button.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .shelf{padding:18px 16px 4px}
 .shelf h2,.sec{font-size:18px;margin:0 0 10px}
 .row{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
 .cont{flex:0 0 min(310px,86vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:12px;text-align:left}
 .cont b{font-size:16px;line-height:1.25}
-.cont .go{margin-top:auto;min-height:40px;border-radius:10px;border:0;background:var(--acc);color:#fff;font-weight:700}
+.cont .go{margin-top:auto;min-height:40px;border-radius:10px;border:0;background:var(--acc);color:var(--onacc);font-weight:700}
 .pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--acc)}
 .bar select,.tog{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .tog[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px}
 .tabs button{flex:0 0 auto;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14px}
-.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
 .tabs small{opacity:.75;margin-left:4px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px}
 .chips button{min-height:34px;padding:0 10px;border:1px dashed var(--line);border-radius:999px;background:transparent;font-size:13px}
 .chips button[aria-pressed=true]{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--bg)}
 .bar .tabs,.bar .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:0;padding-bottom:10px}.tabs::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}.chips button{flex:0 0 auto}
 @media(min-width:761px){.bar .chips{flex-wrap:wrap;overflow:visible}}
-.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--acc);color:#fff}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--acc);color:var(--onacc)}
 .pill.done{background:var(--ok)}.pill.plan,.pill.hold{background:var(--mute)}.pill.drop{background:var(--line);color:var(--ink)}
 .panel{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px}
 .panel label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
 .panel select,.panel input{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;color:var(--ink)}
 .panel input{width:110px}
 .panel .pw{flex:1 1 220px;display:flex;flex-direction:column;gap:6px;font-size:14px}
-.panel .pri{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700}
+.panel .pri{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:var(--onacc);font-weight:700}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 .tools button{min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
 .chap{position:relative;padding:0;flex-direction:row;align-items:stretch}
@@ -158,6 +163,19 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 .resume button{min-height:36px;padding:0 10px;margin-left:8px;border:1px solid #33343b;border-radius:8px;background:#18191d;color:#e9e8e4}
 .rend p{width:100%;text-align:center;color:#9a9ca5;margin:0 0 6px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* danh sách chap dạng list gọn */
+.chaps{display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px;gap:0 28px;border-top:1px solid var(--line);padding-bottom:12px}
+@media(min-width:700px){.chaps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.chaps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.chap{min-height:44px;display:flex;flex-direction:row;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:0}
+.chap .open{flex:1;min-width:0;min-height:44px;padding:0 8px;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;font-weight:600;font-size:15px}
+.chap .open span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chap .open small{margin-left:auto;white-space:nowrap;font-weight:400}
+.chap .open:hover{background:var(--card)}
+.chap .tick{width:40px;height:40px;border:0;border-radius:8px}
+.chap.last{border-color:var(--line);box-shadow:inset 3px 0 0 var(--acc)}
+.chap.last .open{color:var(--acct)}
+.chap.read .open{opacity:.55}
 </style>
 </head>
 <body>
@@ -176,7 +194,7 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 </defs></svg>
 <div id="lib">
 <header class="top"><div class="wrap">
-<div><h1>Tủ truyện <span>manga</span></h1><p class="lead">Thư viện gom từ Discord. Theo dõi bộ đang đọc, tiến độ từng bộ, và đọc ngay các bộ có link Drive.</p></div>
+<div><div class="brand"><img src="icons/app-truyen.png" alt="" width="64" height="64"><h1>Tủ truyện <span>Ngựa ml</span></h1></div><p class="lead">Thư viện gom từ Discord. Theo dõi bộ đang đọc, tiến độ từng bộ, và đọc ngay các bộ có link Drive.</p></div>
 <div class="stats" id="stats"></div>
 </div></header>
 <section class="wrap shelf" id="shelf" aria-label="Đang đọc dở"></section>
@@ -405,7 +423,7 @@ function shelf(){
   const list=D.filter(d=>{const s=st(d.r).st;return s==='reading'||s==='reread'}).sort((a,b)=>(st(b.r).t||0)-(st(a.r).t||0)||coll.compare(a.t,b.t));
   if(!list.length){$('#shelf').innerHTML=`<h2 class="sec">Đang đọc dở</h2><p class="meta">Chưa có bộ nào. Mở một bộ và chọn trạng thái "Đang đọc", hoặc đọc một chap có ảnh, bộ đó sẽ hiện ở đây.</p>`;return}
   $('#shelf').innerHTML=`<h2 class="sec">Đang đọc dở <small class="meta">(${list.length})</small></h2><div class="row">${list.map(d=>{const s=st(d.r),p=progress(d);
-    const where=s.last?s.last.name+(s.last.pg?`, trang ${s.last.pg+1}`:''):s.ch?`Tới chap ${s.ch}`:'Chưa ghi chap';
+    const where=s.last?shortName(s.last.name)+(s.last.pg?`, trang ${s.last.pg+1}`:''):s.ch?`Tới chap ${s.ch}`:'Chưa ghi chap';
     return `<div class="cont">${cover(d,'sm')}<div class="ci"><b>${esc(d.t)}</b><span class="meta">${esc(where)}</span>${bar(p)}${p.label&&p.label!==where?`<span class="meta">${esc(p.label)}</span>`:''}<button class="go" data-go="${esc(goHash(d))}">${s.last&&canRead(d)?'Đọc tiếp':'Mở bộ'}</button></div></div>`}).join('')}</div>`;
 }
 function tabs(){
@@ -558,7 +576,7 @@ function panel(d){
   const s=st(d.r),p=progress(d);
   const opts=`<option value="">Chưa xếp</option>`+STS.map(([k,l])=>`<option value="${k}"${s.st===k?' selected':''}>${l}</option>`).join('');
   const sc=`<option value="">Chưa chấm</option>`+[10,9,8,7,6,5,4,3,2,1].map(n=>`<option value="${n}"${s.score===n?' selected':''}>${n}</option>`).join('');
-  const go=s.last&&canRead(d)?`<button class="pri" id="s-go" data-go="doc-${d.r}-${s.last.i}">Đọc tiếp: ${esc(s.last.name)}</button>`:'';
+  const go=s.last&&canRead(d)?`<button class="pri" id="s-go" data-go="doc-${d.r}-${s.last.i}">Đọc tiếp: ${esc(shortName(s.last.name))}</button>`:'';
   $('#s-panel').innerHTML=`<label>Trạng thái đọc<select id="s-st">${opts}</select></label>
   <label>Điểm của bạn<select id="s-score">${sc}</select></label>
   <label>Đang đọc tới chap<input id="s-ch" type="number" min="0" step="0.1" inputmode="decimal" value="${s.ch||''}"></label>
@@ -582,6 +600,16 @@ async function showSeries(r){
   panel(d);
   renderChaps(d);
 }
+function shortName(n){
+  let x=String(n||'').trim(),ext='';
+  const e=x.match(/\.(pdf|zip|cbz|rar)$/i);if(e){ext=' · '+e[1].toUpperCase();x=x.slice(0,-e[0].length)}
+  let m=x.match(/(?:^|[^a-z])(?:chapter|chap|chương|hồi|episode|ep|ch|c|#)\s*\.?\s*0*(\d+(?:[.,]\d+)?)/i);
+  if(m)return 'Chap '+m[1].replace(',','.')+ext;
+  m=x.match(/(?:^|[^a-z])(?:volume|vol|tập|v)\s*\.?\s*0*(\d+)/i);
+  if(m)return 'Vol '+m[1]+ext;
+  if(/^\d+(?:\.\d+)?$/.test(x))return 'Chap '+(+x)+ext;
+  const p=x.split(' - ');return (p.length>1?p[p.length-1]:x)+ext;
+}
 async function renderChaps(d){
   const body=$('#s-body');
   const extra=`${d.mega.length||d.drive.length?`<details class="orig"><summary>Link gốc (mở ngoài trang)</summary><div class="links">${d.drive.map(L=>`<a href="${esc(L.u)}" target="_blank" rel="noopener">Drive: ${esc(L.l)}</a>`).join('')}${d.mega.map(L=>`<a href="${esc(L.u)}" target="_blank" rel="noopener">${esc(L.l)}</a>`).join('')}</div></details>`:''}`;
@@ -594,13 +622,15 @@ async function renderChaps(d){
   if(n&&NCH[d.r]!==n){NCH[d.r]=n;lsSet(NKEY,NCH);panel(d)}
   const s=st(d.r),last=s.last&&s.last.i,rd=s.read||{};
   let html=`<div class="tools"><button data-all="1">Đánh dấu đã đọc hết</button><button data-all="0">Bỏ đánh dấu tất cả</button></div>`,g=null;
+  const one=new Set(ch.map(c=>c.g)).size<=1;
+  if(one)html+=`<div class="group">${ch.length} chap</div><div class="chaps">`;
   ch.forEach((c,i)=>{
-    if(c.g!==g){if(g!==null)html+='</div>';g=c.g;html+=(g?`<div class="group">${esc(g)}</div>`:'<div class="group">Chap</div>')+'<div class="chaps">'}
-    const k=ckey(c),isR=!!rd[k],cls=`chap${i===last?' last':''}${isR?' read':''}${readable(c)?'':' dead'}`;
+    if(!one&&c.g!==g){if(g!==null)html+='</div>';g=c.g;html+=(g?`<div class="group">${esc(g)}</div>`:'<div class="group">Chap</div>')+'<div class="chaps">'}
+    const k=ckey(c),isR=!!rd[k],cls=`chap${i===last?' last':''}${isR?' read':''}${readable(c)?'':' dead'}`,sn=esc(shortName(c.name));
     const tick=readable(c)?`<button class="tick" data-k="${esc(k)}" aria-pressed="${isR}" aria-label="${isR?'Bỏ đánh dấu đã đọc':'Đánh dấu đã đọc'} ${esc(c.name)}">✓</button>`:'';
     const sub=i===last?'Đang đọc':isR?'Đã đọc':'';
-    if(readable(c))html+=`<div class="${cls}"><button class="open" data-i="${i}">${esc(c.name)}<small>${sub||'Đọc'}</small></button>${tick}</div>`;
-    else html+=`<div class="${cls}"><a class="open" href="${esc(c.open)}" target="_blank" rel="noopener">${esc(c.name)}<small>${esc(c.err||(c.nomcp?'Thư mục ảnh, chỉ đọc được trong bản trên Claude':c.hidden?'Kết nối không thấy file, mở trên Drive':'Mở trên Drive'))}</small></a></div>`;
+    if(readable(c))html+=`<div class="${cls}"><button class="open" data-i="${i}" title="${esc(c.name)}"><span>${sn}</span>${sub?`<small>${sub}</small>`:''}</button>${tick}</div>`;
+    else html+=`<div class="${cls}"><a class="open" href="${esc(c.open)}" target="_blank" rel="noopener" title="${esc(c.name)}: ${esc(c.err||(c.nomcp?'Thư mục ảnh, chỉ đọc được trong bản trên Claude':c.hidden?'Kết nối không thấy file, mở trên Drive':'Mở trên Drive'))}"><span>${sn}</span><small>Mở ngoài</small></a></div>`;
   });
   body.innerHTML=html+'</div>'+extra;
 }
@@ -711,7 +741,7 @@ function showPdf(d,r,i,c,name,next){
   $('#r-pgn').textContent='PDF';
   $('#r-pages').innerHTML=id?`<div class="pdfw"><iframe class="pdf" src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay" title="${esc(name)}"></iframe></div>`:`<div class="pg"><div class="err">Không tìm được file PDF của chap này.</div></div>`;
   const markRead=()=>{const s=st(r);const k=ckey(c);setS(r,{read:{...(s.read||{}),[k]:1}})};
-  $('#r-end').innerHTML=`<p id="e-note">Cuộn trong khung để đọc hết các trang. Đọc xong thì bấm nút bên dưới.</p><button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Đã đọc, sang ${esc(next.c.name)}</button>`:`<button class="pri" id="e-done">Đã đọc chap này</button>`}`;
+  $('#r-end').innerHTML=`<p id="e-note">Cuộn trong khung để đọc hết các trang. Đọc xong thì bấm nút bên dưới.</p><button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Đã đọc, sang ${esc(shortName(next.c.name))}</button>`:`<button class="pri" id="e-done">Đã đọc chap này</button>`}`;
   $('#e-list').onclick=()=>location.hash='bo-'+r;
   if(next)$('#e-next').onclick=()=>{markRead();location.hash=`doc-${r}-${next.k}`};
   else $('#e-done').onclick=()=>{markRead();$('#e-done').textContent='Đã đánh dấu';$('#e-done').disabled=true};
@@ -728,7 +758,7 @@ async function showReader(r,i){
   const c=ch[i];if(!c||!readable(c)){location.hash='bo-'+r;return}
   const name=(c.g?c.g+' · ':'')+c.name;
   $('#r-ttl').textContent=d.t;$('#r-chn').textContent=name;
-  $('#r-sel').innerHTML=list.map(x=>`<option value="${x.k}"${x.k===i?' selected':''}>${esc((x.c.g?x.c.g+' · ':'')+x.c.name)}</option>`).join('');
+  $('#r-sel').innerHTML=list.map(x=>`<option value="${x.k}"${x.k===i?' selected':''}>${esc(shortName(x.c.name))}</option>`).join('');
   const pos=list.findIndex(x=>x.k===i),prev=list[pos-1],next=list[pos+1];
   $('#r-prev').disabled=!prev;$('#r-next').disabled=!next;
   $('#r-prev').onclick=()=>prev&&(location.hash=`doc-${r}-${prev.k}`);
@@ -761,7 +791,7 @@ async function showReader(r,i){
   }
   const isLast=!next;
   const markRead=()=>{const s=st(r);const k=ckey(c);if(s.read&&s.read[k])return false;setS(r,{read:{...(s.read||{}),[k]:1}});return true};
-  $('#r-end').innerHTML=`<p id="e-note"></p>${pdfLinks?`<p>${pdfLinks}</p>`:''}<button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Chap sau: ${esc(next.c.name)}</button>`:`<button class="pri" id="e-done">Đánh dấu đã đọc xong cả bộ</button>`}`;
+  $('#r-end').innerHTML=`<p id="e-note"></p>${pdfLinks?`<p>${pdfLinks}</p>`:''}<button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Chap sau: ${esc(shortName(next.c.name))}</button>`:`<button class="pri" id="e-done">Đánh dấu đã đọc xong cả bộ</button>`}`;
   $('#e-list').onclick=()=>location.hash='bo-'+r;
   if(next)$('#e-next').onclick=()=>location.hash=`doc-${r}-${next.k}`;
   else $('#e-done').onclick=()=>{setS(r,{st:'done'});$('#e-done').textContent='Đã chuyển bộ này sang "Đã đọc xong"';$('#e-done').disabled=true};
@@ -793,7 +823,7 @@ function refresh(){
   if(v==='lib')lib();
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261214g';
+const VER='20261214h';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
