@@ -47,7 +47,10 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": "Fukumoto Nobuyuki"
+  "au": "Fukumoto Nobuyuki",
+  "cvq": [
+   "Akagi: Yami ni Oritatta Tensai"
+  ]
  },
  {
   "r": 6,
@@ -211,7 +214,10 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": "Fukumoto Nobuyuki"
+  "au": "Fukumoto Nobuyuki",
+  "cvq": [
+   "Ten: Tenhoudouri no Kaidanji"
+  ]
  },
  {
   "r": 24,
@@ -238,7 +244,10 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": "Tonogai Yoshiki"
+  "au": "Tonogai Yoshiki",
+  "cvq": [
+   "Secret"
+  ]
  },
  {
   "r": 27,
@@ -247,7 +256,11 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": "Sato Fumiya (vẽ)"
+  "au": "Sato Fumiya (vẽ)",
+  "cvq": [
+   "The Kindaichi Case Files",
+   "Kindaichi Shounen no Jikenbo"
+  ]
  },
  {
   "r": 28,
@@ -337,7 +350,11 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Danganronpa: Kibou no Gakuen to Zetsubou no Koukousei",
+   "Dangan Ronpa"
+  ]
  },
  {
   "r": 38,
@@ -373,7 +390,10 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": "Kamiya Yuu (nguyên tác)"
+  "au": "Kamiya Yuu (nguyên tác)",
+  "cvq": [
+   "No Game No Life"
+  ]
  },
  {
   "r": 42,
@@ -391,7 +411,10 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Phi Brain: Kami no Puzzle"
+  ]
  },
  {
   "r": 44,
@@ -400,7 +423,11 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Psycho-Pass: Kanshikan Tsunemori Akane",
+   "Psycho-Pass"
+  ]
  },
  {
   "r": 45,
@@ -409,7 +436,11 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Code Geass: Hangyaku no Lelouch",
+   "Code Geass: Lelouch of the Rebellion"
+  ]
  },
  {
   "r": 46,
@@ -418,7 +449,11 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e",
+   "Classroom of the Elite"
+  ]
  },
  {
   "r": 47,
@@ -479,7 +514,10 @@
    "https://mega.nz/folder/W8RDGQJJ#DEJFnGQbc3wqw9mJDy_a7g"
   ],
   "drive": [],
-  "au": "Kuraishi Yuu, Tanaka Kuu (cốt truyện); Inabe Kazu (vẽ)"
+  "au": "Kuraishi Yuu, Tanaka Kuu (cốt truyện); Inabe Kazu (vẽ)",
+  "cvq": [
+   "Denjin N"
+  ]
  },
  {
   "r": 51,
@@ -503,7 +541,11 @@
     "id": "15JA1aO2uiCmhcWaMP3ZJAzmEts49-oA7"
    }
   ],
-  "au": "OCHAZUKE Nori"
+  "au": "OCHAZUKE Nori",
+  "cvq": [
+   "Zangekikan",
+   "Kyoufu no Yakata Zangekikan"
+  ]
  },
  {
   "r": 52,
@@ -737,7 +779,10 @@
    "https://mega.nz/folder/LwgRVJSQ#fvnB1TeWt3WBN95uBuPVuQ"
   ],
   "drive": [],
-  "au": "Shingo Honda"
+  "au": "Shingo Honda",
+  "cvq": [
+   "Psycho x Past"
+  ]
  },
  {
   "r": 61,
@@ -1082,7 +1127,10 @@
     "id": "15ARpv-AZLjwQfTbKKl8oBTLz1QjmW2bq"
    }
   ],
-  "au": "Sakurai Kan, Hayase Jun"
+  "au": "Sakurai Kan, Hayase Jun",
+  "cvq": [
+   "Shin Ekiben Hitoritabi"
+  ]
  },
  {
   "r": 75,
@@ -1117,7 +1165,10 @@
    "https://mega.nz/folder/voAAUIxS#ZCSMeWHbIsrAxur2-NNjoQ"
   ],
   "drive": [],
-  "au": "Kago Shintaro"
+  "au": "Kago Shintaro",
+  "cvq": [
+   "Ibutsu Konnyuu"
+  ]
  },
  {
   "r": 77,
@@ -1131,7 +1182,10 @@
    "https://mega.nz/folder/a0BRlLLD#mD4G2a29FEc5F5UR2yDo4w"
   ],
   "drive": [],
-  "au": "Takakuchi Yanagi"
+  "au": "Takakuchi Yanagi",
+  "cvq": [
+   "MAD"
+  ]
  },
  {
   "r": 78,
@@ -1302,7 +1356,10 @@
     "id": "1BvpB6VusPmQzVISma9xQahJThjKfbygc"
    }
   ],
-  "au": "Miku (cốt truyện); Kanata Kitomo (vẽ)"
+  "au": "Miku (cốt truyện); Kanata Kitomo (vẽ)",
+  "cvq": [
+   "Bushinden"
+  ]
  },
  {
   "r": 85,
@@ -1413,7 +1470,10 @@
     "id": "1-OZd8Gce_n8g6j3hhQZrMLL5qDYpqHIp"
    }
   ],
-  "au": "Hiyodori Sachiko"
+  "au": "Hiyodori Sachiko",
+  "cvq": [
+   "Shibito no Koe wo Kiku ga Yoi"
+  ]
  },
  {
   "r": 90,
@@ -1565,7 +1625,10 @@
    "https://mega.nz/folder/OwBkiBiI#SEdiSef1gHgfYB4P5GN1CQ"
   ],
   "drive": [],
-  "au": "Katarina (cốt truyện); Fuji Ryousuke (vẽ)"
+  "au": "Katarina (cốt truyện); Fuji Ryousuke (vẽ)",
+  "cvq": [
+   "Shangri-La Frontier: Kusoge Hunter, Kamige ni Idoman to su"
+  ]
  },
  {
   "r": 97,
@@ -2061,7 +2124,11 @@
    "https://mega.nz/folder/6whXQIKJ#ExZc9ACoQDcZj5O2ec5YBw"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Worst Gaiden: Zetton Sensei",
+   "Zetton Sensei"
+  ]
  },
  {
   "r": 127,
@@ -2162,7 +2229,11 @@
    "https://mega.nz/folder/HgZS3YbJ#Jm1-gd-ZsvlIPzCTcqznlQ"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Crows Gaiden: Harumichi",
+   "Harumichi"
+  ]
  },
  {
   "r": 134,
@@ -2198,7 +2269,11 @@
    "https://mega.nz/folder/TxoyhZbQ#TXHGy4fLQXJjAjKFN8SH9w"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "OverBleed",
+   "Over Bleed"
+  ]
  },
  {
   "r": 137,
@@ -2285,7 +2360,10 @@
    "https://mega.nz/folder/K4pk0KDB#oRgmxi5jzJORj_hekCy9vA"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Manga of the Dead"
+  ]
  },
  {
   "r": 145,
@@ -2296,7 +2374,10 @@
    "https://mega.nz/folder/rgBEUAYA#jyMKgn4G7AJ80SZU4IBPJg"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Lone Wolf"
+  ]
  },
  {
   "r": 146,
@@ -2307,7 +2388,10 @@
    "https://mega.nz/folder/D8433ZQB#HiE3h6FjxIeC_ZUJALR0JA"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Kiriko"
+  ]
  },
  {
   "r": 147,
@@ -2318,7 +2402,10 @@
    "https://mega.nz/folder/LhQyVAhb#mIBwHl5UnnWq5eLK2IUU_g"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Kanashiki Ikimonotachi"
+  ]
  },
  {
   "r": 148,
@@ -2340,7 +2427,11 @@
    "https://mega.nz/folder/jwASVRAA#SZNXFFGZHp_XOiL7-vtUUw"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Worst Gaiden: Dokuro",
+   "Dokuro"
+  ]
  },
  {
   "r": 150,
@@ -2522,7 +2613,10 @@
    "https://mega.nz/folder/7sggyJZR#bEVHp_AKtpCIl-FWRIxuPQ"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Out"
+  ]
  },
  {
   "r": 166,
@@ -2617,7 +2711,10 @@
    "https://mega.nz/folder/bwZmSJ5K#ZfCtfoo-PMfBkUhcPrStWQ"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Hero Killer"
+  ]
  },
  {
   "r": 174,
@@ -2730,7 +2827,10 @@
   "cv": 0,
   "mega": [],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Polarity"
+  ]
  },
  {
   "r": 183,
@@ -2746,7 +2846,10 @@
    "https://mega.nz/folder/FDMCBAZa#bTg7GcuBdBjFO2b_GkyACA"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Gakuran Hachinengumi"
+  ]
  },
  {
   "r": 184,
@@ -2834,7 +2937,11 @@
    "https://mega.nz/folder/v0RmhSzQ#a6otzyiAqZcMfJuftPY5Wg"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Worst Gaiden: Saburoku Santa",
+   "Na mo naki Karasutachi"
+  ]
  },
  {
   "r": 191,
@@ -2857,7 +2964,10 @@
    "https://mega.nz/folder/fk4AXaqB#Kh5WdnN3KzsRmjF3uCd7wg"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Thám Linh Vlog"
+  ]
  },
  {
   "r": 193,
@@ -2888,7 +2998,11 @@
    "https://mega.nz/folder/3ghiUKSZ#UfKD0YEeXY8oZnwrhEsjyQ"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "The Three-Body Problem",
+   "San Ti"
+  ]
  },
  {
   "r": 195,
@@ -2921,7 +3035,11 @@
    "https://mega.nz/folder/2ogASQgL#0j7H1Gzdqq9fj4OFLiDogQ"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Kuzu: Another Crows",
+   "Kuzu"
+  ]
  },
  {
   "r": 197,
@@ -3005,7 +3123,10 @@
    "https://mega.nz/folder/S9wgzTzT#q_KylaL5dreGa9E1d51skg"
   ],
   "drive": [],
-  "au": ""
+  "au": "",
+  "cvq": [
+   "Hideout"
+  ]
  },
  {
   "r": 202,

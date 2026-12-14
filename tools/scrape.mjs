@@ -67,6 +67,7 @@ function names(it) {
   add(it.t.replace(/\s*\(.*?\)\s*/g, ' '));
   for (const m of it.t.matchAll(/\(([^)]+)\)/g)) add(m[1]);
   for (const a of it.alt || []) for (const p of a.split(/\s*;\s*/)) add(p);
+  for (const p of it.cvq || []) add(p);
   return [...s].filter(x => norm(x).length >= 2);
 }
 async function getJSON(u) {
@@ -92,9 +93,21 @@ function authorOk(it, people) {
   const a = toks(it.au);
   return people.some(p => [...toks(p)].some(w => a.has(w)));
 }
+let lastCands = [];
+// Bìa chọn tay: cvid = 'mangadex:<id>' hoặc 'mal:<id>'
+async function pickCover(it) {
+  const [src, id] = it.cvid.split(':');
+  if (src === 'mangadex') {
+    const j = await getJSON(`https://api.mangadex.org/manga/${id}?includes[]=cover_art&includes[]=author&includes[]=artist`);
+    const m = j.data, cv = (m.relationships || []).find(x => x.type === 'cover_art');
+    return { src, id, name: m.attributes.title.en || Object.values(m.attributes.title)[0], people: (m.relationships || []).filter(x => x.type === 'author' || x.type === 'artist').map(x => x.attributes?.name || ''), url: `https://uploads.mangadex.org/covers/${id}/${cv.attributes.fileName}.512.jpg` };
+  }
+  const j = await getJSON(`https://api.jikan.moe/v4/manga/${id}`), m = j.data;
+  return { src: 'myanimelist', id, name: m.title, people: (m.authors || []).map(a => a.name), url: m.images?.jpg?.large_image_url || m.images?.jpg?.image_url };
+}
 async function findCover(it) {
   const want = new Set(names(it).map(norm));
-  const cands = [];
+  let cands = [];
   for (const q of names(it)) {
     let j;
     try {
@@ -105,24 +118,27 @@ async function findCover(it) {
     for (const m of j.data || []) {
       if (cands.some(c => c.id === m.id)) continue;
       const all = [...Object.values(m.attributes.title || {}), ...(m.attributes.altTitles || []).flatMap(o => Object.values(o))];
-      if (!all.some(x => want.has(norm(x)))) continue;
+      const exact = all.some(x => want.has(norm(x)));
       const cv = (m.relationships || []).find(x => x.type === 'cover_art');
       if (!cv?.attributes?.fileName) continue;
       const people = (m.relationships || []).filter(x => x.type === 'author' || x.type === 'artist').map(x => x.attributes?.name || '');
-      cands.push({ src: 'mangadex', id: m.id, people, name: m.attributes.title.en || Object.values(m.attributes.title)[0], url: `https://uploads.mangadex.org/covers/${m.id}/${cv.attributes.fileName}.512.jpg` });
+      cands.push({ exact, src: 'mangadex', id: m.id, people, name: m.attributes.title.en || Object.values(m.attributes.title)[0], url: `https://uploads.mangadex.org/covers/${m.id}/${cv.attributes.fileName}.512.jpg` });
     }
   }
-  for (const q of names(it).slice(0, 3)) {
+  for (const q of names(it).slice(0, 5)) {
     let j;
     try { j = await getJSON('https://api.jikan.moe/v4/manga?limit=10&q=' + encodeURIComponent(q)); } catch (e) { await sleep(1500); continue; }
     await sleep(1200);
     for (const m of j.data || []) {
       const all = [m.title, m.title_english, m.title_japanese, ...(m.title_synonyms || []), ...(m.titles || []).map(x => x.title)];
-      if (!all.some(x => want.has(norm(x)))) continue;
+      const exact = all.some(x => want.has(norm(x)));
+      if (cands.some(c => c.src === 'myanimelist' && c.id === m.mal_id)) continue;
       const img = m.images?.jpg?.large_image_url || m.images?.jpg?.image_url;
-      if (img) cands.push({ src: 'myanimelist', id: m.mal_id, people: (m.authors || []).map(a => a.name), name: m.title, url: img });
+      if (img) cands.push({ exact, src: 'myanimelist', id: m.mal_id, people: (m.authors || []).map(a => a.name), name: m.title, url: img });
     }
   }
+  lastCands = cands.slice(0, 16).map(c => [c.exact ? 1 : 0, c.src, c.id, c.name, c.people.join(' / ')]);
+  const all = cands; cands = all.filter(c => c.exact);
   if (!cands.length) return null;
   if (it.au) return cands.find(c => authorOk(it, c.people)) || null;
   const md = cands.filter(c => c.src === 'mangadex');
@@ -145,8 +161,10 @@ for (const it of input) {
   }
   if (only.includes('covers') && !it.cv && !fs.existsSync(`covers/${it.r}.jpg`)) {
     try {
-      const c = await findCover(it);
-      if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name }; }
+      lastCands = [];
+      const c = it.cvid ? await pickCover(it) : await findCover(it);
+      if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name }; delete out.cands?.[it.r]; }
+      else { out.cands = out.cands || {}; out.cands[it.r] = lastCands; }
       log.push(`bìa ${it.r} ${it.t}: ${c ? c.src + ' ' + c.name + ' / ' + c.people.join(', ') : 'không thấy'}`);
     } catch (e) { log.push(`bìa ${it.r} ${it.t}: lỗi ${e.message}`); }
   }
