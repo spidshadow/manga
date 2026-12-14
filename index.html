@@ -87,10 +87,23 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 .chap.dead{opacity:.55}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-decoration:none}
+#sy{max-width:520px;width:calc(100% - 24px);border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:18px}
+#sy::backdrop{background:rgba(0,0,0,.5)}
+#sy h3{margin:0 0 8px;font-size:18px}#sy ol{padding-left:20px;margin:8px 0}#sy li{margin:6px 0;font-size:14px}
+#sy input,#sy textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px}
+#sy textarea{height:120px;font:12px/1.4 monospace;margin-top:6px}
+#sy .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#sy button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#sy button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .msg{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--mute);font-size:14px}
 /* reader */
 #reader{background:#0b0b0d;color:#e9e8e4;min-height:100vh}
-.rbar{position:sticky;top:0;z-index:6;background:rgba(11,11,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid #26272c}
+.rhead{position:sticky;top:0;z-index:6;background:rgba(11,11,13,.94);backdrop-filter:blur(6px);border-bottom:1px solid #26272c}
+.rhead .wrap{display:flex;gap:8px;align-items:baseline;padding:6px 16px;font-size:14px;line-height:1.35}
+.rhead .ttl{flex:0 1 auto;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhead .chn::before{content:"· "}
+.rhead .chn{flex:0 0 auto;max-width:55%;color:#b9b7b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rbar{border-bottom:1px solid #26272c}
 .rbar .wrap{display:flex;gap:8px;align-items:center;padding:8px 16px;flex-wrap:wrap}
 .rbar button,.rbar select{min-height:44px;padding:0 12px;border:1px solid #33343b;border-radius:10px;background:#18191d;color:#e9e8e4}
 .rbar .ttl{flex:1 1 160px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -173,7 +186,7 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 <select id="f-sort" aria-label="Sắp xếp"><option value="recent">Đọc gần đây</option><option value="title">Tên A-Z</option><option value="mal">Điểm MAL cao</option><option value="score">Điểm của bạn</option><option value="prog">Tiến độ nhiều nhất</option></select>
 <button class="tog" id="f-here" aria-pressed="false">Đọc được ở đây</button>
 <button class="tog" id="f-link" aria-pressed="false">Ẩn bộ chưa có link</button>
-<span id="conn">Đang kết nối Google Drive…</span><span id="sync" class="meta"></span>
+<span id="conn">Đang kết nối Google Drive…</span><span id="sync" class="meta"></span><button class="tog" id="sy-btn" hidden>Đồng bộ máy khác</button>
 </div>
 <div class="wrap tabs" id="tabs" role="tablist" aria-label="Trạng thái đọc"></div>
 <div class="wrap chips" id="chips" aria-label="Thể loại"></div>
@@ -188,16 +201,17 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 <div id="s-body"></div>
 </main></div>
 
+<dialog id="sy" aria-label="Đồng bộ tiến độ"><div id="sy-body"></div></dialog>
 <div id="reader">
+<div class="rhead"><div class="wrap"><span class="ttl" id="r-ttl"></span><span class="chn" id="r-chn"></span></div><div class="prog" id="r-prog"></div></div>
 <div class="rbar"><div class="wrap">
 <button id="r-back" aria-label="Về danh sách chap">←</button>
-<span class="ttl" id="r-ttl"></span>
 <span class="pgn" id="r-pgn"></span>
 <button id="r-prev">Chap trước</button>
 <select id="r-sel" aria-label="Chọn chap"></select>
 <button id="r-next">Chap sau</button>
 <select id="r-w" aria-label="Khổ trang"><option value="720px">Khổ hẹp</option><option value="900px">Khổ vừa</option><option value="100%">Khổ rộng</option></select>
-</div><div class="prog" id="r-prog"></div></div>
+</div></div>
 <div class="resume" id="r-resume"></div>
 <div class="pages" id="r-pages"></div>
 <div class="rend" id="r-end"></div>
@@ -251,8 +265,8 @@ const bar=p=>p.pct==null?'':`<div class="pbar" aria-hidden="true"><i style="widt
 
 /* ---------- sync across devices (private per account) ---------- */
 let db=null,uid=null,synced=false;const timers={},writing={},again={};
-function setSync(k){const el=$('#sync');if(!el)return;el.textContent={ok:'Tiến độ đồng bộ theo tài khoản của bạn',slow:'Chưa tải được tiến độ đã lưu, đang thử lại',local:'Tiến độ lưu trên trình duyệt này',err:'Không lưu được tiến độ lên tài khoản, vẫn lưu trên trình duyệt này'}[k]||''}
-function queueSync(r,ms){if(!db)return;clearTimeout(timers[r]);timers[r]=setTimeout(()=>push(r),ms)}
+function setSync(k){const el=$('#sync');if(!el)return;el.textContent={ok:'Tiến độ đồng bộ theo tài khoản của bạn',slow:'Chưa tải được tiến độ đã lưu, đang thử lại',local:'Tiến độ lưu trên trình duyệt này',err:'Không lưu được tiến độ lên tài khoản, vẫn lưu trên trình duyệt này',gas:'Tiến độ đồng bộ qua Google của bạn',gaserr:'Chưa đồng bộ được với Google, vẫn lưu trên máy này'}[k]||''}
+function queueSync(r,ms){if(!db){if(gas){gdirty[r]=1;clearTimeout(gtimer);gtimer=setTimeout(gasSync,ms)}return}clearTimeout(timers[r]);timers[r]=setTimeout(()=>push(r),ms)}
 async function push(r){
   if(!db||!synced||!S[r])return;
   if(writing[r]){again[r]=1;return}
@@ -264,9 +278,9 @@ async function push(r){
 async function startSync(){
   try{
     const [x,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
-    if(!x||!u){setSync('local');return}
-    const id=await u.id();if(!id){setSync('local');return}
-    db=x;uid=id;
+    if(!x||!u){noDb();return}
+    const id=await u.id();if(!id){noDb();return}
+    db=x;uid=id;$('#sy-btn').hidden=true;
     const timer=setTimeout(()=>{if(!synced)setSync('slow')},10000);
     db.collection('data/users/'+uid).onSnapshot(snap=>{
       let ch=false;const remote={};
@@ -281,9 +295,73 @@ async function startSync(){
         for(const r in S)if(S[r].t>(remote[r]||0))queueSync(+r,300+Math.random()*2000);
       }
       if(ch){saveLocal();refresh()}
-    },()=>{clearTimeout(timer);db=null;setSync('local')});
-  }catch(e){setSync('local')}
+    },()=>{clearTimeout(timer);db=null;noDb()});
+  }catch(e){noDb()}
 }
+
+/* ---------- sync qua Google Apps Script của bạn (bản GitHub) ---------- */
+const GKEY='manga-sync-gas';
+let gas=lsGet(GKEY,'');const gdirty={};let gtimer=0,gbusy=false,gok=false;
+if(/^#sync=[\w-]{20,160}$/.test(location.hash)){gas=location.hash.slice(6);lsSet(GKEY,gas);history.replaceState(null,'',location.pathname+location.search)}
+const gasUrl=()=>`https://script.google.com/macros/s/${gas}/exec`;
+async function gasCall(body){
+  const r=await fetch(body?gasUrl():gasUrl()+'?t='+Date.now(),body?{method:'POST',body:JSON.stringify(body)}:{cache:'no-store'});
+  const j=await r.json();if(!j||!j.ok)throw new Error('bad');return j.data||{};
+}
+function gasMerge(remote){
+  let ch=false;
+  for(const r in remote){if(!DM.has(+r))continue;const v=sanitize(remote[r]);if(!S[r]||v.t>(S[r].t||0)){S[r]=v;ch=true}}
+  for(const r in S)if((S[r].t||0)>((remote[r]&&+remote[r].t)||0))gdirty[r]=1;
+  if(ch){saveLocal();refresh()}
+}
+async function gasSync(){
+  if(!gas||db)return;if(gbusy)return;gbusy=true;clearTimeout(gtimer);
+  const keys=Object.keys(gdirty);keys.forEach(k=>delete gdirty[k]);
+  try{const set={};for(const r of keys)if(S[r])set[r]=S[r];
+    const data=await gasCall(keys.length?{set}:null);gok=true;setSync('gas');gasMerge(data)}
+  catch(e){keys.forEach(k=>gdirty[k]=1);setSync('gaserr')}
+  finally{gbusy=false;if(Object.keys(gdirty).length)gtimer=setTimeout(gasSync,gok?1500:30000)}
+}
+function noDb(){$('#sy-btn').hidden=false;if(gas)gasSync();else setSync('local')}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')gasSync()});
+setInterval(()=>{if(document.visibilityState==='visible')gasSync()},120000);
+function syOpen(){
+  const b=$('#sy-body');
+  if(gas){
+    b.innerHTML=`<h3>Đồng bộ tiến độ</h3><p class="meta" id="sy-st">${gok?'Đang đồng bộ qua Google của bạn.':'Đã gắn Google Apps Script, đang thử kết nối.'}</p>
+<p style="font-size:14px">Trên máy khác, mở link dưới đây một lần là máy đó dùng chung tiến độ.</p>
+<input id="sy-link" readonly value="${esc(location.origin+location.pathname+'#sync='+gas)}">
+<div class="acts"><button class="pri" id="sy-copy">Chép link</button><button id="sy-now">Đồng bộ ngay</button><button id="sy-off">Ngắt trên máy này</button><button id="sy-x">Đóng</button></div>`;
+    $('#sy-copy').onclick=()=>copy($('#sy-link'),$('#sy-copy'));
+    $('#sy-now').onclick=async()=>{await gasSync();$('#sy-st').textContent=$('#sync').textContent};
+    $('#sy-off').onclick=()=>{gas='';gok=false;lsSet(GKEY,'');setSync('local');syOpen()};
+  }else{
+    b.innerHTML=`<h3>Lưu tiến độ chung cho mọi máy</h3><p style="font-size:14px;margin:0">Tiến độ được lưu trong tài khoản Google của bạn, làm một lần:</p>
+<ol><li>Bấm <b>Chép mã</b> bên dưới.</li>
+<li>Mở <b>script.google.com</b>, bấm <b>Dự án mới</b>, xoá hết chữ có sẵn, dán mã vào, bấm biểu tượng Lưu.</li>
+<li>Bấm <b>Triển khai</b> &gt; <b>Tùy chọn triển khai mới</b>, chọn loại <b>Ứng dụng web</b>. Thực thi với tư cách: <b>Tôi</b>. Ai có quyền truy cập: <b>Bất kỳ ai</b>. Bấm <b>Triển khai</b>.</li>
+<li>Chép <b>URL ứng dụng web</b> rồi dán vào ô cuối và bấm <b>Kết nối</b>.</li></ol>
+<button id="sy-code">Chép mã</button><textarea id="sy-src" readonly hidden></textarea>
+<input id="sy-url" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:12px">
+<p class="meta" id="sy-st"></p>
+<div class="acts"><button class="pri" id="sy-go">Kết nối</button><button id="sy-x">Đóng</button></div>`;
+    $('#sy-code').onclick=async()=>{const t=$('#sy-src');if(!t.value){try{t.value=await (await fetch('sync/sync.gs',{cache:'no-store'})).text()}catch(e){$('#sy-st').textContent='Không tải được mã, thử lại sau.';return}}t.hidden=false;copy(t,$('#sy-code'))};
+    $('#sy-go').onclick=async()=>{
+      const m=/\/macros\/s\/([\w-]{20,160})\/(?:exec|dev)/.exec($('#sy-url').value)||/^([\w-]{40,160})$/.exec($('#sy-url').value.trim());
+      if(!m){$('#sy-st').textContent='Link chưa đúng. Link đúng có dạng https://script.google.com/macros/s/…/exec';return}
+      const prev=gas;gas=m[1];$('#sy-st').textContent='Đang kết nối…';
+      try{const data=await gasCall(null);lsSet(GKEY,gas);gok=true;setSync('gas');gasMerge(data);gasSync();syOpen()}
+      catch(e){gas=prev;$('#sy-st').textContent='Chưa kết nối được. Kiểm tra lại bước 3 (Ai có quyền truy cập: Bất kỳ ai) và link vừa dán.'}
+    };
+  }
+  $('#sy-x').onclick=()=>$('#sy').close();
+  if(!$('#sy').open)$('#sy').showModal();
+}
+async function copy(el,btn){
+  el.select();let ok=false;try{await navigator.clipboard.writeText(el.value);ok=true}catch(e){try{ok=document.execCommand('copy')}catch(e2){}}
+  const t=btn.textContent;btn.textContent=ok?'Đã chép':'Giữ ô chữ để chép';setTimeout(()=>btn.textContent=t,2000);
+}
+$('#sy-btn').addEventListener('click',syOpen);
 
 /* ---------- library ---------- */
 const F={tab:'all',pub:'',sort:'recent',here:false,link:!!PREF.hideNoLink,q:'',gen:new Set()};
@@ -649,7 +727,7 @@ async function showReader(r,i){
   const list=ch.map((c,k)=>({c,k})).filter(x=>readable(x.c));
   const c=ch[i];if(!c||!readable(c)){location.hash='bo-'+r;return}
   const name=(c.g?c.g+' · ':'')+c.name;
-  $('#r-ttl').textContent=`${d.t} · ${name}`;
+  $('#r-ttl').textContent=d.t;$('#r-chn').textContent=name;
   $('#r-sel').innerHTML=list.map(x=>`<option value="${x.k}"${x.k===i?' selected':''}>${esc((x.c.g?x.c.g+' · ':'')+x.c.name)}</option>`).join('');
   const pos=list.findIndex(x=>x.k===i),prev=list[pos-1],next=list[pos+1];
   $('#r-prev').disabled=!prev;$('#r-next').disabled=!next;
@@ -715,7 +793,7 @@ function refresh(){
   if(v==='lib')lib();
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261214a';
+const VER='20261214b';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
