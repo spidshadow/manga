@@ -37,5 +37,5 @@ jobs:
           git add data covers
           git diff --cached --quiet && exit 0
           git commit -m "Cập nhật danh sách chap và bìa"
-          git pull --rebase
+          git pull --rebase -X theirs || { git checkout --theirs data && git add data && GIT_EDITOR=true git rebase --continue; }
           git push
