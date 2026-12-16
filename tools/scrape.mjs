@@ -11,9 +11,26 @@ const natural = (a, b) => a.n.localeCompare(b.n, undefined, { numeric: true, sen
 const b64 = buf => Buffer.from(buf).toString('base64url');
 
 const old = fs.existsSync('data/src.json') ? JSON.parse(fs.readFileSync('data/src.json', 'utf8')) : {};
-const out = { gen: new Date().toISOString(), mega: old.mega || {}, drive: old.drive || {}, covers: old.covers || {}, coverVer: old.coverVer, megaVer: old.megaVer };
+const out = { gen: new Date().toISOString(), mega: old.mega || {}, drive: old.drive || {}, covers: old.covers || {}, news: old.news || {}, coverVer: old.coverVer, megaVer: old.megaVer };
 if (out.megaVer !== 2) { out.mega = {}; out.megaVer = 2; }
 const only = (process.env.ONLY || 'mega,drive,covers').split(',');
+const REFRESH = process.env.REFRESH === '1';
+// Danh sách "chap" của một cây thư mục: tệp không phải ảnh, hoặc thư mục chứa ảnh trực tiếp.
+function leaves(c, pre = '', acc = new Set()) {
+  if (!Array.isArray(c)) return acc;
+  if (c.some(x => !x.d && IMG.test(x.n))) { acc.add(pre || '.'); }
+  for (const x of c) {
+    if (x.d) leaves(x.c, pre + '/' + x.n, acc);
+    else if (!IMG.test(x.n)) acc.add(pre + '/' + x.n);
+  }
+  return acc;
+}
+const keysOf = it => {
+  const s = new Set();
+  for (const u of it.mega) { const h = (u.match(/folder\/([^#?/]+)/) || [])[1]; const t = out.mega[h]; if (t && !t.err) for (const k of leaves(t.c)) s.add('m' + h + k); }
+  for (const L of it.drive.filter(x => x.k === 'f')) { const t = out.drive[L.id]; if (t && !t.err) for (const k of leaves(t.c)) s.add('d' + L.id + k); }
+  return s;
+};
 if (out.coverVer !== 2) { for (const r of Object.keys(out.covers)) fs.rmSync(`covers/${r}.jpg`, { force: true }); out.covers = {}; out.coverVer = 2; }
 
 // ---------- Mega ----------
@@ -148,16 +165,29 @@ async function findCover(it) {
 // ---------- chạy ----------
 const log = [];
 for (const it of input) {
+  const before = REFRESH ? keysOf(it) : null;
   if (only.includes('mega')) for (const u of it.mega) {
     const h = (u.match(/folder\/([^#?/]+)/) || [])[1];
-    if (!h || (out.mega[h] && !out.mega[h].err)) continue;
-    out.mega[h] = await listMega(u); await sleep(800);
+    if (!h || (!REFRESH && out.mega[h] && !out.mega[h].err)) continue;
+    const got = await listMega(u); await sleep(800);
+    if (got.err && out.mega[h] && !out.mega[h].err) { log.push(`mega ${it.r} ${h}: lỗi, giữ bản cũ`); continue; }
+    out.mega[h] = got;
     log.push(`mega ${it.r} ${h}: ${out.mega[h].err || (out.mega[h].c || []).length + ' mục'}`);
   }
   if (only.includes('drive')) for (const L of it.drive.filter(x => x.k === 'f')) {
-    if (out.drive[L.id] && !out.drive[L.id].err) continue;
-    try { out.drive[L.id] = await driveFolder(L.id); } catch (e) { out.drive[L.id] = { err: String(e.message || e) }; }
+    if (!REFRESH && out.drive[L.id] && !out.drive[L.id].err) continue;
+    let got; try { got = await driveFolder(L.id); } catch (e) { got = { err: String(e.message || e) }; }
+    if (got.err && out.drive[L.id] && !out.drive[L.id].err) { log.push(`drive ${it.r} ${L.id}: lỗi, giữ bản cũ`); continue; }
+    out.drive[L.id] = got;
     log.push(`drive ${it.r} ${L.id}: ${out.drive[L.id].err || out.drive[L.id].c.length + ' mục'}`);
+  }
+  if (before && before.size) {
+    const add = [...keysOf(it)].filter(k => !before.has(k));
+    if (add.length) {
+      const nm = add.map(k => k.split('/').pop()).filter(n => n && n !== '.');
+      out.news[it.r] = { t: out.gen, n: add.length + (out.news[it.r] && Date.now() - Date.parse(out.news[it.r].t) < 864e5 ? out.news[it.r].n : 0), last: nm.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).pop() || '' };
+      log.push(`mới ${it.r} ${it.t}: +${add.length}`);
+    }
   }
   if (only.includes('covers') && !it.cv && !fs.existsSync(`covers/${it.r}.jpg`)) {
     try {
@@ -169,6 +199,7 @@ for (const it of input) {
     } catch (e) { log.push(`bìa ${it.r} ${it.t}: lỗi ${e.message}`); }
   }
 }
+for (const r of Object.keys(out.news)) if (Date.now() - Date.parse(out.news[r].t) > 14 * 864e5) delete out.news[r];
 fs.mkdirSync('data', { recursive: true });
 fs.writeFileSync('data/src.json', JSON.stringify(out));
 fs.writeFileSync('data/log.txt', log.join('\n') + '\n');

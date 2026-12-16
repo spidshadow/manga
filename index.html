@@ -127,6 +127,8 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 .row{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
 .cont{flex:0 0 min(310px,86vw);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;gap:12px;text-align:left}
 .cont b{font-size:16px;line-height:1.25}
+.newb{background:var(--acc);color:var(--onacc);font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;align-self:flex-start}
+#news+#shelf{padding-top:6px}
 .cont .go{margin-top:auto;min-height:40px;border-radius:10px;border:0;background:var(--acc);color:var(--onacc);font-weight:700}
 .pbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--acc)}
@@ -197,6 +199,7 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 <div><div class="brand"><img src="icons/app-truyen.png" alt="" width="64" height="64"><h1>Tủ truyện <span>Ngựa ml</span></h1></div><p class="lead">Thư viện gom từ Discord. Theo dõi bộ đang đọc, tiến độ từng bộ, và đọc ngay các bộ có link Drive.</p></div>
 <div class="stats" id="stats"></div>
 </div></header>
+<section class="wrap shelf" id="news" aria-label="Có chap mới" hidden></section>
 <section class="wrap shelf" id="shelf" aria-label="Đang đọc dở"></section>
 <div class="bar"><div class="wrap">
 <input id="q" type="search" placeholder="Tìm tên truyện, tác giả, thể loại" aria-label="Tìm truyện">
@@ -426,6 +429,15 @@ function shelf(){
     const where=s.last?shortName(s.last.name)+(s.last.pg?`, trang ${s.last.pg+1}`:''):s.ch?`Tới chap ${s.ch}`:'Chưa ghi chap';
     return `<div class="cont">${cover(d,'sm')}<div class="ci"><b>${esc(d.t)}</b><span class="meta">${esc(where)}</span>${bar(p)}${p.label&&p.label!==where?`<span class="meta">${esc(p.label)}</span>`:''}<button class="go" data-go="${esc(goHash(d))}">${s.last&&canRead(d)?'Đọc tiếp':'Mở bộ'}</button></div></div>`}).join('')}</div>`;
 }
+function newsShelf(){
+  const el=$('#news'),N=(SRC&&SRC.news)||{},now=Date.now();
+  const list=D.filter(d=>N[d.r]&&now-Date.parse(N[d.r].t)<7*864e5).sort((a,b)=>Date.parse(N[b.r].t)-Date.parse(N[a.r].t)||coll.compare(a.t,b.t));
+  if(!list.length){el.hidden=true;return}
+  const day=t=>{const x=new Date(t),k=Math.round((new Date().setHours(0,0,0,0)-new Date(x).setHours(0,0,0,0))/864e5);return k<=0?'hôm nay':k===1?'hôm qua':`${x.getDate()}/${x.getMonth()+1}`};
+  el.hidden=false;
+  el.innerHTML=`<h2 class="sec">Có chap mới <small class="meta">(${list.length})</small></h2><div class="row">${list.map(d=>{const n=N[d.r];
+    return `<div class="cont">${cover(d,'sm')}<div class="ci"><span class="newb">+${n.n} chap · ${day(n.t)}</span><b>${esc(d.t)}</b>${n.last?`<span class="meta">Mới nhất: ${esc(shortName(n.last))}</span>`:''}<button class="go" data-go="bo-${d.r}">Xem chap</button></div></div>`}).join('')}</div>`;
+}
 function tabs(){
   const DD=F.link?D.filter(hasLink):D;
   const cnt={all:DD.length,none:0};for(const [k] of STS)cnt[k]=0;
@@ -435,7 +447,7 @@ function tabs(){
 }
 function chips(){$('#chips').innerHTML=GENRES.map(g=>`<button data-g="${esc(g)}" aria-pressed="${F.gen.has(g)}">${esc(cap(g))}</button>`).join('')+(F.gen.size?'<button data-g="" aria-pressed="false">Bỏ lọc thể loại</button>':'')}
 function lib(){
-  stats();shelf();tabs();chips();
+  stats();if(SRC)newsShelf();else loadSrc().then(newsShelf);shelf();tabs();chips();
   const qq=F.q.trim().toLowerCase();
   let list=D.filter(d=>{
     const s=st(d.r),g=String(d.g||'').toLowerCase();
@@ -458,7 +470,7 @@ function lib(){
     ${p.label?`<div class="meta">${esc(p.label)}</div>`:''}</div></button>`}).join(''):'<p class="empty">Không có bộ nào khớp.</p>';
 }
 $('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)location.hash='bo-'+c.dataset.r});
-$('#shelf').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
+for(const id of ['#shelf','#news'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)location.hash=b.dataset.go});
 $('#q').addEventListener('input',e=>{F.q=e.target.value;lib()});
 $('#f-pub').addEventListener('change',e=>{F.pub=e.target.value;lib()});
 $('#f-sort').addEventListener('change',e=>{F.sort=e.target.value;lib()});
@@ -557,7 +569,23 @@ async function chapters(d){
     if(v&&!v.err)fromTree(v,L,megs.length>1,'mega',h,out);
     if(out.length===n0)out.push({g:'',name:L.l,open:L.u,err:v&&v.err?'Mega báo lỗi, mở trên Mega':'Chưa có danh sách trang, mở trên Mega'});
   }
+  sortChaps(out);
+  const s0=st(d.r);
+  if(s0.last&&(!out[s0.last.i]||out[s0.last.i].name!==s0.last.name)){const j=out.findIndex(c=>c.name===s0.last.name);if(j>=0)setS(d.r,{last:{...s0.last,i:j}},true)}
   return CH[d.r]=out;
+}
+/* xếp chap tăng dần theo số chap (hoặc số tập), mục không có số đi theo mục đứng trước nó */
+function chapNum(n){const m=shortName(n).match(/^(Chap|Vol) (\d+(?:\.\d+)?)/);return m?{t:m[1],v:+m[2]}:null}
+function sortChaps(out){
+  if(out.length<2)return;
+  const p=out.map(c=>chapNum(c.name)),nc=p.filter(x=>x&&x.t==='Chap').length,nv=p.filter(x=>x&&x.t==='Vol').length;
+  const t=nc>=nv?'Chap':'Vol';if(Math.max(nc,nv)<out.length*0.6)return;
+  let prev=-1;const k=out.map((c,i)=>{const x=p[i];if(x&&x.t===t){prev=x.v;return [x.v,0,i]}return [prev,1,i]});
+  const vals=p.filter(x=>x&&x.t===t).map(x=>x.v),dup=new Set(vals).size<vals.length;
+  const gr=dup?[...new Set(out.map(c=>c.g||''))].sort((x,y)=>x.localeCompare(y,undefined,{numeric:true})):null,gi=c=>dup?gr.indexOf(c.g||''):0;
+  if(dup&&gr.length<2)return;
+  const idx=out.map((c,i)=>i).sort((a,b)=>gi(out[a])-gi(out[b])||k[a][0]-k[b][0]||k[a][1]-k[b][1]||a-b);
+  const copy=out.slice();idx.forEach((j,i)=>out[i]=copy[j]);
 }
 async function pagesOf(ch){
   if(ch.pages)return ch.pages;
@@ -622,7 +650,7 @@ async function renderChaps(d){
   if(n&&NCH[d.r]!==n){NCH[d.r]=n;lsSet(NKEY,NCH);panel(d)}
   const s=st(d.r),last=s.last&&s.last.i,rd=s.read||{};
   let html=`<div class="tools"><button data-all="1">Đánh dấu đã đọc hết</button><button data-all="0">Bỏ đánh dấu tất cả</button></div>`,g=null;
-  const one=new Set(ch.map(c=>c.g)).size<=1;
+  const gs=new Set(ch.map(c=>c.g)),runs=ch.filter((c,i)=>i&&c.g!==ch[i-1].g).length+1,one=gs.size<=1||runs>gs.size;
   if(one)html+=`<div class="group">${ch.length} chap</div><div class="chaps">`;
   ch.forEach((c,i)=>{
     if(!one&&c.g!==g){if(g!==null)html+='</div>';g=c.g;html+=(g?`<div class="group">${esc(g)}</div>`:'<div class="group">Chap</div>')+'<div class="chaps">'}
@@ -823,7 +851,7 @@ function refresh(){
   if(v==='lib')lib();
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261214h';
+const VER='20261214i';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
