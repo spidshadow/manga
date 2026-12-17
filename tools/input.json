@@ -1139,7 +1139,8 @@
     "au": "Sakurai Kan, Hayase Jun",
     "cvq": [
       "Shin Ekiben Hitoritabi"
-    ]
+    ],
+    "cvau": "Hayase Jun"
   },
   {
     "r": 75,
@@ -1195,7 +1196,8 @@
     "au": "Takakuchi Yanagi",
     "cvq": [
       "MAD"
-    ]
+    ],
+    "cvau": "Takakuchi Yanagi"
   },
   {
     "r": 78,
@@ -3024,8 +3026,12 @@
     "drive": [],
     "au": "",
     "cvq": [
-      "Thám Linh Vlog"
-    ]
+      "Tan Ling Vlog",
+      "Thám Linh Vlog",
+      "Tanling Vlog",
+      "探灵vlog"
+    ],
+    "cvau": "Xianman Wenhua"
   },
   {
     "r": 193,

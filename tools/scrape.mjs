@@ -122,6 +122,24 @@ async function pickCover(it) {
   const j = await getJSON(`https://api.jikan.moe/v4/manga/${id}`), m = j.data;
   return { src: 'myanimelist', id, name: m.title, people: (m.authors || []).map(a => a.name), url: m.images?.jpg?.large_image_url || m.images?.jpg?.image_url };
 }
+// Tìm theo tác giả trên MangaDex: lấy các bộ của tác giả, chọn bộ có tên khớp một trong cvq.
+async function byAuthor(it) {
+  const want = (it.cvq || [it.t]).map(norm);
+  const aj = await getJSON(`https://api.mangadex.org/author?name=${encodeURIComponent(it.cvau)}&limit=10`);
+  for (const a of aj.data || []) {
+    const mj = await getJSON(`https://api.mangadex.org/manga?authorOrArtist=${a.id}&limit=100&includes[]=cover_art&includes[]=author&includes[]=artist&contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica`);
+    await sleep(500);
+    for (const m of mj.data || []) {
+      const tt = [...Object.values(m.attributes.title), ...(m.attributes.altTitles || []).flatMap(o => Object.values(o))].map(norm);
+      lastCands.push([0, 'mangadex', m.id, m.attributes.title.en || Object.values(m.attributes.title)[0], a.attributes.name]);
+      if (!tt.some(x => want.some(w => x === w || (w.length > 6 && x.startsWith(w))))) continue;
+      const cv = m.relationships.find(x => x.type === 'cover_art');
+      if (!cv) continue;
+      return { src: 'mangadex', id: m.id, name: m.attributes.title.en || Object.values(m.attributes.title)[0], people: [a.attributes.name], url: `https://uploads.mangadex.org/covers/${m.id}/${cv.attributes.fileName}.512.jpg` };
+    }
+  }
+  return null;
+}
 async function findCover(it) {
   const want = new Set(names(it).map(norm));
   let cands = [];
@@ -192,7 +210,7 @@ for (const it of input) {
   if (only.includes('covers') && !it.cv && !fs.existsSync(`covers/${it.r}.jpg`)) {
     try {
       lastCands = [];
-      const c = it.cvid ? await pickCover(it) : await findCover(it);
+      const c = it.cvid ? await pickCover(it) : it.cvau ? await byAuthor(it) : await findCover(it);
       if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name }; delete out.cands?.[it.r]; }
       else { out.cands = out.cands || {}; out.cands[it.r] = lastCands; }
       log.push(`bìa ${it.r} ${it.t}: ${c ? c.src + ' ' + c.name + ' / ' + c.people.join(', ') : 'không thấy'}`);
