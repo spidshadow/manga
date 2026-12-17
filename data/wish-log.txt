@@ -12,7 +12,7 @@ Shinya Shokudou:  MD, bìa, mô tả en
 không thấy: Kono Sekai no Katasumi ni
 Nagai Michi:  MD, bìa, mô tả en
 Little Forest:  MD, bìa, mô tả en
-Shoujo Shuumatsu Ryokou:  MD, bìa, mô tả en
+Shoujo Shuumatsu Ryokou:  MD, mô tả en
 Haruka na Machi e:  MD, bìa, mô tả en
 Aruku Hito:  MD, bìa, mô tả en
 Sanpo Mono:  MD, bìa, mô tả en
@@ -28,18 +28,18 @@ Homunculus:  MD, bìa, mô tả vi
 Boys On The Run:  MD, bìa, mô tả en
 không thấy: I am a Hero
 Ressentiment:  MD, bìa, mô tả vi
-Under Ninja:  MD, mô tả en
+Under Ninja:  MD, bìa, mô tả en
 không thấy: Blame!
 Biomega:  MD, bìa, mô tả en
 không thấy: Shidonia Kishi
 Abara:  MD, bìa, mô tả vi
 Aposimz:  MD, bìa, mô tả en
-Tower Dungeon:  MD, mô tả en
+Tower Dungeon:  MD, bìa, mô tả en
 Dai Dark:  MD, bìa, mô tả en
-Drifters:  MD, mô tả en
+Drifters:  MD, bìa, mô tả en
 Hellsing:  MD, bìa, mô tả en
 Jigoku no Alice:  MD, bìa, mô tả vi
-Kimi wa Houkago Insomnia:  MD, mô tả en
+Kimi wa Houkago Insomnia:  MD, bìa, mô tả en
 Freesia:  MD, bìa, mô tả en
 không thấy: Pet
 không thấy: Fish
@@ -50,9 +50,9 @@ Oldboy:  MD, bìa, mô tả en
 Suicide Island:  MD, bìa, mô tả en
 không thấy: Destroys and revolution
 Holyland:  MD, bìa, mô tả en
-Oyaji:  MD, mô tả en
+Oyaji:  MD, bìa, mô tả en
 Ningen Shikkaku:  MD, bìa, mô tả en
-Houseki no Kuni:  MD, mô tả en
+Houseki no Kuni:  MD, bìa, mô tả en
 Ikigami:  MD, bìa, mô tả en
 Shiyakusho:  MD, bìa, mô tả vi
 không thấy: Yowamari Sensei
@@ -71,10 +71,10 @@ không thấy: Rainbow
 Innocent:  MD, bìa, mô tả en
 không thấy: Innocent Rough
 Kokou no Hito:  MD, bìa, mô tả en
-Kurosagi:  MD, mô tả en
+Kurosagi:  MD, bìa, mô tả en
 Keyman-The Hand of Judgment:  MD, bìa, mô tả en
 Fool Night:  MD, bìa, mô tả vi
-Kasane:  MD, mô tả en
+Kasane:  MD, bìa, mô tả en
 Vinland Saga:  MD, bìa, mô tả en
 Planetes:  MD, bìa, mô tả en
 Ajin:  MD, bìa, mô tả vi
@@ -104,8 +104,8 @@ không thấy: The Voynich Hotel
 Berserk:  MD, bìa, mô tả en
 không thấy: RED
 Mermaid Saga:  MD, bìa, mô tả en
-không thấy: Maison Ikkoku
-Densha Otoko:  MD, bìa, mô tả en
+Maison Ikkoku:  MD, bìa, mô tả en
+Densha Otoko:  MD, mô tả en
 Radiation House:  MD, bìa, mô tả en
 không thấy: Jin
 không thấy: Team Medical Dragon
@@ -116,22 +116,22 @@ Blue Period.:  MD, bìa, mô tả en
 không thấy: Umizazu
 Bartender:  MD, bìa, mô tả en
 Sleepy Barmaid:  MD, bìa, mô tả en
-3-gatsu no Lion:  MD, mô tả en
-Grand Blue:  MD, bìa, mô tả en
+3-gatsu no Lion:  MD, bìa, mô tả en
+Grand Blue:  MD, mô tả en
 không thấy: Chi.
 không thấy: Land
 The Fable:  MD, bìa, mô tả en
 The Fable - The Second Contact:  MD, bìa, mô tả en
 Naniwa Tomoare:  MD, bìa, mô tả vi
 Boku wa Mari no Naka:  MD, bìa, mô tả en
-Chi no Wadachi:  MD, mô tả en
+Chi no Wadachi:  MD, bìa, mô tả en
 Hyouryuu Net Cafe:  MD, bìa, mô tả vi
 không thấy: Blade Of The Immortal
 không thấy: Akira
 Battle Angel Alita:  MD, bìa, mô tả en
 Shin Seiki Evangelion:  MD, bìa, mô tả en
 Koi wa Ameagari no You ni:  MD, bìa, mô tả en
-Kowloon Generic Romance:  MD, mô tả vi
+Kowloon Generic Romance:  MD, bìa, mô tả vi
 XXXHolic:  MD, bìa, mô tả en
 Chobits:  MD, bìa, mô tả en
 Kobato:  MD, bìa, mô tả en
@@ -148,12 +148,12 @@ Eden - It's an Endless World!:  MD, bìa, mô tả en
 Give My Regards to Black Jack:  MD, bìa, mô tả en
 không thấy: Kiichi!!
 Saikyou Densetsu Kurosawa:  MD, bìa, mô tả en
-Ai-Ren:  MD, mô tả en
+Ai-Ren:  MD, bìa, mô tả en
 Kingdom:  MD, bìa, mô tả en
 Yuru Camp:  MD, bìa, mô tả en
 không thấy: My Girl
 Mathematics Golden:  MD, bìa, mô tả en
-Otoyomegatari:  MD, mô tả vi
+Otoyomegatari:  MD, bìa, mô tả vi
 Emma:  MD, bìa, mô tả en
 Lone Wolf and Cub:  MD, bìa, mô tả en
 không thấy: Hanzou No Mon
@@ -172,7 +172,7 @@ không thấy: Hakozume Koban Joshi no Gyakushuu
 Boku no Tsuma wa Kanjou ga nai:  MD, bìa, mô tả en
 Super Cub:  MD, bìa, mô tả en
 Asper Girl:  MD, bìa, mô tả en
-Kaiko Fuyumushi Kaiko Sakuhinshuu:  MD, bìa, mô tả en
+Kaiko Fuyumushi Kaiko Sakuhinshuu:  MD, mô tả en
 Ouroboros:  MD, bìa, mô tả en
 Dr. Koto Shinryoujo:  MD, bìa, mô tả vi
 không thấy: The World Is Mine
@@ -195,7 +195,7 @@ Gánh Xiếc Quái Dị:  MD, bìa, mô tả en
 không thấy: Full Metal Alchemist
 D.Gray - Man:  MD, bìa, mô tả en
 Yu Yu Hakusho:  MD, bìa, mô tả en
-Beastars:  MD, mô tả en
+Beastars:  MD, bìa, mô tả en
 Claymore:  MD, bìa, mô tả en
 Gunslinger Girl:  MD, bìa, mô tả vi
 Psyren:  MD, bìa, mô tả en
@@ -243,14 +243,14 @@ Nobunaga Kyousoukyoku:  MD, bìa, mô tả en
 không thấy: Ninja Rantarou
 không thấy: Gaki
 Touch:  MD, bìa, mô tả en
-H2:  MD, mô tả en
+H2:  MD, bìa, mô tả en
 Miyuki:  MD, bìa, mô tả en
 Cross game:  MD, bìa, mô tả en
-Rough:  MD, mô tả en
+Rough:  MD, bìa, mô tả en
 không thấy: Slow Steps
 không thấy: Katsu
 Devilman:  MD, bìa, mô tả vi
-Tsubasa-Reservoir Chronicle:  MD, mô tả en
+Tsubasa-Reservoir Chronicle:  MD, bìa, mô tả en
 Boku ga Shinu dake no Hyakumonogatari:  MD, bìa, mô tả en
 Kakushigoto:  MD, bìa, mô tả en
 Kengan Ashura:  MD, bìa, mô tả en
@@ -272,10 +272,10 @@ Ashita no Joe:  MD, bìa, mô tả en
 Hajime no Ippo:  MD, bìa, mô tả en
 không thấy: Genki
 Rikudou:  MD, bìa, mô tả en
-Slam Dunk:  MD, mô tả en
+Slam Dunk:  MD, bìa, mô tả en
 King Golf:  MD, bìa, mô tả en
 Eyeshield 21:  MD, bìa, mô tả en
-Yowamushi Pedal:  MD, mô tả en
+Yowamushi Pedal:  MD, bìa, mô tả en
 không thấy: Itto
 Giant Killing:  MD, bìa, mô tả en
 không thấy: Juuichi Bun no Ichi
@@ -286,7 +286,7 @@ Capeta:  MD, bìa, mô tả en
 Ao Ashi:  MD, bìa, mô tả en
 Karate Shoukoushi Kohinata Minoru:  MD, bìa, mô tả en
 Diamond no Ace:  MD, bìa, mô tả en
-Initial D:  MD, mô tả vi
+Initial D:  MD, bìa, mô tả vi
 Lost Man:  MD, bìa, mô tả en
 Bowling King:  MD, bìa, mô tả en
 Hinomaru Zumou:  MD, bìa, mô tả en
@@ -296,7 +296,7 @@ Hikaru no Go:  MD, bìa, mô tả vi
 không thấy: Dandoh
 Ashita Tenki Ni Naare:  MD, bìa, mô tả en
 Ahiru no Sora:  MD, bìa, mô tả en
-Baby Steps:  MD, mô tả en
+Baby Steps:  MD, bìa, mô tả en
 không thấy: Days
 Fantasista:  MD, bìa, mô tả en
 không thấy: Garoden
@@ -314,24 +314,24 @@ Rookies:  MD, bìa, mô tả en
 Ikoku Nikki:  MD, bìa, mô tả vi
 không thấy: Neko to Jii-chan
 Mystery to Iunakare:  MD, bìa, mô tả en
-Chihayafuru:  MD, mô tả en
+Chihayafuru:  MD, bìa, mô tả en
 Mitarai-ke, Enjou suru:  MD, bìa, mô tả vi
 Honey and Clover:  MD, bìa, mô tả en
 Nodame Cantabile:  MD, bìa, mô tả en
 7 Seeds:  MD, bìa, mô tả en
 Banana Fish:  MD, bìa, mô tả en
-Chibi Maruko-chan:  MD, mô tả en
+Chibi Maruko-chan:  MD, bìa, mô tả en
 Gokusen:  MD, bìa, mô tả en
 Kakukaku Shikajika:  MD, bìa, mô tả en
 Kuragehime:  MD, bìa, mô tả en
-Ludwig Kakumei:  MD, bìa, mô tả en
+không thấy: Ludwig Kakumei
 không thấy: Nana
 Paradise Kiss:  MD, bìa, mô tả en
 Natsume Yuujinchou:  MD, bìa, mô tả en
 Seigi no Mikata:  MD, bìa, mô tả en
 không thấy: Himitsu
 Umi ga Hashiru End Roll:  MD, bìa, mô tả en
-Umimachi Diary:  MD, mô tả en
+Umimachi Diary:  MD, bìa, mô tả en
 Usagi Drop:  MD, bìa, mô tả en
 Usemono Yado:  MD, bìa, mô tả en
 không thấy: Wotakoi
