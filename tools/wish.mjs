@@ -1,6 +1,6 @@
 // Chạy trên GitHub Actions: tìm bìa, thể loại, mô tả, điểm MAL cho các bộ trong data/wishlist.json.
 // Nguồn: MyAnimeList (qua Jikan) và MangaDex. Chỉ nhận khi tên khớp đúng và tác giả khớp (nếu có).
-// Mô tả tiếng Việt: lấy từ MangaDex nếu có, hoặc từ tools/wish-vi.json (dịch tay), không thì giữ tiếng Anh.
+// Mô tả tiếng Việt: ưu tiên tools/wish-sheet.json (sheet Gác Manga), rồi tools/wish-vi.json (dịch tay), rồi MangaDex, không thì giữ tiếng Anh.
 // Kết quả: data/wishmeta.json, covers/w<key>.jpg. Mỗi lần chạy tối đa ~25 phút, lần sau làm tiếp.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -98,11 +98,14 @@ if (process.argv[1] && process.argv[1].endsWith('wish.mjs')) {
   const out = fs.existsSync('data/wishmeta.json') ? JSON.parse(fs.readFileSync('data/wishmeta.json', 'utf8')) : { m: {}, miss: {} };
   out.m ||= {}; out.miss ||= {};
   if (out.ver !== VER) { out.miss = {}; out.ver = VER; }
-  const VI = fs.existsSync('tools/wish-vi.json') ? JSON.parse(fs.readFileSync('tools/wish-vi.json', 'utf8')) : {};
+  const VI0 = fs.existsSync('tools/wish-vi.json') ? JSON.parse(fs.readFileSync('tools/wish-vi.json', 'utf8')) : {};
+  // Mô tả từ sheet "Siêu tổng hợp Gác Manga" (cột Nội dung) được ưu tiên trước bản dịch tay.
+  const SHEET = fs.existsSync('tools/wish-sheet.json') ? JSON.parse(fs.readFileSync('tools/wish-sheet.json', 'utf8')) : {};
+  const VI = { ...VI0, ...SHEET };
   const log = []; let done = 0;
   for (const it of WL.items) {
     const k = keyOf(it.t);
-    if (out.m[k] || (out.miss[k] && Date.now() - out.miss[k] < 7 * 864e5)) continue;
+    if ((out.m[k] && !out.m[k].p) || (out.miss[k] && Date.now() - out.miss[k] < 7 * 864e5)) continue;
     if (Date.now() - T0 > BUDGET) { log.push('hết giờ, lần sau làm tiếp'); break; }
     try {
       const m = await fromMal(it);
@@ -122,6 +125,8 @@ if (process.argv[1] && process.argv[1].endsWith('wish.mjs')) {
   }
   // Mô tả dịch tay luôn áp cho mọi bộ đã có, kể cả khi vòng tra cứu dừng vì hết giờ.
   for (const [k, v] of Object.entries(VI)) if (out.m[k]) { out.m[k].sum = v; out.m[k].lang = 'vi'; }
+  // Bộ chưa tra được trên MAL/MangaDex nhưng có mô tả trong sheet: vẫn hiện mô tả (p=1 để lần sau tra tiếp).
+  for (const it of WL.items) { const k = keyOf(it.t); if (!out.m[k] && VI[k]) out.m[k] = { t: it.t, k, sum: VI[k], lang: 'vi', p: 1 }; }
   out.gen = new Date().toISOString();
   fs.writeFileSync('data/wishmeta.json', JSON.stringify(out));
   fs.writeFileSync('data/wish-log.txt', log.join('\n') + '\n');
