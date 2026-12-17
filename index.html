@@ -83,6 +83,8 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 .sum{max-width:70ch;margin:0}
 .facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute)}
 .facts b{color:var(--ink);font-weight:600}
+.mdl{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--acc);color:var(--acct);font-weight:600;font-size:14px;text-decoration:none}
+.mdl:hover{background:var(--acc);color:var(--onacc)}
 .note{border-left:4px solid var(--warn);background:var(--card);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14px;max-width:80ch}
 .group{margin:18px 0 6px;font-weight:700;font-size:14px;color:var(--mute)}
 .chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;padding-bottom:12px}
@@ -449,7 +451,8 @@ const hasMega=d=>d.mega.some(L=>/mega\.nz\/folder\//.test(L.u));
 const megaH=u=>(String(u).match(/mega\.nz\/folder\/([^#?/]+)/)||[])[1];
 const srcOk=d=>!!d.rs||!!SRC&&(d.mega.some(L=>{const v=SRC.mega&&SRC.mega[megaH(L.u)];return v&&!v.err})||d.drive.some(L=>{const v=SRC.drive&&SRC.drive[L.id];return v&&!v.err}));
 const canRead=d=>!!((d.drive.length&&(mcp||hasPdf(d)))||srcOk(d));
-const hasLink=d=>!!((d.drive&&d.drive.length)||(d.mega&&d.mega.length));
+let MDVI=null;fetch('data/mdvi.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{MDVI=(j&&j.s)||{};if(F.link&&$('#lib')&&$('#lib').style.display!=='none')lib();if(cur&&$('#series').style.display==='block')mdLink(cur)});
+const hasLink=d=>!!((d.drive&&d.drive.length)||(d.mega&&d.mega.length)||(MDVI&&MDVI[d.r]));
 const GENRES=(()=>{const c={};for(const d of D)for(let g of String(d.g||'').toLowerCase().split(/[,/;]| và /)){g=g.trim();if(g)c[g]=(c[g]||0)+1}
   return Object.entries(c).filter(x=>x[1]>=3).sort((a,b)=>b[1]-a[1]).map(x=>x[0])})();
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
@@ -683,9 +686,11 @@ async function showSeries(r){
   ${d.g?`<div class="facts">Thể loại: <b>${esc(d.g)}</b></div>`:''}
   ${d.sum?`<p class="sum">${esc(d.sum)}</p>`:''}
   ${d.ln?`<div class="note"><b>${esc(d.ls)}.</b> ${esc(d.ln)}</div>`:''}`;
+  mdLink(d);
   panel(d);
   renderChaps(d);
 }
+function mdLink(d){const old=$('#s-md');if(old)old.remove();const m=MDVI&&MDVI[d.r];if(!m)return;const a=document.createElement('a');a.id='s-md';a.className='mdl';a.href='https://mangadex.org/title/'+m.id;a.target='_blank';a.rel='noopener';a.textContent='Đọc tiếng Việt trên MangaDex'+(m.n?` (${m.n} chap${m.last?', tới chap '+m.last:''})`:'')+' ↗';$('#s-head').appendChild(a)}
 function shortName(n){
   let x=String(n||'').trim(),ext='';
   const e=x.match(/\.(pdf|zip|cbz|rar)$/i);if(e){ext=' · '+e[1].toUpperCase();x=x.slice(0,-e[0].length)}
@@ -1181,7 +1186,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261218c';
+const VER='20261218d';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();

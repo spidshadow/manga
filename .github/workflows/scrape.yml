@@ -30,6 +30,10 @@ jobs:
         env:
           ONLY: ${{ github.event.inputs.only || 'mega,drive,covers' }}
           REFRESH: ${{ github.event_name == 'schedule' && '1' || github.event.inputs.refresh || '0' }}
+      - name: Tìm bản tiếng Việt trên MangaDex
+        run: node tools/mdvi.mjs
+        continue-on-error: true
+        timeout-minutes: 25
       - name: Lấy danh sách sách
         run: node tools/books.mjs
         continue-on-error: true
