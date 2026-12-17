@@ -914,8 +914,13 @@ let SEC='truyen',bkCur=0,wiCur=0,WM=new Map(),WN={};
 let BK=null,bkP=null,WL=null,wlP=null,BKEY=null;
 function loadBooks(){return bkP||(bkP=fetch('data/books.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{BKEY=j&&j.pub&&/^[\w-]{43}$/.test(j.pub.x||'')&&/^[\w-]{43}$/.test(j.pub.y||'')?j.pub:null;BK=(j&&Array.isArray(j.items)?j.items:[]).filter(b=>b&&isB(b.r)&&/^[\w-]{10,100}$/.test(b.id||'')&&!b.err);return BK}))}
 function loadWish(){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-  return wlP||(wlP=Promise.all([get('data/wishlist.json'),get('data/wishmeta.json')]).then(([j,m])=>{WL=j&&Array.isArray(j.items)?j:{items:[]};
-    WN=(m&&m.news)||{};WL.items=WL.items.filter(x=>x&&x.t&&isW(x.r));WM=new Map();for(const k in (m&&m.m)||{}){const x=m.m[k];if(x&&x.t&&/^[0-9a-f]{10}$/.test(k))WM.set(x.t,{...x,k})}return WL}))}
+  return wlP||(wlP=Promise.all([get('data/wishlist.json'),get('data/wishmeta.json'),get('tools/wish-sheet.json')]).then(async([j,m,sh])=>{WL=j&&Array.isArray(j.items)?j:{items:[]};
+    WN=(m&&m.news)||{};WL.items=WL.items.filter(x=>x&&x.t&&isW(x.r));WM=new Map();for(const k in (m&&m.m)||{}){const x=m.m[k];if(x&&x.t&&/^[0-9a-f]{10}$/.test(k))WM.set(x.t,{...x,k})}
+    // Mô tả từ sheet Siêu tổng hợp Gác Manga được ưu tiên, hiện ngay cả khi GitHub chưa cập nhật wishmeta.
+    if(sh&&typeof sh==='object'&&crypto.subtle)for(const x of WL.items){try{const k=await wKey(x.t),v=sh[k];if(typeof v!=='string'||!v)continue;const o=WM.get(x.t)||{t:x.t,k};WM.set(x.t,{...o,k:o.k||k,sum:v.slice(0,3000),lang:'vi'})}catch(e){}}
+    return WL}))}
+const wNorm=s=>(s||'').normalize('NFKC').toLowerCase().replace(/[’'`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+async function wKey(t){const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(wNorm(t)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,10)}
 function secShow(){
   for(const a of document.querySelectorAll('#sect a')){if(a.dataset.s===SEC)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   $('#manga').hidden=SEC!=='truyen';$('#sach').hidden=SEC!=='sach';$('#wish').hidden=SEC!=='wish';
@@ -1095,7 +1100,7 @@ async function openEpub(u8){
     if(n)for(const a of n.querySelectorAll('a[href]'))toc.push({p:resolveP(nav.p,a.getAttribute('href')),n:a.textContent.replace(/\s+/g,' ').trim()})}
   if(!toc.length){const tid=(tagsNS(opf,'spine')[0]||{getAttribute:()=>''}).getAttribute('toc');const nx=items[tid]||Object.values(items).find(x=>/ncx/.test(x.t));
     if(nx&&files[nx.p])for(const np of tagsNS(xml(txt(nx.p)),'navPoint')){const c=tagsNS(np,'content')[0],l=tagsNS(np,'text')[0];if(c)toc.push({p:resolveP(nx.p,c.getAttribute('src')),n:(l?l.textContent:'').replace(/\s+/g,' ').trim()})}}
-  for(const s of spine){const t=toc.find(x=>x.p===s.p&&x.n);if(t)s.n=t.n.slice(0,80)}
+  for(const s of spine){const t=toc.find(x=>x.p===s.p&&x.n);if(t)s.n=vnFix(t.n).slice(0,80)}
   let last='';spine.forEach((s,i)=>{if(s.n)last=s.n;else s.n=last?last+' (tiếp)':i===0?'Bìa':'Mở đầu'});
   const cum=[];let tot=0;for(const s of spine){cum.push(tot);tot+=s.size}
   return {files,txt,spine,cum,tot,urls:new Map()};
@@ -1163,10 +1168,13 @@ function bkFail(e,b,drive){
   const rt=$('#b-retry');if(rt)rt.onclick=()=>showBook(b.r);
 }
 let bkSave=0;
+// Dấu tiếng Việt viết rời (ê + dấu sắc tổ hợp, hay ký tự dấu đứng riêng) gộp lại thành một chữ để font hiển thị đúng.
+const VV='aăâeêioôơuưyAĂÂEÊIOÔƠUƯY';
+const vnFix=s=>s.replace(new RegExp(`([${VV}])[\u00B4\u02CA]`,'g'),'$1\u0301').replace(new RegExp(`([${VV}])[\u0060\u02CB]`,'g'),'$1\u0300').normalize('NFC');
 async function bkGo(b,i,f,frag){
   const t=bkTok,s=EB.spine[i],art=$('#b-text');
-  let doc=new DOMParser().parseFromString(EB.txt(s.p),'application/xhtml+xml');
-  if(doc.getElementsByTagName('parsererror').length)doc=new DOMParser().parseFromString(EB.txt(s.p),'text/html');
+  const src=vnFix(EB.txt(s.p));let doc=new DOMParser().parseFromString(src,'application/xhtml+xml');
+  if(doc.getElementsByTagName('parsererror').length)doc=new DOMParser().parseFromString(src,'text/html');
   const body=doc.body||tagsNS(doc,'body')[0]||doc.documentElement;
   const fr=document.createDocumentFragment();cleanInto(body,fr,s.p);art.textContent='';art.appendChild(fr);
   EB.ci=i;$('#b-sel').value=i;$('#b-chn').textContent=s.n;
@@ -1208,19 +1216,21 @@ bkPrefs();
 
 /* ---------- routing ---------- */
 function view(v){for(const id of ['lib','series','reader','book'])$('#'+id).style.display=id===v?'block':'none';if(v!=='reader')cleanup();if(v!=='book')bkClose()}
+const SCR={};let lastH=null,lastY=0;
+addEventListener('scroll',()=>{lastY=scrollY},{passive:true});
 function route(){
-  const h=location.hash.slice(1);let m;
+  const h=location.hash.slice(1);let m;if(lastH!==null)SCR[lastH]=lastY;lastH=h;
   if(m=h.match(/^doc-(\d+)-(\d+)$/))showReader(+m[1],+m[2]);
   else if(m=h.match(/^bo-(\d+)$/)){showSeries(+m[1]);scrollTo(0,0)}
   else if(m=h.match(/^bkr-(\d+)$/))showBook(+m[1]);
-  else{cur=null;view('lib');m=h.match(/^bk-(\d+)$/);bkCur=m?+m[1]:0;const mw=h.match(/^wi-(\d+)$/);wiCur=mw?+mw[1]+1:0;SEC=h==='sach'||m?'sach':h==='wish'||mw?'wish':'truyen';secShow();secRender();if(m||mw)scrollTo(0,0)}
+  else{cur=null;view('lib');m=h.match(/^bk-(\d+)$/);bkCur=m?+m[1]:0;const mw=h.match(/^wi-(\d+)$/);wiCur=mw?+mw[1]+1:0;SEC=h==='sach'||m?'sach':h==='wish'||mw?'wish':'truyen';secShow();secRender();if(m||mw)scrollTo(0,0);else if(SCR[h]>0){const y=SCR[h];requestAnimationFrame(()=>scrollTo(0,y))}}
 }
 function refresh(){
   const v=['lib','series','reader'].find(id=>$('#'+id).style.display==='block');
   if(v==='lib'){if(SEC==='truyen')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261218f';
+const VER='20261218g';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
