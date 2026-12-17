@@ -198,6 +198,7 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 #book{display:none;min-height:100vh;background:#16171b;color:#e4e2dc}
 #book[data-th=sepia]{background:#f3ead6;color:#3a2e21}#book[data-th=light]{background:#fbfaf7;color:#1d1d20}
 .rbar .bfs{min-width:44px}
+.rhead .chn:empty{display:none}
 .bk{max-width:38em;margin:0 auto;padding:28px 20px 8px;font:var(--bfs,19px)/1.75 Georgia,"Noto Serif","Times New Roman",serif;overflow-wrap:break-word}
 .bk p{margin:0 0 .9em}.bk h1,.bk h2,.bk h3,.bk h4{font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.3;margin:1.2em 0 .6em}
 .bk img{display:block;max-width:100%;height:auto;margin:1em auto;border-radius:4px}
@@ -903,7 +904,7 @@ function secShow(){
   for(const a of document.querySelectorAll('#sect a')){if(a.dataset.s===SEC)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   $('#manga').hidden=SEC!=='truyen';$('#sach').hidden=SEC!=='sach';$('#wish').hidden=SEC!=='wish';
 }
-function secRender(){if(SEC==='truyen')lib();else if(SEC==='sach'){if(bkCur)bookPage(bkCur);else books()}else wish()}
+function secRender(){if(SEC==='truyen')lib();else stats();if(SEC==='truyen')return;else if(SEC==='sach'){if(bkCur)bookPage(bkCur);else books()}else wish()}
 const bkPct=b=>{const s=st(b.r);return s.st==='done'?100:(s.b&&s.b.pct)||0};
 function bkCover(b,cls=''){
   const s=st(b.r),h=hue(b.t||b.n||''),pct=bkPct(b);
@@ -1141,7 +1142,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261217a';
+const VER='20261217b';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
