@@ -1140,7 +1140,8 @@
     "cvq": [
       "Shin Ekiben Hitoritabi"
     ],
-    "cvau": "Hayase Jun"
+    "cvau": "Hayase Jun",
+    "cvid": "muimg:i495631.jpg"
   },
   {
     "r": 75,
@@ -1193,11 +1194,12 @@
       "https://mega.nz/folder/a0BRlLLD#mD4G2a29FEc5F5UR2yDo4w"
     ],
     "drive": [],
-    "au": "Takakuchi Yanagi",
+    "au": "Ootori Yuusuke",
     "cvq": [
       "MAD"
     ],
-    "cvau": "Takakuchi Yanagi"
+    "cvau": "Takakuchi Yanagi",
+    "cvid": "muimg:i537547.jpg"
   },
   {
     "r": 78,
@@ -1347,6 +1349,30 @@
       {
         "k": "f",
         "id": "13B3ltDIWvxIqHT4rSlNVCOy87C1LDxHU"
+      },
+      {
+        "k": "f",
+        "id": "18iMFikq-CbTOPxPopykq7c855ISh6tLI"
+      },
+      {
+        "k": "f",
+        "id": "1l45ZcsFLXC9FY35L96yVrPDCOJ7xOqhL"
+      },
+      {
+        "k": "f",
+        "id": "18-70ERXHocJ2-RCDk6QFzpoq-zXpvGTr"
+      },
+      {
+        "k": "p",
+        "id": "1ygEjYM4pyh4rOXx7xW_mj-Hv6xIahLvW"
+      },
+      {
+        "k": "p",
+        "id": "12hE487vtzK8JoE-g3jsiuLG3kFuHcU_Q"
+      },
+      {
+        "k": "p",
+        "id": "1IA6wKEZw664A5fPwQyTN0qsuThcynmTZ"
       },
       {
         "k": "f",
@@ -3027,7 +3053,8 @@
       "Tanling Vlog",
       "探灵vlog"
     ],
-    "cvau": "Xianman Wenhua"
+    "cvau": "Xianman Wenhua",
+    "cvid": "muimg:i324167.png"
   },
   {
     "r": 193,
