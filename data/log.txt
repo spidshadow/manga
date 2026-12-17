@@ -1,30 +1,14 @@
-bìa 23 Ten: lỗi fetch failed
-bìa 26 Secret: lỗi fetch failed
-bìa 41 No Game No Life: lỗi fetch failed
-bìa 50 Denjin N: lỗi fetch failed
+bìa 23 Ten: myanimelist Ten / 
+bìa 26 Secret: myanimelist Secret / 
+bìa 41 No Game No Life: myanimelist No Game No Life / 
+bìa 50 Denjin N: myanimelist Denjin N / 
 bìa 74 Shin Ekiben Hitoritabi - Tori Tetsu Nana-hen: không thấy
 bìa 77 MAD: không thấy
-drive 83 1KE752fchubSqpt_qJvkXkB5oSQnS7M8b: 19 mục
-drive 83 1D9hQf6KdSbCZiTOXuvSk2IG1XaVNLJTg: 18 mục
-drive 83 1wMLwombLDB0nOeiUZPsSWwionL8yp13w: 19 mục
-drive 109 1dcVDikS6l4jNvClgtg2MI2APNbP3JskC: 12 mục
-drive 109 1-1wBpgu5ztrZ2XOwgO1WVCFGVp17bizm: 6 mục
-mega 126 b0xGBaxb: 10 mục
-mega 126 qopxRS7L: 10 mục
-mega 126 nooA2AZI: 48 mục
-mega 126 j8IzCT7b: 47 mục
-mega 126 bpAQkKIT: 48 mục
-mega 126 zt5mBZxI: 48 mục
-mega 126 C4ZUSJLJ: 45 mục
-mega 126 mpJzGAYQ: 46 mục
-mega 126 K95WWL5Y: 47 mục
-mega 126 f55RDQhS: 48 mục
-mega 126 bsI11SKI: 46 mục
-bìa 144 Manga of the dead: lỗi fetch failed
-bìa 145 Lone wolf: lỗi fetch failed
-bìa 165 OUT: lỗi fetch failed
-bìa 173 Hero Killer: lỗi fetch failed
+bìa 144 Manga of the dead: myanimelist Manga of the dead / 
+bìa 145 Lone wolf: myanimelist Lone wolf / 
+bìa 165 OUT: myanimelist OUT / 
+bìa 173 Hero Killer: myanimelist Hero Killer / 
 bìa 181 Tổng hợp kinh dị: không thấy
-bìa 182 Polarity: lỗi fetch failed
-bìa 183 Gakuran Hachinengumi: lỗi fetch failed
+bìa 182 Polarity: myanimelist Polarity / 
+bìa 183 Gakuran Hachinengumi: myanimelist Gakuran Hachinengumi / 
 bìa 192 Thám Linh Vlog: không thấy
