@@ -25,17 +25,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install --no-save --no-package-lock megajs@1
+      - run: npm install --no-save --no-package-lock megajs@1 fflate@0.8 sharp@0.33
       - run: node tools/scrape.mjs
         env:
           ONLY: ${{ github.event.inputs.only || 'mega,drive,covers' }}
           REFRESH: ${{ github.event_name == 'schedule' && '1' || github.event.inputs.refresh || '0' }}
+      - name: Lấy danh sách sách
+        run: node tools/books.mjs
+        continue-on-error: true
       - name: Lưu kết quả
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data covers
           git diff --cached --quiet && exit 0
-          git commit -m "Cập nhật danh sách chap và bìa"
+          git commit -m "Cập nhật danh sách chap, sách và bìa"
           git pull --rebase -X theirs || { git checkout --theirs data && git add data && GIT_EDITOR=true git rebase --continue; }
           git push
