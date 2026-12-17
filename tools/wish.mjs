@@ -119,7 +119,7 @@ if (process.argv[1] && process.argv[1].endsWith('wish.mjs')) {
       };
       const img = d?.cover || m?.images?.jpg?.large_image_url || m?.images?.jpg?.image_url;
       if (img) { try { await save(img, `covers/w${k}.jpg`); x.cv = 1; } catch (e) {} }
-      x.t = it.t; x.k = k; out.m[k] = x; delete out.miss[k]; done++;
+      x.t = it.t; x.k = k; if (out.m[k]?.lc) { x.lc = out.m[k].lc; x.cvi = out.m[k].cvi; x.cen = out.m[k].cen; } out.m[k] = x; delete out.miss[k]; done++;
       log.push(`${it.t}: ${x.mal ? 'MAL ' + x.mal : ''}${x.md ? ' MD' : ''}${x.cv ? ', bìa' : ''}${x.sum ? ', mô tả ' + x.lang : ''}`);
     } catch (e) { log.push(`lỗi ${it.t}: ${e.message}`); }
   }
@@ -127,6 +127,29 @@ if (process.argv[1] && process.argv[1].endsWith('wish.mjs')) {
   for (const [k, v] of Object.entries(VI)) if (out.m[k]) { out.m[k].sum = v; out.m[k].lang = 'vi'; }
   // Bộ chưa tra được trên MAL/MangaDex nhưng có mô tả trong sheet: vẫn hiện mô tả (p=1 để lần sau tra tiếp).
   for (const it of WL.items) { const k = keyOf(it.t); if (!out.m[k] && VI[k]) out.m[k] = { t: it.t, k, sum: VI[k], lang: 'vi', p: 1 }; }
+  // Chap mới: chỉ lấy từ MangaDex (nguồn chính thức), số chap mới nhất tiếng Việt và tiếng Anh của mỗi bộ.
+  const CB = +(process.env.WISH_CH_MIN || 8) * 60e3, T1 = Date.now(); out.news ||= {};
+  const lastCh = async (md, lang) => {
+    const j = await getJSON(`https://api.mangadex.org/manga/${md}/aggregate?translatedLanguage[]=${lang}`); await sleep(250);
+    let mx = 0; for (const v of Object.values(j.volumes || {})) for (const c of Object.keys(v.chapters || {})) { const n = parseFloat(c); if (isFinite(n) && n > mx) mx = n; }
+    return mx;
+  };
+  let chk = 0;
+  for (const [k, x] of Object.entries(out.m)) {
+    if (!/^[\w-]{36}$/.test(x.md || '')) continue;
+    if (Date.now() - T1 > CB) { log.push('chap: hết giờ, lần sau làm tiếp'); break; }
+    try {
+      const vi = await lastCh(x.md, 'vi'), en = await lastCh(x.md, 'en'), top = Math.max(vi, en);
+      if (x.lc && top > x.lc) {
+        const old = out.news[k] && Date.now() - Date.parse(out.news[k].t) < 864e5 ? out.news[k].n : 0;
+        out.news[k] = { t: new Date().toISOString(), n: old + Math.max(1, Math.round(top - x.lc)), last: top, vi: vi > (x.cvi || 0) };
+        log.push(`chap mới: ${x.t} tới chap ${top}`);
+      }
+      x.cvi = vi; x.cen = en; if (top) x.lc = top; chk++;
+    } catch (e) { log.push(`lỗi chap ${x.t}: ${e.message}`); }
+  }
+  for (const k of Object.keys(out.news)) if (!out.m[k] || Date.now() - Date.parse(out.news[k].t) > 14 * 864e5) delete out.news[k];
+  log.push(`chap: đã xem ${chk} bộ trên MangaDex`);
   out.gen = new Date().toISOString();
   fs.writeFileSync('data/wishmeta.json', JSON.stringify(out));
   fs.writeFileSync('data/wish-log.txt', log.join('\n') + '\n');
