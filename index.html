@@ -67,6 +67,12 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 .cv.big{border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .cv.big:not(.fb) .cvt,.cv.big:not(.fb)::after,.cv.big .cvp{display:none}
 .cv.big .pill{top:6px;left:6px}
+.cv .wsc{position:absolute;top:8px;right:8px;z-index:2;background:rgba(10,10,12,.78);color:#ffd166;font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,209,102,.45)}
+.cv .wme{position:absolute;top:34px;right:8px;z-index:2;background:var(--acc);color:#fff;font-weight:800;font-size:12px;padding:2px 8px;border-radius:999px}
+.cv .pill.done{background:var(--ok);box-shadow:none}.cv .pill.drop{background:var(--bad);box-shadow:none}.cv .pill.hold{background:var(--warn);box-shadow:none}
+.card.wdone{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}
+.sec.wdh{color:var(--ok)}
+.cbody .wau{font-weight:600;color:var(--ink)}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:12px}.cbody{padding:8px 10px 10px}.cbody .meta{font-size:12px}.cvt{font-size:14px}.shead h2{font-size:24px}.stop{align-items:start}}
 @media(min-width:561px) and (max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
@@ -958,6 +964,8 @@ $('#sach').addEventListener('change',e=>{
   if(e.target.id==='b-score')setS(r,{score:num(e.target.value)||undefined});
 });
 /* wishlist */
+const WSTS=[['none','Chưa đọc'],['reading','Đang đọc'],['hold','Chờ ra chap mới'],['drop','Drop'],['done','Đã đọc']],WSTN=Object.fromEntries(WSTS);
+const wsOf=r=>{const s=st(r).st;return s==='reread'?'reading':WSTN[s]?s:'none'};
 const WHK='manga-wish-hide-v1';let WH=new Set(lsGet(WHK,[]));const WF={q:'',c:'',h:false,s:''};
 async function wish(){
   const el=$('#wish');
@@ -967,7 +975,7 @@ async function wish(){
   if(!$('#w-list')){
     el.innerHTML=`<div class="wbar"><input id="w-q" type="search" placeholder="Tìm tên truyện, tác giả" aria-label="Tìm trong wishlist">
 <select id="w-c" aria-label="Nhóm"><option value="">Mọi nhóm</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
-<select id="w-s" aria-label="Trạng thái đọc"><option value="">Mọi trạng thái</option>${STS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}<option value="none">Chưa xếp</option></select>
+<select id="w-s" aria-label="Trạng thái đọc"><option value="">Mọi trạng thái</option>${WSTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select>
 <button class="tog" id="w-h" aria-pressed="false">Hiện bộ đã ẩn</button></div>
 <p class="meta" id="w-note"></p><div id="w-news"></div><div id="w-list"></div>`;
     $('#w-q').addEventListener('input',e=>{WF.q=e.target.value;wish()});
@@ -977,14 +985,15 @@ async function wish(){
     $('#w-q').value=WF.q;$('#w-c').value=WF.c;$('#w-s').value=WF.s;$('#w-h').setAttribute('aria-pressed',WF.h);
   }
   const q=WF.q.trim().toLowerCase();
-  const list=items.map((x,i)=>({...x,i})).filter(x=>(WF.h||!WH.has(x.t))&&(!WF.c||(x.c||[]).includes(WF.c))&&(!WF.s||(st(x.r).st||'none')===WF.s)&&(!q||(x.t+' '+(x.au||'')+' '+((WM.get(x.t)||{}).g||'')).toLowerCase().includes(q)));
+  const list=items.map((x,i)=>({...x,i})).filter(x=>(WF.h||!WH.has(x.t))&&(!WF.c||(x.c||[]).includes(WF.c))&&(!WF.s||wsOf(x.r)===WF.s)&&(!q||(x.t+' '+(x.au||'')+' '+((WM.get(x.t)||{}).g||'')).toLowerCase().includes(q)));
   $('#w-note').textContent=`${items.length-WH.size} bộ muốn đọc, lấy từ bảng "${WL.src||'Gác Manga'}" và đã bỏ các bộ có sẵn trong tủ.${WH.size?` Đang ẩn ${WH.size} bộ.`:''}`;
   wNews(items);
-  const G=new Map();for(const x of list){const c=WF.c||(x.c&&x.c[0])||'Khác';if(!G.has(c))G.set(c,[]);G.get(c).push(x)}
-  $('#w-list').innerHTML=list.length?[...G].map(([c,xs])=>`<h2 class="sec gsec">${esc(c)} <small class="meta">(${xs.length})</small></h2><div class="grid">${xs.map(x=>{const m=WM.get(x.t)||{};
-    return `<button class="card${WH.has(x.t)?' woff':''}" data-go="wi-${x.i}">${wCover(x,m)}<div class="cbody"><div class="meta one">${esc(m.g||(x.c||[]).join(', '))}</div><div class="meta">${[m.st,m.score?'MAL '+m.score:''].filter(Boolean).map(esc).join(' · ')}</div>${wMine(x)}${WH.has(x.t)?'<div class="meta">Đã ẩn</div>':''}</div></button>`}).join('')}</div>`).join(''):'<p class="empty">Không có bộ nào khớp.</p>';
+  const DN='Đã đọc',G=new Map();for(const x of list){const c=wsOf(x.r)==='done'?DN:WF.c||(x.c&&x.c[0])||'Khác';if(!G.has(c))G.set(c,[]);G.get(c).push(x)}
+  const GG=[...G].sort((a,b)=>(a[0]===DN)-(b[0]===DN));
+  $('#w-list').innerHTML=list.length?GG.map(([c,xs])=>`<h2 class="sec gsec${c===DN?' wdh':''}">${esc(c)} <small class="meta">(${xs.length})</small></h2><div class="grid">${xs.map(x=>{const m=WM.get(x.t)||{};
+    return `<button class="card${WH.has(x.t)?' woff':''}${wsOf(x.r)==='done'?' wdone':''}" data-go="wi-${x.i}">${wCover(x,m)}<div class="cbody">${x.au?`<div class="meta one wau">${esc(x.au)}</div>`:''}<div class="meta one">${esc(m.g||(x.c||[]).join(', '))}</div>${m.st?`<div class="meta">${esc(m.st)}</div>`:''}${wMine(x)}${WH.has(x.t)?'<div class="meta">Đã ẩn</div>':''}</div></button>`}).join('')}</div>`).join(''):'<p class="empty">Không có bộ nào khớp.</p>';
 }
-function wMine(x){const s=st(x.r),a=[s.st?STN[s.st]:'',s.ch?'tới chap '+s.ch:'',s.score?'bạn chấm '+s.score:''].filter(Boolean);return a.length?`<div class="meta">${esc(a.join(' · '))}</div>`:''}
+function wMine(x){const s=st(x.r),a=[s.ch?'Đọc tới chap '+s.ch:''].filter(Boolean);return a.length?`<div class="meta">${esc(a.join(' · '))}</div>`:''}
 function wNews(items){
   const el=$('#w-news'),now=Date.now(),day=t=>{const x=new Date(t),k=Math.round((new Date().setHours(0,0,0,0)-new Date(x).setHours(0,0,0,0))/864e5);return k<=0?'hôm nay':k===1?'hôm qua':`${x.getDate()}/${x.getMonth()+1}`};
   const rank=x=>{const s=st(x.r).st;return s==='reading'||s==='reread'?0:s==='plan'||s==='hold'?1:2};
@@ -994,8 +1003,9 @@ function wNews(items){
     return `<div class="cont">${wCover(x,x.m,'sm')}<div class="ci"><span class="newb">+${+n.n||1} chap · ${day(n.t)}</span><b>${esc(x.t)}</b><span class="meta">Mới nhất: chap ${esc(n.last)}${n.vi?' (có tiếng Việt)':''}</span><button class="go" data-go="wi-${x.i}">Xem bộ</button></div></div>`}).join('')}</div>`;
 }
 function wCover(x,m,cls=''){
-  const art=m.cv?`<img src="covers/w${m.k}.jpg" alt="" loading="lazy" decoding="async">`:'';
-  return `<div class="cv ${cls} ${m.cv?'':'fb'}" style="--h:${hue(x.t)}">${art}<span class="cvt">${!m.cv?'<small>Chưa có bìa</small>':''}${esc(x.t)}</span></div>`;
+  const art=m.cv?`<img src="covers/w${m.k}.jpg" alt="" loading="lazy" decoding="async">`:'',s=st(x.r),ws=wsOf(x.r);
+  const bd=cls==='sm'?'':(ws!=='none'?`<span class="pill ${ws}">${esc(WSTN[ws])}</span>`:'')+(m.score?`<span class="wsc" title="Điểm MAL">★ ${esc(m.score)}</span>`:'')+(s.score?`<span class="wme" title="Điểm của bạn"${m.score?'':' style="top:8px"'}>Bạn ${s.score}</span>`:'');
+  return `<div class="cv ${cls} ${m.cv?'':'fb'}" style="--h:${hue(x.t)}">${art}${bd}<span class="cvt">${!m.cv?'<small>Chưa có bìa</small>':''}${esc(x.t)}</span></div>`;
 }
 async function wishPage(i){
   const el=$('#wish');if(!WL)await loadWish();if(wiCur!==i+1)return;
@@ -1007,7 +1017,7 @@ async function wishPage(i){
 <div class="shead"><div class="stop">${wCover(x,m,'big')}<div class="stt"><h2>${esc(x.t)}</h2><div class="facts">${f.map(([k,v])=>`<span>${k}: <b>${esc(v)}</b></span>`).join('')}</div></div></div>
 ${m.g?`<div class="facts">Thể loại: <b>${esc(m.g)}</b></div>`:''}
 ${m.sum?`<p class="sum">${esc(m.sum)}</p>${m.lang==='en'?'<p class="meta">Mô tả tiếng Anh, chưa có bản tiếng Việt.</p>':''}`:'<p class="meta">Chưa tìm được mô tả cho bộ này.</p>'}</div>
-<div class="panel"><label>Trạng thái đọc<select id="wi-st"><option value="">Chưa xếp</option>${STS.map(([k,l])=>`<option value="${k}"${s.st===k?' selected':''}>${l}</option>`).join('')}</select></label>
+<div class="panel"><label>Trạng thái đọc<select id="wi-st">${WSTS.map(([k,l])=>`<option value="${k}"${wsOf(x.r)===k?' selected':''}>${l}</option>`).join('')}</select></label>
 <label>Điểm của bạn<select id="wi-score"><option value="">Chưa chấm</option>${[10,9,8,7,6,5,4,3,2,1].map(n=>`<option value="${n}"${s.score===n?' selected':''}>${n}</option>`).join('')}</select></label>
 <label>Đã đọc tới chap<input id="wi-ch" type="number" min="0" step="any" inputmode="decimal" value="${s.ch||''}" style="width:6em"></label></div>
 ${m.lc?`<p class="meta">Trên MangaDex: ${[m.cvi?'tiếng Việt tới chap '+m.cvi:'chưa có tiếng Việt',m.cen?'tiếng Anh tới chap '+m.cen:''].filter(Boolean).join(', ')}.</p>`:''}
@@ -1015,7 +1025,7 @@ ${m.lc?`<p class="meta">Trên MangaDex: ${[m.cvi?'tiếng Việt tới chap '+m.
 }
 $('#wish').addEventListener('change',e=>{
   if(!wiCur||!WL)return;const x=WL.items[wiCur-1];if(!x)return;const id=e.target.id;
-  if(id==='wi-st')setS(x.r,{st:STN[e.target.value]?e.target.value:undefined});
+  if(id==='wi-st'){const v=e.target.value;setS(x.r,{st:v!=='none'&&WSTN[v]?v:undefined});wishPage(wiCur-1)}
   if(id==='wi-score')setS(x.r,{score:num(e.target.value)||undefined});
   if(id==='wi-ch')setS(x.r,{ch:num(e.target.value)||undefined});
 });
@@ -1210,7 +1220,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261218e';
+const VER='20261218f';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
