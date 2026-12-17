@@ -193,6 +193,7 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 .wi>div{flex:1;display:flex;flex-direction:column;min-width:0}.wi b{font-weight:600;line-height:1.3}.wi .meta{font-size:12px}
 .wi button{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:13px;color:var(--mute)}
 .wi.off{opacity:.5}.wi.off b{text-decoration:line-through}
+.card.woff{opacity:.5}#wish .grid{padding-top:12px;padding-bottom:12px}#wish{padding-bottom:40px}
 #wish{padding-bottom:40px}
 /* đọc sách */
 #book{display:none;min-height:100vh;background:#16171b;color:#e4e2dc}
@@ -896,15 +897,17 @@ addEventListener('scroll',()=>{if($('#reader').style.display!=='block')return;co
 addEventListener('keydown',e=>{if($('#reader').style.display!=='block'||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('#r-next').click();if(e.key==='ArrowLeft')$('#r-prev').click()});
 
 /* ---------- Sách (EPUB) và Wishlist ---------- */
-let SEC='truyen',bkCur=0;
+let SEC='truyen',bkCur=0,wiCur=0,WM=new Map();
 let BK=null,bkP=null,WL=null,wlP=null,BKEY=null;
 function loadBooks(){return bkP||(bkP=fetch('data/books.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{BKEY=j&&j.pub&&/^[\w-]{43}$/.test(j.pub.x||'')&&/^[\w-]{43}$/.test(j.pub.y||'')?j.pub:null;BK=(j&&Array.isArray(j.items)?j.items:[]).filter(b=>b&&isB(b.r)&&/^[\w-]{10,100}$/.test(b.id||'')&&!b.err);return BK}))}
-function loadWish(){return wlP||(wlP=fetch('data/wishlist.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{WL=j&&Array.isArray(j.items)?j:{items:[]};return WL}))}
+function loadWish(){const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  return wlP||(wlP=Promise.all([get('data/wishlist.json'),get('data/wishmeta.json')]).then(([j,m])=>{WL=j&&Array.isArray(j.items)?j:{items:[]};
+    WM=new Map();for(const k in (m&&m.m)||{}){const x=m.m[k];if(x&&x.t&&/^[0-9a-f]{10}$/.test(k))WM.set(x.t,{...x,k})}return WL}))}
 function secShow(){
   for(const a of document.querySelectorAll('#sect a')){if(a.dataset.s===SEC)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   $('#manga').hidden=SEC!=='truyen';$('#sach').hidden=SEC!=='sach';$('#wish').hidden=SEC!=='wish';
 }
-function secRender(){if(SEC==='truyen')lib();else stats();if(SEC==='truyen')return;else if(SEC==='sach'){if(bkCur)bookPage(bkCur);else books()}else wish()}
+function secRender(){if(SEC==='truyen')lib();else stats();if(SEC==='truyen')return;else if(SEC==='sach'){if(bkCur)bookPage(bkCur);else books()}else if(wiCur)wishPage(wiCur-1);else wish()}
 const bkPct=b=>{const s=st(b.r);return s.st==='done'?100:(s.b&&s.b.pct)||0};
 function bkCover(b,cls=''){
   const s=st(b.r),h=hue(b.t||b.n||''),pct=bkPct(b);
@@ -953,6 +956,7 @@ async function wish(){
   const el=$('#wish');
   if(!WL){el.innerHTML='<p class="empty">Đang tải wishlist…</p>';await loadWish();if(SEC!=='wish')return}
   const items=WL.items,cats=[...new Set(items.flatMap(x=>x.c||[]))];
+  if(wiCur)return;
   if(!$('#w-list')){
     el.innerHTML=`<div class="wbar"><input id="w-q" type="search" placeholder="Tìm tên truyện, tác giả" aria-label="Tìm trong wishlist">
 <select id="w-c" aria-label="Nhóm"><option value="">Mọi nhóm</option>${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
@@ -961,14 +965,34 @@ async function wish(){
     $('#w-q').addEventListener('input',e=>{WF.q=e.target.value;wish()});
     $('#w-c').addEventListener('change',e=>{WF.c=e.target.value;wish()});
     $('#w-h').addEventListener('click',e=>{WF.h=!WF.h;e.currentTarget.setAttribute('aria-pressed',WF.h);wish()});
+    $('#w-q').value=WF.q;$('#w-c').value=WF.c;$('#w-h').setAttribute('aria-pressed',WF.h);
   }
   const q=WF.q.trim().toLowerCase();
-  const list=items.map((x,i)=>({...x,i})).filter(x=>(WF.h||!WH.has(x.t))&&(!WF.c||(x.c||[]).includes(WF.c))&&(!q||(x.t+' '+(x.au||'')).toLowerCase().includes(q)));
+  const list=items.map((x,i)=>({...x,i})).filter(x=>(WF.h||!WH.has(x.t))&&(!WF.c||(x.c||[]).includes(WF.c))&&(!q||(x.t+' '+(x.au||'')+' '+((WM.get(x.t)||{}).g||'')).toLowerCase().includes(q)));
   $('#w-note').textContent=`${items.length-WH.size} bộ muốn đọc, lấy từ bảng "${WL.src||'Gác Manga'}" và đã bỏ các bộ có sẵn trong tủ.${WH.size?` Đang ẩn ${WH.size} bộ.`:''}`;
   const G=new Map();for(const x of list){const c=WF.c||(x.c&&x.c[0])||'Khác';if(!G.has(c))G.set(c,[]);G.get(c).push(x)}
-  $('#w-list').innerHTML=list.length?[...G].map(([c,xs])=>`<h2 class="sec gsec">${esc(c)} <small class="meta">(${xs.length})</small></h2><div class="wl">${xs.map(x=>`<div class="wi${WH.has(x.t)?' off':''}"><div><b>${esc(x.t)}</b>${x.au?`<span class="meta">${esc(x.au)}</span>`:''}</div><button data-wh="${x.i}">${WH.has(x.t)?'Hiện lại':'Ẩn'}</button></div>`).join('')}</div>`).join(''):'<p class="empty">Không có bộ nào khớp.</p>';
+  $('#w-list').innerHTML=list.length?[...G].map(([c,xs])=>`<h2 class="sec gsec">${esc(c)} <small class="meta">(${xs.length})</small></h2><div class="grid">${xs.map(x=>{const m=WM.get(x.t)||{};
+    return `<button class="card${WH.has(x.t)?' woff':''}" data-go="wi-${x.i}">${wCover(x,m)}<div class="cbody"><div class="meta one">${esc(m.g||(x.c||[]).join(', '))}</div><div class="meta">${[m.st,m.score?'MAL '+m.score:''].filter(Boolean).map(esc).join(' · ')}</div>${WH.has(x.t)?'<div class="meta">Đã ẩn</div>':''}</div></button>`}).join('')}</div>`).join(''):'<p class="empty">Không có bộ nào khớp.</p>';
 }
-$('#wish').addEventListener('click',e=>{const b=e.target.closest('[data-wh]');if(!b||!WL)return;const x=WL.items[+b.dataset.wh];if(!x)return;WH.has(x.t)?WH.delete(x.t):WH.add(x.t);lsSet(WHK,[...WH]);wish()});
+function wCover(x,m,cls=''){
+  const art=m.cv?`<img src="covers/w${m.k}.jpg" alt="" loading="lazy" decoding="async">`:'';
+  return `<div class="cv ${cls} ${m.cv?'':'fb'}" style="--h:${hue(x.t)}">${art}<span class="cvt">${!m.cv?'<small>Chưa có bìa</small>':''}${esc(x.t)}</span></div>`;
+}
+async function wishPage(i){
+  const el=$('#wish');if(!WL)await loadWish();if(wiCur!==i+1)return;
+  const x=WL.items[i];if(!x){location.hash='wish';return}
+  const m=WM.get(x.t)||{},hid=WH.has(x.t);
+  const f=[['Tác giả',x.au],['Tình trạng',m.st],['Điểm MAL',m.score||''],['Tổng chap gốc',m.tot||''],['Nhóm',(x.c||[]).join(', ')]].filter(y=>y[1]);
+  const links=[m.mal?`<a href="https://myanimelist.net/manga/${+m.mal}" target="_blank" rel="noopener">MyAnimeList</a>`:'',/^[\w-]{36}$/.test(m.md||'')?`<a href="https://mangadex.org/title/${m.md}" target="_blank" rel="noopener">MangaDex</a>`:''].filter(Boolean);
+  el.innerHTML=`<div style="padding-top:16px"><button class="back" data-go="wish">← Wishlist</button></div>
+<div class="shead"><div class="stop">${wCover(x,m,'big')}<div class="stt"><h2>${esc(x.t)}</h2><div class="facts">${f.map(([k,v])=>`<span>${k}: <b>${esc(v)}</b></span>`).join('')}</div></div></div>
+${m.g?`<div class="facts">Thể loại: <b>${esc(m.g)}</b></div>`:''}
+${m.sum?`<p class="sum">${esc(m.sum)}</p>${m.lang==='en'?'<p class="meta">Mô tả tiếng Anh, chưa có bản tiếng Việt.</p>':''}`:'<p class="meta">Chưa tìm được mô tả cho bộ này.</p>'}</div>
+<div class="panel"><button class="${hid?'pri':'alt'}" data-wh="${i}">${hid?'Hiện lại trong wishlist':'Ẩn khỏi wishlist'}</button>${links.length?`<span class="meta">Xem thêm: ${links.join(' · ')}</span>`:''}</div>`;
+}
+$('#wish').addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){location.hash=g.dataset.go;return}
+  const b=e.target.closest('[data-wh]');if(!b||!WL)return;const x=WL.items[+b.dataset.wh];if(!x)return;WH.has(x.t)?WH.delete(x.t):WH.add(x.t);lsSet(WHK,[...WH]);if(wiCur)wishPage(wiCur-1);else wish()});
 /* đọc EPUB */
 const idb=(()=>{let p;const open=()=>p||(p=new Promise((ok,no)=>{const q=indexedDB.open('tu-truyen-sach',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)}));
   const tx=(m,fn)=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)}));
@@ -1150,14 +1174,14 @@ function route(){
   if(m=h.match(/^doc-(\d+)-(\d+)$/))showReader(+m[1],+m[2]);
   else if(m=h.match(/^bo-(\d+)$/)){showSeries(+m[1]);scrollTo(0,0)}
   else if(m=h.match(/^bkr-(\d+)$/))showBook(+m[1]);
-  else{cur=null;view('lib');m=h.match(/^bk-(\d+)$/);bkCur=m?+m[1]:0;SEC=h==='sach'||m?'sach':h==='wish'?'wish':'truyen';secShow();secRender();if(m)scrollTo(0,0)}
+  else{cur=null;view('lib');m=h.match(/^bk-(\d+)$/);bkCur=m?+m[1]:0;const mw=h.match(/^wi-(\d+)$/);wiCur=mw?+mw[1]+1:0;SEC=h==='sach'||m?'sach':h==='wish'||mw?'wish':'truyen';secShow();secRender();if(m||mw)scrollTo(0,0)}
 }
 function refresh(){
   const v=['lib','series','reader'].find(id=>$('#'+id).style.display==='block');
   if(v==='lib'){if(SEC==='truyen')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261217c';
+const VER='20261218a';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
