@@ -102,7 +102,6 @@ if (process.argv[1] && process.argv[1].endsWith('wish.mjs')) {
   const log = []; let done = 0;
   for (const it of WL.items) {
     const k = keyOf(it.t);
-    if (VI[k] && out.m[k]) { out.m[k].sum = VI[k]; out.m[k].lang = 'vi'; }
     if (out.m[k] || (out.miss[k] && Date.now() - out.miss[k] < 7 * 864e5)) continue;
     if (Date.now() - T0 > BUDGET) { log.push('hết giờ, lần sau làm tiếp'); break; }
     try {
@@ -121,6 +120,8 @@ if (process.argv[1] && process.argv[1].endsWith('wish.mjs')) {
       log.push(`${it.t}: ${x.mal ? 'MAL ' + x.mal : ''}${x.md ? ' MD' : ''}${x.cv ? ', bìa' : ''}${x.sum ? ', mô tả ' + x.lang : ''}`);
     } catch (e) { log.push(`lỗi ${it.t}: ${e.message}`); }
   }
+  // Mô tả dịch tay luôn áp cho mọi bộ đã có, kể cả khi vòng tra cứu dừng vì hết giờ.
+  for (const [k, v] of Object.entries(VI)) if (out.m[k]) { out.m[k].sum = v; out.m[k].lang = 'vi'; }
   out.gen = new Date().toISOString();
   fs.writeFileSync('data/wishmeta.json', JSON.stringify(out));
   fs.writeFileSync('data/wish-log.txt', log.join('\n') + '\n');
