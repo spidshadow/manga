@@ -897,8 +897,8 @@ addEventListener('keydown',e=>{if($('#reader').style.display!=='block'||e.target
 
 /* ---------- Sách (EPUB) và Wishlist ---------- */
 let SEC='truyen',bkCur=0;
-let BK=null,bkP=null,WL=null,wlP=null;
-function loadBooks(){return bkP||(bkP=fetch('data/books.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{BK=(j&&Array.isArray(j.items)?j.items:[]).filter(b=>b&&isB(b.r)&&/^[\w-]{10,100}$/.test(b.id||'')&&!b.err);return BK}))}
+let BK=null,bkP=null,WL=null,wlP=null,BKEY=null;
+function loadBooks(){return bkP||(bkP=fetch('data/books.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{BKEY=j&&j.pub&&/^[\w-]{43}$/.test(j.pub.x||'')&&/^[\w-]{43}$/.test(j.pub.y||'')?j.pub:null;BK=(j&&Array.isArray(j.items)?j.items:[]).filter(b=>b&&isB(b.r)&&/^[\w-]{10,100}$/.test(b.id||'')&&!b.err);return BK}))}
 function loadWish(){return wlP||(wlP=fetch('data/wishlist.json',{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{WL=j&&Array.isArray(j.items)?j:{items:[]};return WL}))}
 function secShow(){
   for(const a of document.querySelectorAll('#sect a')){if(a.dataset.s===SEC)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
@@ -974,18 +974,36 @@ const idb=(()=>{let p;const open=()=>p||(p=new Promise((ok,no)=>{const q=indexed
   const tx=(m,fn)=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)}));
   return {get:k=>tx('readonly',s=>s.get(k)).catch(()=>null),put:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>null)}})();
 const isZipU8=a=>a&&a.length>100&&a[0]===0x50&&a[1]===0x4b;
-const b64u8=async s=>new Uint8Array(await (await fetch('data:application/octet-stream;base64,'+s)).arrayBuffer());
+/* Sách được khoá trên GitHub (books/b<số>.bin). Khoá riêng suy ra từ link đồng bộ Google của bạn, không lưu ở đâu khác. */
+const SK_INFO='tu-truyen-sach-v1',P256N='ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551';
+const b64uOf=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function bookD(id){
+  const te=new TextEncoder();
+  for(let i=0;i<8;i++){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(SK_INFO+'|'+id+(i?'|'+i:''))));
+    const hx=[...h].map(x=>x.toString(16).padStart(2,'0')).join('');if(hx<P256N&&/[1-9a-f]/.test(hx))return b64uOf(h)}
+  throw {why:'key'};
+}
+async function unseal(buf,pub){
+  const C=crypto.subtle,u=new Uint8Array(buf);
+  if(u.length<100||String.fromCharCode(u[0],u[1],u[2],u[3])!=='TTS1')throw {why:'bad'};
+  const eph=u.slice(4,69),iv=u.slice(69,81),ct=u.slice(81),A={name:'ECDH',namedCurve:'P-256'};
+  let priv;try{priv=await C.importKey('jwk',{kty:'EC',crv:'P-256',d:await bookD(gas),x:pub.x,y:pub.y,ext:true},A,false,['deriveBits'])}catch(e){throw {why:'key'}}
+  const ek=await C.importKey('raw',eph,A,false,[]);
+  const hk=await C.importKey('raw',await C.deriveBits({name:'ECDH',public:ek},priv,256),'HKDF',false,['deriveKey']);
+  const k=await C.deriveKey({name:'HKDF',hash:'SHA-256',salt:eph,info:new TextEncoder().encode(SK_INFO)},hk,{name:'AES-GCM',length:256},false,['decrypt']);
+  try{return new Uint8Array(await C.decrypt({name:'AES-GCM',iv},k,ct))}catch(e){throw {why:'key'}}
+}
 async function bookBytes(b,msg){
   const k=b.id+':'+(b.size||0);
   const c=await idb.get(k);if(c&&c.byteLength>100)return new Uint8Array(c);
-  let u8=null,why=gas?'':'nogas';
-  if(gas){msg('Đang tải sách qua Google Apps Script của bạn…');
-    try{const r=await fetch(gasUrl()+'?book='+encodeURIComponent(b.id),{cache:'no-store'});const j=await r.json();
-      if(j&&j.ok&&j.b64){const a=await b64u8(j.b64);if(isZipU8(a))u8=a;else why='bad'}
-      else why=j&&j.err?'gaserr':'oldgas'}catch(e){why='gasfail'}}
+  let u8=null,why=!b.ek||!BKEY?'noenc':gas?'':'nogas';
+  if(!why){msg('Đang tải sách…');
+    try{const r=await fetch(`books/b${b.r}.bin?h=${encodeURIComponent(b.eh||'')}`);if(!r.ok)throw {why:'encfail'};
+      msg('Đang mở khoá sách…');const a=await unseal(await r.arrayBuffer(),BKEY);if(isZipU8(a))u8=a;else why='bad'}
+    catch(e){why=e&&e.why||'encfail'}}
   if(!u8&&mcp){msg('Đang tải sách từ Google Drive…');
-    try{const bl=imgFrom(await call('download_file_content',{fileId:b.id},CACHE));if(bl){const a=new Uint8Array(await bl.arrayBuffer());if(isZipU8(a))u8=a}}catch(e){if(!why||why==='nogas')why='mcp'}}
-  if(!u8){msg('Đang thử tải thẳng từ Drive…');
+    try{const bl=imgFrom(await call('download_file_content',{fileId:b.id},CACHE));if(bl){const a=new Uint8Array(await bl.arrayBuffer());if(isZipU8(a))u8=a}}catch(e){if(!why||why==='nogas'||why==='noenc')why='mcp'}}
+  if(!u8&&why!=='key'){msg('Đang thử tải thẳng từ Drive…');
     try{const r=await fetch(`https://drive.usercontent.google.com/download?id=${encodeURIComponent(b.id)}&export=download&confirm=t`);if(r.ok){const a=new Uint8Array(await r.arrayBuffer());if(isZipU8(a))u8=a}}catch(e){}}
   if(!u8)throw {why};
   idb.put(k,u8.buffer.byteLength===u8.length?u8.buffer:u8.slice().buffer);
@@ -1072,15 +1090,12 @@ async function showBook(r){
 }
 function bkFail(e,b,drive){
   const w=e&&e.why;
-  if(w==='oldgas'||w==='gaserr'){
-    bkMsg(`<b>Cần cập nhật mã Google Apps Script một lần để đọc sách.</b>
-<ol><li>Bấm <b>Chép mã mới</b> bên dưới.</li><li>Mở <b>script.google.com</b>, mở dự án đồng bộ tiến độ đang dùng, xoá hết mã cũ, dán mã mới rồi bấm Lưu.</li>
-<li>Bấm <b>Triển khai</b> &gt; <b>Quản lý việc triển khai</b>, bấm biểu tượng bút chì, ở ô <b>Phiên bản</b> chọn <b>Phiên bản mới</b>, bấm <b>Triển khai</b>. Link đồng bộ giữ nguyên.</li>
-<li>Google sẽ hỏi quyền <b>kết nối với dịch vụ bên ngoài</b> (để tải file sách từ Drive). Nếu thấy cảnh báo, bấm <b>Nâng cao</b> rồi vào dự án của bạn và bấm <b>Cho phép</b>.</li></ol>
-<p><button id="b-code">Chép mã mới</button> <button class="pri" id="b-retry">Thử lại</button></p><textarea id="b-src" readonly hidden></textarea><p class="meta">Hoặc ${drive}.</p>`);
-    $('#b-code').onclick=async()=>{const x=$('#b-src');if(!x.value){try{x.value=await (await fetch('sync/sync.gs',{cache:'no-store'})).text()}catch(er){return}}x.hidden=false;copy(x,$('#b-code'))};
+  if(w==='key'){
+    bkMsg(`<b>Máy này chưa mở khoá được sách.</b><p>Sách được khoá theo link đồng bộ Google bạn đang dùng. Hãy mở link đồng bộ giống máy chính (tab Truyện, nút <b>Đồng bộ máy khác</b>) rồi thử lại.</p><p><button class="pri" id="b-retry">Thử lại</button></p><p class="meta">Hoặc ${drive}.</p>`);
+  }else if(w==='noenc'){
+    bkMsg(`<b>Sách này chưa có bản để đọc trong trang.</b><p>Trang lấy sách mới mỗi ngày lúc 5 giờ sáng, bạn thử lại sau nhé.</p><p><button class="pri" id="b-retry">Thử lại</button></p><p class="meta">Hoặc ${drive}.</p>`);
   }else if(w==='nogas'){
-    bkMsg(`<b>Trang cần đồng bộ qua Google của bạn để tải sách.</b><p>Ở tab Truyện, bấm <b>Đồng bộ máy khác</b> để cài (làm một lần), rồi mở lại sách.</p><p><button class="pri" id="b-retry">Thử lại</button></p><p class="meta">Hoặc ${drive}.</p>`);
+    bkMsg(`<b>Trang cần đồng bộ qua Google của bạn để mở khoá sách.</b><p>Ở tab Truyện, bấm <b>Đồng bộ máy khác</b> để cài (làm một lần), rồi mở lại sách.</p><p><button class="pri" id="b-retry">Thử lại</button></p><p class="meta">Hoặc ${drive}.</p>`);
   }else bkMsg(`<b>Chưa tải được sách.</b><p>${esc(e&&e.message||'Google chưa trả file, thử lại sau ít phút.')}</p><p><button class="pri" id="b-retry">Thử lại</button></p><p class="meta">Hoặc ${drive}.</p>`);
   const rt=$('#b-retry');if(rt)rt.onclick=()=>showBook(b.r);
 }
@@ -1142,7 +1157,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261217b';
+const VER='20261217c';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();

@@ -37,7 +37,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data covers
+          git add -A data covers
+          if [ -d books ] || git ls-files --error-unmatch books >/dev/null 2>&1; then git add -A books; fi
           git diff --cached --quiet && exit 0
           git commit -m "Cập nhật danh sách chap, sách và bìa"
           git pull --rebase -X theirs || { git checkout --theirs data && git add data && GIT_EDITOR=true git rebase --continue; }
