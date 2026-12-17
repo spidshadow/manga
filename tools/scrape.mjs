@@ -114,6 +114,7 @@ let lastCands = [];
 // Bìa chọn tay: cvid = 'mangadex:<id>' hoặc 'mal:<id>'
 async function pickCover(it) {
   const [src, id] = it.cvid.split(':');
+  if (src === 'malimg') return { src: 'myanimelist', id: it.cvid, name: it.t, people: [], url: `https://cdn.myanimelist.net/images/manga/${id}l.jpg` };
   if (src === 'mangadex') {
     const j = await getJSON(`https://api.mangadex.org/manga/${id}?includes[]=cover_art&includes[]=author&includes[]=artist`);
     const m = j.data, cv = (m.relationships || []).find(x => x.type === 'cover_art');
