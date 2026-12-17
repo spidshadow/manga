@@ -7,7 +7,8 @@ import crypto from 'node:crypto';
 
 const UA = 'manga-reader-scraper/1.0 (github.com/spidshadow/manga)';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const T0 = Date.now(), BUDGET = +(process.env.WISH_MIN || 25) * 60e3;
+let fails = 0;
+const VER = 2, T0 = Date.now(), BUDGET = +(process.env.WISH_MIN || 25) * 60e3;
 const norm = s => (s || '').normalize('NFKC').toLowerCase().replace(/[’'`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const STOP = new Set(['cốt', 'truyện', 'họa', 'hoạ', 'nguyên', 'tác', 'tranh', 'story', 'art', 'and', 'the']);
 const toks = s => new Set(norm(s).split(' ').filter(w => w.length >= 3 && !STOP.has(w)));
@@ -48,7 +49,9 @@ const cleanSum = s => String(s || '').replace(/\[Written by[^\]]*\]/gi, '').repl
 async function fromMal(it) {
   const want = new Set(names(it.t).map(norm)), cands = [];
   for (const q of names(it.t).slice(0, 3)) {
-    let j; try { j = await getJSON('https://api.jikan.moe/v4/manga?limit=10&q=' + encodeURIComponent(q)); } catch (e) { await sleep(2000); continue; }
+    let j;
+    for (let t = 0; t < 3 && !j; t++) { try { j = await getJSON('https://api.jikan.moe/v4/manga?limit=10&q=' + encodeURIComponent(q)); } catch (e) { await sleep(8000 * (t + 1)); } }
+    if (!j) { fails++; continue; }
     await sleep(1100);
     for (const m of j.data || []) {
       if (cands.some(c => c.mal_id === m.mal_id)) continue;
@@ -73,7 +76,7 @@ async function fromDex(it, mal) {
     const people = (m.relationships || []).filter(x => x.type === 'author' || x.type === 'artist').map(x => x.attributes?.name || '');
     return !it.au || authorOk(it.au, people);
   });
-  const m = (mal && ok.find(m => String(m.attributes.links?.mal || '') === String(mal))) || (ok.length === 1 ? ok[0] : null);
+  const m = (mal && ok.find(m => String(m.attributes.links?.mal || '') === String(mal))) || (it.au ? ok.find(m => m.attributes.links?.mal) || ok[0] : ok.length === 1 ? ok[0] : null);
   if (!m) return null;
   const cv = (m.relationships || []).find(x => x.type === 'cover_art');
   return {
@@ -94,6 +97,7 @@ if (process.argv[1] && process.argv[1].endsWith('wish.mjs')) {
   const WL = JSON.parse(fs.readFileSync('data/wishlist.json', 'utf8'));
   const out = fs.existsSync('data/wishmeta.json') ? JSON.parse(fs.readFileSync('data/wishmeta.json', 'utf8')) : { m: {}, miss: {} };
   out.m ||= {}; out.miss ||= {};
+  if (out.ver !== VER) { out.miss = {}; out.ver = VER; }
   const VI = fs.existsSync('tools/wish-vi.json') ? JSON.parse(fs.readFileSync('tools/wish-vi.json', 'utf8')) : {};
   const log = []; let done = 0;
   for (const it of WL.items) {
@@ -120,5 +124,5 @@ if (process.argv[1] && process.argv[1].endsWith('wish.mjs')) {
   out.gen = new Date().toISOString();
   fs.writeFileSync('data/wishmeta.json', JSON.stringify(out));
   fs.writeFileSync('data/wish-log.txt', log.join('\n') + '\n');
-  console.log(`thêm ${done}, tổng ${Object.keys(out.m).length}/${WL.items.length}, chưa thấy ${Object.keys(out.miss).length}`);
+  console.log(`lỗi tải MAL ${fails} lần; thêm ${done}, tổng ${Object.keys(out.m).length}/${WL.items.length}, chưa thấy ${Object.keys(out.miss).length}`);
 }
