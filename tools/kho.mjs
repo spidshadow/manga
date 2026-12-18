@@ -10,7 +10,7 @@ const UA = 'manga-reader-scraper/1.0 (github.com/spidshadow/manga)';
 const natural = (a, b) => a.n.localeCompare(b.n, undefined, { numeric: true, sensitivity: 'base' });
 const T0 = Date.now(), DRIVE_MIN = +(process.env.KHO_DRIVE_MIN || 25), COVER_MIN = +(process.env.KHO_COVER_MIN || 45);
 const old = fs.existsSync('data/src2.json') ? JSON.parse(fs.readFileSync('data/src2.json', 'utf8')) : {};
-const out = { gen: new Date().toISOString(), drive: old.drive || {}, seen: old.seen || {}, covers: old.covers || {}, tried: old.tried || {} };
+const out = { gen: new Date().toISOString(), drive: old.drive || {}, seen: old.seen || {}, covers: old.covers || {}, tried: old.tried || {}, tk: old.tk || {} };
 const log = [];
 
 async function driveFolder(id, depth = 0) {
@@ -46,7 +46,7 @@ for (const it of input) {
 const norm = s => (s || '').normalize('NFKC').toLowerCase().replace(/[’'`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 function names(it) {
   const s = new Set();
-  const add = x => { x = (x || '').trim(); if (norm(x).length >= 3) s.add(x); };
+  const add = x => { x = (x || '').trim(); if (norm(x).length >= 2) s.add(x); };
   add(it.t); add(it.t.replace(/\s*\(.*?\)\s*/g, ' '));
   for (const p of it.t.replace(/\s*\(.*?\)\s*/g, ' ').split(' - ')) add(p);
   for (const a of it.alt || []) add(a);
@@ -68,40 +68,67 @@ async function save(url, file) {
   if (b.length < 3000) throw new Error('ảnh quá nhỏ');
   fs.writeFileSync(file, b);
 }
-// Chỉ nhận bìa khi tên khớp đúng và chỉ có một bộ khớp, để tránh bìa nhầm.
+// Chỉ nhận bìa khi tên khớp đúng. Nếu nhiều bộ cùng khớp: bỏ doujinshi, ưu tiên bộ có tên chính khớp,
+// rồi chọn bộ được theo dõi nhiều gấp 3 lần bộ đứng sau; không rõ ràng thì bỏ qua để tránh bìa nhầm.
+async function pickMD(cands) {
+  let c = cands.filter(x => !x.dj); if (c.length <= 1) return c[0] || null;
+  const main = c.filter(x => x.main); if (main.length) c = main;
+  if (c.length === 1) return c[0];
+  try {
+    const j = await getJSON('https://api.mangadex.org/statistics/manga?' + c.map(x => 'manga[]=' + x.id).join('&'));
+    for (const x of c) x.f = j.statistics?.[x.id]?.follows || 0;
+    c.sort((a, b) => b.f - a.f);
+    if (c[0].f >= 50 && c[0].f >= 3 * (c[1].f || 0)) return c[0];
+  } catch (e) {}
+  return null;
+}
+function pickMAL(cands) {
+  if (cands.length <= 1) return cands[0] || null;
+  let c = cands.filter(x => !/novel/i.test(x.type || '')); if (!c.length) return null;
+  const main = c.filter(x => x.main); if (main.length) c = main;
+  if (c.length === 1) return c[0];
+  c.sort((a, b) => b.mem - a.mem);
+  return c[0].mem >= 1000 && c[0].mem >= 3 * (c[1].mem || 0) ? c[0] : null;
+}
 async function findCover(it) {
   const want = new Set(names(it).map(norm)), cands = [];
-  for (const q of names(it).slice(0, 4)) {
+  for (const q of names(it).slice(0, 5)) {
     let j; try { j = await getJSON('https://api.mangadex.org/manga?limit=10&includes[]=cover_art&title=' + encodeURIComponent(q) + ['safe', 'suggestive', 'erotica'].map(x => '&contentRating[]=' + x).join('')); } catch (e) { continue; }
     await sleep(300);
     for (const m of j.data || []) {
       if (cands.some(c => c.id === m.id)) continue;
-      const all = [...Object.values(m.attributes.title || {}), ...(m.attributes.altTitles || []).flatMap(o => Object.values(o))];
+      const mains = Object.values(m.attributes.title || {});
+      const all = [...mains, ...(m.attributes.altTitles || []).flatMap(o => Object.values(o))];
       const cv = (m.relationships || []).find(x => x.type === 'cover_art');
+      const dj = (m.attributes.tags || []).some(t => t.attributes?.name?.en === 'Doujinshi');
       if (cv?.attributes?.fileName && all.some(x => want.has(norm(x))))
-        cands.push({ src: 'mangadex', id: m.id, name: m.attributes.title.en || Object.values(m.attributes.title)[0], url: `https://uploads.mangadex.org/covers/${m.id}/${cv.attributes.fileName}.512.jpg` });
+        cands.push({ src: 'mangadex', id: m.id, dj, main: mains.some(x => want.has(norm(x))), name: m.attributes.title.en || mains[0], url: `https://uploads.mangadex.org/covers/${m.id}/${cv.attributes.fileName}.512.jpg` });
     }
   }
-  if (cands.length === 1) return cands[0];
-  if (cands.length) return null;
+  if (cands.length) { const p = await pickMD(cands); if (p) return p; }
+  const mal = [];
   for (const q of names(it).slice(0, 3)) {
     let j; try { j = await getJSON('https://api.jikan.moe/v4/manga?limit=10&q=' + encodeURIComponent(q)); } catch (e) { await sleep(1500); continue; }
     await sleep(1200);
     for (const m of j.data || []) {
-      const all = [m.title, m.title_english, m.title_japanese, ...(m.title_synonyms || []), ...(m.titles || []).map(x => x.title)];
+      const mains = [m.title, m.title_english, m.title_japanese];
+      const all = [...mains, ...(m.title_synonyms || []), ...(m.titles || []).map(x => x.title)];
       const img = m.images?.jpg?.large_image_url || m.images?.jpg?.image_url;
-      if (img && all.some(x => want.has(norm(x))) && !cands.some(c => c.id === m.mal_id)) cands.push({ src: 'myanimelist', id: m.mal_id, name: m.title, url: img });
+      if (img && all.some(x => want.has(norm(x))) && !mal.some(c => c.id === m.mal_id))
+        mal.push({ src: 'myanimelist', id: m.mal_id, type: m.type, mem: m.members || 0, main: mains.some(x => want.has(norm(x))), name: m.title, url: img });
     }
   }
-  return cands.length === 1 ? cands[0] : null;
+  return pickMAL(mal);
 }
 let nc = 0;
 const T1 = Date.now();
 for (const it of input) {
   if (Date.now() - T1 > COVER_MIN * 60e3) { log.push('bìa: hết giờ, lần sau làm tiếp'); break; }
   if (it.nocv || out.covers[it.r] || fs.existsSync(`covers/${it.r}.jpg`)) continue;
-  if (Date.now() - Date.parse(out.tried[it.r] || 0) < 10 * 864e5) continue;
-  out.tried[it.r] = out.gen;
+  // Đổi tên thì thử lại ngay, còn không thì chờ 10 ngày
+  const key = names(it).join('|');
+  if (out.tk[it.r] === key && Date.now() - Date.parse(out.tried[it.r] || 0) < 10 * 864e5) continue;
+  out.tried[it.r] = out.gen; out.tk[it.r] = key;
   try {
     const c = await findCover(it);
     if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name }; nc++; }
