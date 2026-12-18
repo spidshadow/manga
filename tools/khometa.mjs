@@ -48,7 +48,10 @@ const gOf = names => {
 const clean = s => String(s || '').replace(/\[Written by[^\]]*\]/gi, '').replace(/\(Source:[^)]*\)/gi, '').replace(/\[(?:url|b|i)[^\]]*\]|\[\/(?:url|b|i)\]/gi, '')
   .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/\n-{3,}[\s\S]*$/, '').replace(/\n{2,}[\s\S]*?(Included one-shot|Note:|Links?:|Official)[\s\S]*$/i, '').replace(/[*_]{1,2}/g, '').replace(/\s+/g, ' ').trim().slice(0, 900);
 
-const todo = Object.entries(src.covers || {}).filter(([r, c]) => !out.m[r] || out.m[r].id !== String(c.id));
+// Gộp bìa của trang chính (data/src.json) cho các bộ cũ chưa có thể loại/mô tả; trang chỉ điền chỗ còn trống.
+const src1 = fs.existsSync('data/src.json') ? JSON.parse(fs.readFileSync('data/src.json', 'utf8')) : {};
+const COV = { ...(src1.covers || {}), ...(src.covers || {}) };
+const todo = Object.entries(COV).filter(([r, c]) => !out.m[r] || out.m[r].id !== String(c.id));
 // MangaDex: lấy 100 bộ mỗi lần
 const md = todo.filter(([, c]) => c.src === 'mangadex');
 for (let i = 0; i < md.length && Date.now() - T0 < BUDGET; i += 100) {
