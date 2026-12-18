@@ -811,7 +811,8 @@ async function pdfPages(buf){
   return Array.from({length:doc.numPages},(_,k)=>({pdfdoc:doc,pn:k+1,n:'Trang '+(k+1)}));
 }
 /* PDF lớn trên Drive (>100 MB): Drive không cho xem trước, nên đọc dần từng phần qua Drive API (cần khoá API miễn phí) */
-const DRIVE_KEY='';
+let DRIVE_KEY='';try{DRIVE_KEY=localStorage.getItem('driveKey')||''}catch(e){}
+function saveDriveKey(){const v=($('#dk-in')||{}).value||'';try{v.trim()?localStorage.setItem('driveKey',v.trim()):localStorage.removeItem('driveKey')}catch(e){}DRIVE_KEY=v.trim();const m=$('#dk-msg');if(m)m.textContent=DRIVE_KEY?'Đã lưu trên máy này. Mở lại chap để đọc PDF lớn.':'Đã xoá khoá.'}
 const BIGPDF=100*1048576;
 async function driveSize(id){
   if(!DRIVE_KEY)return -1;
@@ -881,7 +882,7 @@ function showPdf(d,r,i,c,name,next){
   $('#r-pgn').textContent='PDF';
   $('#r-pages').innerHTML=id?`<div class="pdfw"><iframe class="pdf" src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay" title="${esc(name)}"></iframe></div>`:`<div class="pg"><div class="err">Không tìm được file PDF của chap này.</div></div>`;
   const markRead=()=>{const s=st(r);const k=ckey(c);setS(r,{read:{...(s.read||{}),[k]:1}})};
-  $('#r-end').innerHTML=`<p id="e-note">Cuộn trong khung để đọc hết các trang. Đọc xong thì bấm nút bên dưới.</p>${id?`<p class="pdfhint">Khung báo <b>Không xem trước được tệp</b>? Drive chỉ cho xem trước file PDF dưới 100 MB, file lớn hơn hoặc bị lỗi thì phải <a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener">mở trên Drive để tải về</a>.</p>`:''}<button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Đã đọc, sang ${esc(shortName(next.c.name))}</button>`:`<button class="pri" id="e-done">Đã đọc chap này</button>`}`;
+  $('#r-end').innerHTML=`<p id="e-note">Cuộn trong khung để đọc hết các trang. Đọc xong thì bấm nút bên dưới.</p>${id?`<p class="pdfhint">Khung báo <b>Không xem trước được tệp</b>? Drive chỉ cho xem trước file PDF dưới 100 MB, file lớn hơn hoặc bị lỗi thì phải <a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener">mở trên Drive để tải về</a>.</p><details class="pdfhint"><summary>Khoá Drive API (để đọc PDF lớn ngay trên trang)</summary><p>Dán khoá vào đây. Khoá chỉ lưu trên máy và trình duyệt này, không gửi đi đâu khác ngoài Google.</p><input id="dk-in" type="password" autocomplete="off" placeholder="AIza..." style="width:100%;max-width:360px"> <button class="btn" onclick="saveDriveKey()">Lưu</button> <span id="dk-msg">${DRIVE_KEY?'Đã có khoá trên máy này.':''}</span></details>`:''}<button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Đã đọc, sang ${esc(shortName(next.c.name))}</button>`:`<button class="pri" id="e-done">Đã đọc chap này</button>`}`;
   $('#e-list').onclick=()=>location.hash='bo-'+r;
   if(next)$('#e-next').onclick=()=>{markRead();location.hash=`doc-${r}-${next.k}`};
   else $('#e-done').onclick=()=>{markRead();$('#e-done').textContent='Đã đánh dấu';$('#e-done').disabled=true};
@@ -1281,7 +1282,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen'||SEC==='cu')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261218v';
+const VER='20261218w';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
