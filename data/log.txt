@@ -4,11 +4,9 @@ bìa 1009 Guardians of the Louvre: không thấy
 bìa 1010 Trời mùa hè: không thấy
 bìa 1014 Venezia: không thấy
 bìa 1015 L'art de Jiro Taniguchi: không thấy
-bìa 1018 Bách Quỷ Dạ Hành: không thấy
 bìa 1022 Trạng Quỳnh: không thấy
 bìa 1023 Thần Đồng Đất Việt: không thấy
 bìa 1024 Ô Long Viện: không thấy
-bìa 1046 Jindo - Cơn Lốc Sân Cỏ: không thấy
 bìa 1047 Legend of Zelda: không thấy
 bìa 1050 Megaman: không thấy
 bìa 1052 Monster: không thấy
