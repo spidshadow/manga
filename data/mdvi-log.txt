@@ -200,3 +200,61 @@
 201 Hideout: có trên MangaDex, chưa có tiếng Việt
 202 Suzuran is Going strong: có trên MangaDex, chưa có tiếng Việt
 203 The red Book: có trên MangaDex, chưa có tiếng Việt
+1001 Kodoku no Gourmet: có trên MangaDex, chưa có tiếng Việt
+1002 Aruku Hito: có trên MangaDex, chưa có tiếng Việt
+1003 Haruka na Machi e: có trên MangaDex, chưa có tiếng Việt
+1004 Sanpo Mono: tiếng Việt 8 chap (c7423b68-d9aa-4a28-927e-931d81e21821)
+1005 Tomoji: có trên MangaDex, chưa có tiếng Việt
+1006 My Year: không khớp
+1007 Izanaumono: có trên MangaDex, chưa có tiếng Việt
+1008 Sensei no Kaban: có trên MangaDex, chưa có tiếng Việt
+1009 Guardians of the Louvre: không khớp
+1010 Trời mùa hè: không khớp
+1011 Nhật ký về cha: có trên MangaDex, chưa có tiếng Việt
+1012 Inu wo Kau: có trên MangaDex, chưa có tiếng Việt
+1013 The Millennium Forest: có cờ tiếng Việt nhưng 0 chap đọc được
+1014 Venezia: không khớp
+1015 L'art de Jiro Taniguchi: không khớp
+1016 Bác Sĩ Quái Dị: có trên MangaDex, chưa có tiếng Việt
+1017 Phong Thần Ký: có trên MangaDex, chưa có tiếng Việt
+1018 Bách Quỷ Dạ Hành: không khớp
+1019 Thám tử lừng danh Conan: tiếng Việt 934 chap (7f30dfc3-0b80-4dcc-a3b9-0cd746fac005)
+1020 Naruto: có trên MangaDex, chưa có tiếng Việt
+1021 Vua Trò Chơi (bản màu): có trên MangaDex, chưa có tiếng Việt
+1022 Trạng Quỳnh: không khớp
+1023 Thần Đồng Đất Việt: không khớp
+1024 Ô Long Viện: không khớp
+1025 Shin - Cậu Bé Bút Chì: có trên MangaDex, chưa có tiếng Việt
+1026 Dragon Ball: tiếng Việt 520 chap (40bc649f-7b49-4645-859e-6cd94136e722)
+1027 Dragon Ball (thư mục 2): tiếng Việt 520 chap (40bc649f-7b49-4645-859e-6cd94136e722)
+1028 Ninja Loạn Thị: có trên MangaDex, chưa có tiếng Việt
+1029 Siêu Quậy Teppei: có trên MangaDex, chưa có tiếng Việt
+1030 Basara: có trên MangaDex, chưa có tiếng Việt
+1031 Phoenix - Chim Lửa: tiếng Việt 99 chap (cc647d62-3a2c-474b-ac4e-844256ab185d)
+1032 Đạo Làm Chồng Đảm: tiếng Việt 64 chap (89daf9dc-075a-4aa5-873a-cc76bb287108)
+1033 Dấu Ấn Rồng Thiên: có trên MangaDex, chưa có tiếng Việt
+1034 Deathtopia: có trên MangaDex, chưa có tiếng Việt
+1035 Eat-Man - Hiệp Sĩ Ốc Vít: có trên MangaDex, chưa có tiếng Việt
+1036 Drifters - Những Kẻ Phiêu Bạt: tiếng Việt 44 chap (7cdafb87-bde5-4025-aba0-36efd9432a61)
+1037 Fairy Tail: có cờ tiếng Việt nhưng 0 chap đọc được
+1038 Fantasista - Vũ Điệu Sân Cỏ: có trên MangaDex, chưa có tiếng Việt
+1039 Flame of Recca: tiếng Việt 147 chap (fd3db4be-b2d0-41ab-895b-de5dc99b4f9d)
+1040 Giả Kim Thuật: tiếng Việt 77 chap (dd8a907a-3850-4f95-ba03-ba201a8399e3)
+1041 Hành Trình U Linh Giới: có trên MangaDex, chưa có tiếng Việt
+1042 Hellsing: tiếng Việt 6 chap (6fcfaa0e-6023-403e-97f9-5301dd3c258c)
+1043 Hiệp Sĩ Giấy: có trên MangaDex, chưa có tiếng Việt
+1044 Hunter x Hunter: tiếng Việt 420 chap (db692d58-4b13-4174-ae8c-30c515c0689c)
+1045 Inuyasha: có trên MangaDex, chưa có tiếng Việt
+1046 Jindo - Cơn Lốc Sân Cỏ: không khớp
+1047 Legend of Zelda: không khớp
+1048 Magic Kaito - Kaito Kid: tiếng Việt 39 chap (247fe684-e74b-42f9-ae63-0c410a663408)
+1049 Märchen Awakens Romance: có trên MangaDex, chưa có tiếng Việt
+1050 Megaman: không khớp
+1051 Mixim 11: có trên MangaDex, chưa có tiếng Việt
+1052 Monster: không khớp
+1053 Người Máy Siêu Đẳng: không khớp
+1054 Pokemon Đặc Biệt: có trên MangaDex, chưa có tiếng Việt
+1055 Ớt Bảy Màu: tiếng Việt 109 chap (92034046-01cd-4995-a54d-634da0d9257f)
+1056 Đội quân nhí nhố: không khớp
+1057 Hoa Nắng: tiếng Việt 26 chap (e8f0649a-4807-42b7-9df6-990f52ee3854)
+1058 Doraemon: có trên MangaDex, chưa có tiếng Việt
