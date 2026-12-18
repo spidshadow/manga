@@ -99,7 +99,7 @@ let nc = 0;
 const T1 = Date.now();
 for (const it of input) {
   if (Date.now() - T1 > COVER_MIN * 60e3) { log.push('bìa: hết giờ, lần sau làm tiếp'); break; }
-  if (out.covers[it.r] || fs.existsSync(`covers/${it.r}.jpg`)) continue;
+  if (it.nocv || out.covers[it.r] || fs.existsSync(`covers/${it.r}.jpg`)) continue;
   if (Date.now() - Date.parse(out.tried[it.r] || 0) < 10 * 864e5) continue;
   out.tried[it.r] = out.gen;
   try {
