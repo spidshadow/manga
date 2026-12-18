@@ -58,9 +58,15 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Cập nhật danh sách chap, sách và bìa"
           # GitHub đôi khi trả lỗi 503: thử lại vài lần để không mất kết quả
+          # Lỗi mạng (503) thì chỉ chờ rồi thử lại; trùng sửa thì giữ bản mới vừa quét
           for i in 1 2 3 4 5 6; do
-            if git pull --rebase -X theirs; then git push && exit 0
-            elif git rebase --show-current-patch >/dev/null 2>&1; then git checkout --theirs data && git add data && GIT_EDITOR=true git rebase --continue && git push && exit 0
+            if git pull --rebase -X theirs; then
+              git push && exit 0
+            elif [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              git checkout --theirs -- data covers 2>/dev/null || true
+              git add -A data covers || true
+              if GIT_EDITOR=true git rebase --continue; then git push && exit 0; fi
+              git rebase --abort || true
             fi
             echo "thử lại lần $i"; sleep $((i*20))
           done
