@@ -19,7 +19,7 @@ concurrency: scrape
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,6 +30,10 @@ jobs:
         env:
           ONLY: ${{ github.event.inputs.only || 'mega,drive,covers' }}
           REFRESH: ${{ github.event_name == 'schedule' && '1' || github.event.inputs.refresh || '0' }}
+      - name: Kho truyện lớn (quét dần)
+        run: node tools/kho.mjs
+        continue-on-error: true
+        timeout-minutes: 50
       - name: Tìm bản tiếng Việt trên MangaDex
         run: node tools/mdvi.mjs
         continue-on-error: true
