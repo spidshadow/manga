@@ -33,7 +33,7 @@ jobs:
       - name: Kho truyện lớn (quét dần)
         run: node tools/kho.mjs
         continue-on-error: true
-        timeout-minutes: 50
+        timeout-minutes: 60
       - name: Tìm bản tiếng Việt trên MangaDex
         run: node tools/mdvi.mjs
         continue-on-error: true

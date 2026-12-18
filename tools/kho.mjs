@@ -8,7 +8,7 @@ const input = JSON.parse(fs.readFileSync('tools/kho.json', 'utf8'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const UA = 'manga-reader-scraper/1.0 (github.com/spidshadow/manga)';
 const natural = (a, b) => a.n.localeCompare(b.n, undefined, { numeric: true, sensitivity: 'base' });
-const T0 = Date.now(), DRIVE_MIN = +(process.env.KHO_DRIVE_MIN || 25), COVER_MIN = +(process.env.KHO_COVER_MIN || 18);
+const T0 = Date.now(), DRIVE_MIN = +(process.env.KHO_DRIVE_MIN || 25), COVER_MIN = +(process.env.KHO_COVER_MIN || 45);
 const old = fs.existsSync('data/src2.json') ? JSON.parse(fs.readFileSync('data/src2.json', 'utf8')) : {};
 const out = { gen: new Date().toISOString(), drive: old.drive || {}, seen: old.seen || {}, covers: old.covers || {}, tried: old.tried || {} };
 const log = [];
