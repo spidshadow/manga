@@ -1,4 +1,4 @@
-2026-12-18T21:21:22.455Z: 803 bộ có thông tin, 802 có thể loại, 102 mô tả tiếng Việt, 695 tiếng Anh; MAL thêm 0.
+2026-12-18T22:50:31.890Z: 803 bộ có thông tin, 802 có thể loại, 102 mô tả tiếng Việt, 695 tiếng Anh; MAL thêm 0.
 MAL 5: fetch failed
 MAL 6: fetch failed
 MAL 9: fetch failed
@@ -397,5 +397,4 @@ MAL 2330: fetch failed
 MAL 2331: fetch failed
 MAL 2333: fetch failed
 MAL 2334: fetch failed
-MAL 2335: fetch failed
 MAL: hết giờ, lần sau làm tiếp
