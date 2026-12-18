@@ -1,9 +1,9 @@
 2 Shikabane-ze: có trên MangaDex, chưa có tiếng Việt
-3 The Tree of Death: Yomotsuhegui: tiếng Việt 0 chap (1f7d7d28-03c8-4587-b2da-3415dcf99278)
+3 The Tree of Death: Yomotsuhegui: có cờ tiếng Việt nhưng 0 chap đọc được
 4 Kaiji: không khớp
 5 Akagi: có trên MangaDex, chưa có tiếng Việt
 6 Tobaku Haouden Zero: có trên MangaDex, chưa có tiếng Việt
-7 Liar Game: tiếng Việt 0 chap (d8779116-f000-446a-af46-cc221c0e7fc9)
+7 Liar Game: có cờ tiếng Việt nhưng 0 chap đọc được
 8 Usogui: có trên MangaDex, chưa có tiếng Việt
 9 One Outs: có trên MangaDex, chưa có tiếng Việt
 10 Gamble Fish: tiếng Việt 168 chap (2cf55b94-1793-41c2-8a0c-97a0c7e81eae)
@@ -11,9 +11,9 @@
 12 The Promised Neverland: tiếng Việt 1 chap (46e9cae5-4407-4576-9b9e-4c517ae9298e)
 13 Imawa no Kuni no Alice: tiếng Việt 82 chap (665766a3-905d-4a71-a90a-bd2c75d1a81f)
 14 Death Note: có trên MangaDex, chưa có tiếng Việt
-15 Moriarty the Patriot: tiếng Việt 0 chap (1d9fad4e-b81a-4498-8cce-e5ddfb1e4f03)
+15 Moriarty the Patriot: có cờ tiếng Việt nhưng 0 chap đọc được
 16 Monster: không khớp
-17 20th Century Boys: tiếng Việt 0 chap (ad06790a-01e3-400c-a449-0ec152d6756a)
+17 20th Century Boys: có cờ tiếng Việt nhưng 0 chap đọc được
 18 Mirai Nikki: có trên MangaDex, chưa có tiếng Việt
 19 Spiral: Suiri no Kizuna: có trên MangaDex, chưa có tiếng Việt
 20 Acma:Game: có trên MangaDex, chưa có tiếng Việt
@@ -28,10 +28,10 @@
 29 C.M.B.: có trên MangaDex, chưa có tiếng Việt
 30 Detective Conan: tiếng Việt 934 chap (7f30dfc3-0b80-4dcc-a3b9-0cd746fac005)
 31 Darwin's Game: tiếng Việt 124 chap (b5f23eb3-7ff7-4a80-ae74-2686e65ccd57)
-32 Tomodachi Game: tiếng Việt 0 chap (b35f67b6-bfb9-4cbd-86f0-621f37e6cb41)
+32 Tomodachi Game: có cờ tiếng Việt nhưng 0 chap đọc được
 33 Btooom!: tiếng Việt 54 chap (805c3a24-64c3-410f-9216-c828ab6b60f2)
 34 Battle Royale: có trên MangaDex, chưa có tiếng Việt
-35 Cage of Eden: tiếng Việt 0 chap (a1d683e0-bc10-46d3-9d33-8f50b3b2b208)
+35 Cage of Eden: có cờ tiếng Việt nhưng 0 chap đọc được
 36 Deadman Wonderland: có trên MangaDex, chưa có tiếng Việt
 37 Danganronpa (manga): có trên MangaDex, chưa có tiếng Việt
 38 Jinrou Game: có trên MangaDex, chưa có tiếng Việt
@@ -43,8 +43,8 @@
 44 Psycho-Pass (manga): có trên MangaDex, chưa có tiếng Việt
 45 Code Geass (manga): có trên MangaDex, chưa có tiếng Việt
 46 Classroom of the Elite (manga): có trên MangaDex, chưa có tiếng Việt
-47 Hyouka (manga): tiếng Việt 0 chap (4a251ad9-abfe-456e-9b3b-5f68725d32ad)
-48 World Trigger: tiếng Việt 0 chap (7ae7067a-7e68-4bd2-a064-5e3e3c059078)
+47 Hyouka (manga): có cờ tiếng Việt nhưng 0 chap đọc được
+48 World Trigger: có cờ tiếng Việt nhưng 0 chap đọc được
 49 Gantz:E: có trên MangaDex, chưa có tiếng Việt
 50 Denjin N: không khớp
 51 The Horror Mansion - Zangekikan: có trên MangaDex, chưa có tiếng Việt
@@ -66,7 +66,7 @@
 67 Noisering: tiếng Việt 2 chap (0a14b0fa-f2d7-4408-8d65-0495e569f4eb)
 68 Terra Formars: tiếng Việt 2 chap (ce89adb4-63fc-422e-9fbc-40ea6af4525c)
 69 Centuria: tiếng Việt 26 chap (3486c56e-47db-4d62-a9b4-71ea44acbaec)
-70 Dear Anemone: tiếng Việt 0 chap (fddba606-d598-40b8-9ba5-f69a129305eb)
+70 Dear Anemone: có cờ tiếng Việt nhưng 0 chap đọc được
 71 LOSTEND: tiếng Việt 2 chap (35e4b0aa-4c17-4b72-aec9-39f646ef657d)
 72 Kanreki Hime (The Sweet Sixty Princess): tiếng Việt 1 chap (647c6480-a877-4899-9382-5757fcfba1d3)
 73 The Witch and the Mercenary (Majo to Youhei): tiếng Việt 24 chap (fd2d7c3e-87ab-4775-a1e3-17403994043b)
@@ -105,7 +105,7 @@
 106 Shikabane Kaigo (Corpse Care): có trên MangaDex, chưa có tiếng Việt
 107 Hajime no Yuujin (Người bạn đầu tiên): tiếng Việt 9 chap (584bf423-1de8-4d6a-8adc-8fb789f4a8d1)
 108 Green WorldZ: tiếng Việt 112 chap (098fbaa8-e4c3-4b6d-9e0a-84ddbcc1e477)
-109 Chainsmoke Cat (Yani Neko): tiếng Việt 0 chap (6ad54367-4165-43ed-9a7d-71179c520180)
+109 Chainsmoke Cat (Yani Neko): có cờ tiếng Việt nhưng 0 chap đọc được
 110 Jinmen: có trên MangaDex, chưa có tiếng Việt
 111 The POOL: có trên MangaDex, chưa có tiếng Việt
 112 DODODODO!: có trên MangaDex, chưa có tiếng Việt
@@ -124,7 +124,7 @@
 125 Yami no Koe (Voices in the Dark): tiếng Việt 7 chap (5669aa80-8d5a-4ccf-8427-94a2bea05f60)
 126 Worst Gaiden: Zetton-sensei, Mr.Zetton: tiếng Việt 1 chap (05c29e85-71c1-4f78-95cd-a03e68d9523c)
 127 Jank Runk Family: có trên MangaDex, chưa có tiếng Việt
-128 Worst gaiden - Guriko: tiếng Việt 0 chap (beb4a784-c30c-4a56-9165-a9adefbc422e)
+128 Worst gaiden - Guriko: có cờ tiếng Việt nhưng 0 chap đọc được
 129 Tea of the living dead: tiếng Việt 2 chap (d2d1f7b0-a28a-4e72-b7ab-589c7d9af3d6)
 130 DINOMAX: tiếng Việt 1 chap (3b915734-596a-48e1-b447-c45a58300354)
 131 Sensha no Kaikata: có trên MangaDex, chưa có tiếng Việt
@@ -144,12 +144,12 @@
 145 Lone wolf: không khớp
 146 Kiriko: có trên MangaDex, chưa có tiếng Việt
 147 Kanashiki Ikimonotachi: có trên MangaDex, chưa có tiếng Việt
-148 Sorry Thank you: tiếng Việt 0 chap (c2748e5b-dc60-4a3a-9521-9b5a36486ace)
+148 Sorry Thank you: có cờ tiếng Việt nhưng 0 chap đọc được
 149 Dokuro (2002): có trên MangaDex, chưa có tiếng Việt
 150 Kiriko Kill: có trên MangaDex, chưa có tiếng Việt
 151 Saigo No Worst: có trên MangaDex, chưa có tiếng Việt
 152 Shoujo Null: có trên MangaDex, chưa có tiếng Việt
-153 Chie-sensei wa Mienai: tiếng Việt 0 chap (36a8548c-64ba-409b-9419-e45b6f125b69)
+153 Chie-sensei wa Mienai: có cờ tiếng Việt nhưng 0 chap đọc được
 154 Crows Gaiden - Linda Linda: có trên MangaDex, chưa có tiếng Việt
 155 Otogi Matsuri: có trên MangaDex, chưa có tiếng Việt
 156 Vs Evil: có trên MangaDex, chưa có tiếng Việt
@@ -160,11 +160,11 @@
 161 Dorohedoro: tiếng Việt 190 chap (34f45c13-2b78-4900-8af2-d0bb551101f4)
 162 Elden Ring: The Road to the Erdtree: tiếng Việt 58 chap (455bfa6f-e355-4996-8d0c-dbdc55f17ffc)
 163 Jin Kakutou Haouden: có trên MangaDex, chưa có tiếng Việt
-164 Shokuryou Jinrui Re: Starving Re:velation: tiếng Việt 0 chap (3b30406d-4add-4fa6-b6b1-69a13b347fe7)
+164 Shokuryou Jinrui Re: Starving Re:velation: có cờ tiếng Việt nhưng 0 chap đọc được
 165 OUT: không khớp
 166 Oren's: có trên MangaDex, chưa có tiếng Việt
 167 Change the World (KANZAKI Yuuya): tiếng Việt 27 chap (bb536112-3de2-4af2-9355-8d913f5a0bf1)
-168 Kill Blue: tiếng Việt 0 chap (7066efc8-b73f-4b17-8b8d-6060a5412590)
+168 Kill Blue: có cờ tiếng Việt nhưng 0 chap đọc được
 169 Oversleeping Takahashi: tiếng Việt 1 chap (c9f36eb1-242b-4c78-858f-4870c1cf4b01)
 170 Empyreal Cabinet: tiếng Việt 2 chap (f5d60fcb-5c20-4bcc-aca5-bbc5f141ab11)
 171 Rappa - Yankee Ninpuuchou: tiếng Việt 1 chap (a9581a49-b888-4c17-979c-5abdff6a9b00)
@@ -180,7 +180,7 @@
 181 Tổng hợp kinh dị: không khớp
 182 Polarity: không khớp
 183 Gakuran Hachinengumi: không khớp
-184 Zashisu: tiếng Việt 0 chap (3e36f4b5-37f3-4413-8aa4-67dd80275972)
+184 Zashisu: có cờ tiếng Việt nhưng 0 chap đọc được
 185 WORST gaiden Dokuro: tiếng Việt 26 chap (5e8714ea-bd0b-4579-86e1-5445eb4564aa)
 186 Crows Zero II - Suzuran x Housen: tiếng Việt 54 chap (68095946-ece2-4090-b0df-698f1cdb2a70)
 187 Crows Gaiden - Crows Explode: tiếng Việt 35 chap (c42cd15c-969d-4f6c-9b8b-6a02a17a073e)
