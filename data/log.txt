@@ -1,105 +1,16 @@
 bìa 181 Tổng hợp kinh dị: không thấy
-bìa 1001 Kodoku no Gourmet: mangadex The Solitary Gourmet / Kusumi Masayuki, Taniguchi Jirou
-bìa 1002 Aruku Hito: mangadex Aruku Hito / Taniguchi Jirou, Taniguchi Jirou
-bìa 1003 Haruka na Machi e: mangadex A Distant Neighborhood / Taniguchi Jirou, Taniguchi Jirou
-bìa 1004 Sanpo Mono: mangadex Walking / Kusumi Masayuki, Taniguchi Jirou
-bìa 1005 Tomoji: mangadex Tomoji / Taniguchi Jirou, Taniguchi Jirou
 bìa 1006 My Year: không thấy
-bìa 1007 Izanaumono: mangadex Izanaumono / Taniguchi Jirou, Taniguchi Jirou
-drive 1008 1rS-KaE8RsUNw2fzhROmfMXjcLbUaLwTr: 2 mục
-bìa 1008 Sensei no Kaban: mangadex Sensei no Kaban / Kawakami Hiromi, Taniguchi Jirou
 bìa 1009 Guardians of the Louvre: không thấy
 bìa 1010 Trời mùa hè: không thấy
-bìa 1011 Nhật ký về cha: mangadex A Journal Of My Father / Taniguchi Jirou, Taniguchi Jirou
-bìa 1012 Inu wo Kau: mangadex Raising a Dog / Taniguchi Jirou, Taniguchi Jirou
-bìa 1013 The Millennium Forest: mangadex The Millennium Forest / Taniguchi Jirou, Taniguchi Jirou
-drive 1014 1bqjx8LdOqZbfCjdWaNRYvn7gW2cQwfyi: 136 mục
 bìa 1014 Venezia: không thấy
-drive 1015 17AAz0SUH2bU7ZAGUqjYQfNs_Nx4PzRNo: 129 mục
 bìa 1015 L'art de Jiro Taniguchi: không thấy
-drive 1016 1Ui5SQGzPvSaQlSwEhhui2BqNKWbWyJZH: 2 mục
-bìa 1016 Bác Sĩ Quái Dị: mangadex Black Jack / Tezuka Osamu, Tezuka Osamu
-drive 1017 15c6aGzGQq73gUKtC1QfuKhubj8UVZEfB: 22 mục
-bìa 1017 Phong Thần Ký: mangadex Houshin Engi / Fujisaki Ryu, Fujisaki Ryu
-drive 1018 1AvV5YwIl3CxUpz1aq0cnGWoRrFVKeb0E: 0 mục
 bìa 1018 Bách Quỷ Dạ Hành: không thấy
-drive 1019 1ZVaN6OXoKPXm8Dt9P_E6wShiXa6B0I0y: 103 mục
-bìa 1019 Thám tử lừng danh Conan: mangadex Meitantei Conan / Gosho Aoyama, Gosho Aoyama
-drive 1020 1fPXftcB3X0udJ0NUIYPscOguU3lxeKZH: 718 mục
-bìa 1020 Naruto: mangadex Naruto / Kishimoto Masashi, Kishimoto Masashi
-drive 1021 1FdEybJf8_AH7xTLSpnZxCIV8tEXogLU_: 23 mục
-bìa 1021 Vua Trò Chơi (bản màu): mangadex Yu☆Gi☆Oh! / Takahashi Kazuki, Takahashi Kazuki
-drive 1022 1b848dwvfUTc1_3NPnBmCCdisBWkilmtS: 67 mục
 bìa 1022 Trạng Quỳnh: không thấy
-drive 1023 1wwg7TUgvLfnrBMO5dPZWUUVUT8BZbdnB: 6 mục
 bìa 1023 Thần Đồng Đất Việt: không thấy
-drive 1024 1r63U8xV24J677JEigjRu__HFiXbNKhYE: 4 mục
 bìa 1024 Ô Long Viện: không thấy
-drive 1025 1nUav7isVWYxA68OkqnU-dWheLUjUoSxt: 49 mục
-bìa 1025 Shin - Cậu Bé Bút Chì: mangadex Crayon Shin-chan / Usui Yoshito, Usui Yoshito
-drive 1026 1LhkuLnLtBW_bqQtedBYPtoq1EPletxr3: 37 mục
-bìa 1026 Dragon Ball: mangadex Dragon Ball / Toriyama Akira, Toriyama Akira
-drive 1027 1Ch4OaI9-TGyqaT9Fkn5YXrbh5xIPwfjp: 7 mục
-bìa 1027 Dragon Ball (thư mục 2): mangadex Dragon Ball / Toriyama Akira, Toriyama Akira
-drive 1028 11iBYxhkwXCfUmlYM542sCEqZaeapPYXE: 55 mục
-bìa 1028 Ninja Loạn Thị: mangadex Dropout Ninja Rantaro / Amako Soubee, Amako Soubee
-drive 1029 1vDBs-LutTzCiNSBC3-MIsmOvNfwbwQDl: 35 mục
-bìa 1029 Siêu Quậy Teppei: mangadex I'm Teppei / Chiba Tetsuya, Chiba Tetsuya
-drive 1030 1H_eJpzhNjHFLaTZ8tUqR8XGSVRpQKmii: 27 mục
-bìa 1030 Basara: mangadex Basara / Tamura Yumi, Tamura Yumi
-drive 1031 1_K2xnrmXvm8NBIDRtTQxm9N9Fq9ZrH2v: 12 mục
-bìa 1031 Phoenix - Chim Lửa: mangadex Phoenix / Tezuka Osamu, Tezuka Osamu
-drive 1032 1PAkSNdJy5DYRRlst3HHsL53RD14wd7Ws: 9 mục
-bìa 1032 Đạo Làm Chồng Đảm: mangadex Gokushufudou / Oono Kousuke (おおのこうすけ), Oono Kousuke (おおのこうすけ)
-drive 1033 1lpSUIyuwlfLim64s50h3a9AGxktGjvmx: 34 mục
-bìa 1033 Dấu Ấn Rồng Thiên: mangadex Dragon Quest: The Adventure of Dai / Sanjo Riku, Inada Koji
-drive 1034 1FA6lc46495nU2_x-OK2NKnbm5-Drzha3: 8 mục
-bìa 1034 Deathtopia: mangadex Deathtopia / Yamada Yoshinobu, Yamada Yoshinobu
-drive 1035 1dbBY9H3F4EnWtBJJMtOG38O5dvoHQOcQ: 3 mục
-bìa 1035 Eat-Man - Hiệp Sĩ Ốc Vít: mangadex Eat-Man / Yoshitomi Akihito, Yoshitomi Akihito
-drive 1036 1XEYYB0NQBtNEUZ3CeDdBepEb6NNtKNUC: 7 mục
-bìa 1036 Drifters - Những Kẻ Phiêu Bạt: mangadex Drifters / Hirano Kouta, Hirano Kouta
-drive 1037 1SFYT_-_bqpslD_N6u9bjlzMyTyAYSdhG: 63 mục
-bìa 1037 Fairy Tail: mangadex FAIRY TAIL / Mashima Hiro, Mashima Hiro
-drive 1038 12G52ngeLMIiRNiluCS_zb_8VO1rDxwqG: 2 mục
-bìa 1038 Fantasista - Vũ Điệu Sân Cỏ: mangadex Fantasista / Kusaba Michiteru, Kusaba Michiteru
-drive 1039 1acAePH51zr4BDLsvdEgzkW7yHBtfjFxO: 13 mục
-bìa 1039 Flame of Recca: mangadex Flame of Recca / Anzai Nobuyuki, Anzai Nobuyuki
-drive 1040 1vd9rPPOB4hqIMkWzSA63PBZ-e_MU3dT2: 27 mục
-bìa 1040 Giả Kim Thuật: mangadex Fullmetal Alchemist / Arakawa Hiromu, Arakawa Hiromu
-drive 1041 1qJLRKgjW616UyZyi9Bfl0r3Ij5UiSznw: 19 mục
-bìa 1041 Hành Trình U Linh Giới: mangadex Yu★Yu★Hakusho / Togashi Yoshihiro, Togashi Yoshihiro
-drive 1042 1RR6jYH3fqt10qoj578i-UYeKfmBXZcCM: 10 mục
-bìa 1042 Hellsing: mangadex Hellsing / Hirano Kouta, Hirano Kouta
-drive 1043 10uQQ67hafLsWmv92btNKKKqXiQQQltRJ: 22 mục
-bìa 1043 Hiệp Sĩ Giấy: mangadex Origami Fighters / Jhou Sian Zong, Jhou Sian Zong
-drive 1044 19BFWyCZ8njdz0UWQQdBQUHQPXRjFkq-H: 36 mục
-bìa 1044 Hunter x Hunter: mangadex Hunter x Hunter / Togashi Yoshihiro, Togashi Yoshihiro
-drive 1045 1bdpDmE4jLnlS2kRsZzjuohDDFSEHmY0g: 9 mục
-bìa 1045 Inuyasha: mangadex InuYasha / Takahashi Rumiko, Takahashi Rumiko
-drive 1046 1QUsNIKIm06j5DngMbcIDKmUgy-tiT0EW: 2 mục
 bìa 1046 Jindo - Cơn Lốc Sân Cỏ: không thấy
-drive 1047 1Ague2PmV-MRQSCoyDUQHvAS_KBY7Ye4n: 3 mục
 bìa 1047 Legend of Zelda: không thấy
-drive 1048 1g8Pd-_vwZdLmHN2hmIyDof4yvb6GaHGL: 5 mục
-bìa 1048 Magic Kaito - Kaito Kid: mangadex Magic Kaito / Gosho Aoyama, Gosho Aoyama
-drive 1049 1SlWyZo7Epmbjix8n_sDf61qmtQI23TDb: 15 mục
-bìa 1049 Märchen Awakens Romance: mangadex MÄR / Anzai Nobuyuki, Anzai Nobuyuki
-drive 1050 1ijPrM8rrJ2W2HK5UJiYJo0qHjpQMuZ2N: 13 mục
 bìa 1050 Megaman: không thấy
-drive 1051 14O7BEx62if1Z4iMsfN1TFPP9FMcNPN8k: 12 mục
-bìa 1051 Mixim 11: mangadex MiXiM 11 / Anzai Nobuyuki, Anzai Nobuyuki
-drive 1052 1WvsUEetm15LxTXs8CdvF_FVlANtqPvW-: 18 mục
 bìa 1052 Monster: không thấy
-drive 1053 17A3UlvoP1EpSXJRAn4ocD4I_T4LswTFe: 27 mục
 bìa 1053 Người Máy Siêu Đẳng: không thấy
-drive 1054 1UEj0Py9NBBISrurKPvdf3u76Px1qEakk: 63 mục
-bìa 1054 Pokemon Đặc Biệt: mangadex Pokémon SPECIAL / Nintendo, Hidenori Kusaka, Mato (真斗), Satoshi Yamamoto
-drive 1055 1CCDtUoBiHid2uFE5PSRfQCHrL2_Hycho: 11 mục
-bìa 1055 Ớt Bảy Màu: mangadex Nijiiro Togarashi / Adachi Mitsuru, Adachi Mitsuru
-drive 1056 1hjmqDzehqAD-xpIm6XvPwLBk5st9amWt: 5 mục
 bìa 1056 Đội quân nhí nhố: không thấy
-drive 1057 1Ld8vcgQvcahVMvGiGGfSYbaBLSBDxFf3: 3 mục
-bìa 1057 Hoa Nắng: mangadex Beautiful Sunshine! / Adachi Mitsuru, Adachi Mitsuru
-drive 1058 1-UiETvFtrVElzY3UQtCfGSLbHnczONWF: 5 mục
-bìa 1058 Doraemon: mangadex The Complete Works of Fujiko F. Fujio - Doraemon / Fujiko F. Fujio, Fujiko F. Fujio
