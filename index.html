@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#2a1a10">
 <meta name="claude:search" content="Tủ truyện Ngựa ml, tủ truyện manga cá nhân: lưới bìa truyện dạng bìa dọc, kệ truyện đang đọc dở, tiến độ đọc, trạng thái và lọc theo thể loại. Mở bộ để xem danh sách chap và đọc chap cuộn dọc, ảnh tải từ Google Drive của người xem. Giống trang thư viện của một web đọc truyện tranh như MangaDex.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#121316);--card:light-dark(#fff,#1c1d22);--ink:light-dark(#16171b,#ecebe7);--mute:light-dark(#62646c,#9a9ca5);--line:light-dark(#dedad0,#2b2c33);--acc:#e8893b;--onacc:#24140a;--acct:light-dark(#a4500e,#f0a05a);--ok:light-dark(#18794e,#4cc38a);--warn:light-dark(#a35200,#f0a45b);--bad:light-dark(#c4251e,#ff6b63)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -208,7 +208,7 @@ details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut
 #book[data-th=sepia]{background:#f3ead6;color:#3a2e21}#book[data-th=light]{background:#fbfaf7;color:#1d1d20}
 .rbar .bfs{min-width:44px}
 .rhead .chn:empty{display:none}
-.bk{max-width:38em;margin:0 auto;padding:28px 20px 8px;font:var(--bfs,19px)/1.75 Georgia,"Noto Serif","Times New Roman",serif;overflow-wrap:break-word}
+.bk{max-width:38em;margin:0 auto;padding:28px 20px 8px;font:var(--bfs,19px)/1.75 "Noto Serif",Georgia,"Times New Roman",serif;overflow-wrap:break-word}
 .bk p{margin:0 0 .9em}.bk h1,.bk h2,.bk h3,.bk h4{font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.3;margin:1.2em 0 .6em}
 .bk img{display:block;max-width:100%;height:auto;margin:1em auto;border-radius:4px}
 #book[data-th=dark] .bk img{background:#fff}
@@ -1230,7 +1230,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261218g';
+const VER='20261218h';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
