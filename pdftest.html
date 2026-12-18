@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>pdftest</title><pre id="o">running</pre>
+<script>
+const o=document.getElementById('o');const log=s=>o.textContent+='\n'+s;
+const ids={small:'1lb4DOXgTd2IUZu_Qe-rIl2FNEi2o0O2y',big:'13hnnwBDas05FMLMRmqWmB_6Vo0MttPsn',zero:'147rgxDZz5G5O0o3YiTqa3qZoUMeBlB4y'};
+async function t(name,url,opt){
+  try{const r=await fetch(url,opt);const b=await r.arrayBuffer();const u8=new Uint8Array(b.slice(0,8));
+    log(name+' status='+r.status+' type='+r.type+' len='+b.byteLength+' cr='+r.headers.get('content-range')+' ct='+r.headers.get('content-type')+' head='+String.fromCharCode(...u8).replace(/[^\x20-\x7e]/g,'.'));}
+  catch(e){log(name+' ERR '+e.message)}
+}
+(async()=>{
+ for(const [k,id] of Object.entries(ids)){
+  await t(k+' uc-range','https://drive.usercontent.google.com/download?id='+id+'&export=download&confirm=t',{headers:{Range:'bytes=0-1023'}});
+  await t(k+' api-nokey','https://www.googleapis.com/drive/v3/files/'+id+'?alt=media',{headers:{Range:'bytes=0-1023'}});
+ }
+ log('done');
+})();
+</script>
