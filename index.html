@@ -47,7 +47,7 @@ h1 span{color:var(--acc)}
 .cv .mo{position:absolute;right:-14%;top:4%;width:82%;height:auto;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.28;z-index:0}
 .cv:not(.fb) .mo{display:none}
 .cv::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(0,0,0,.82));z-index:1}
-.pdfw{width:100%;max-width:var(--pw,900px);margin:0 auto}.pdf{display:block;width:100%;height:calc(100vh - 120px);min-height:480px;border:0;background:#111}
+.pdfhint{font-size:13px;color:var(--mut,#aaa);max-width:640px;margin:6px auto 10px}.pdfhint a{color:#ff8a84}.pdfw{width:100%;max-width:var(--pw,900px);margin:0 auto}.pdf{display:block;width:100%;height:calc(100vh - 120px);min-height:480px;border:0;background:#111}
 details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut,#aaa);font-size:13px;padding:6px 0}
 .cvt{position:absolute;left:10px;right:10px;bottom:12px;z-index:2;font-weight:800;font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.7);overflow-wrap:anywhere}
 .cv.fb .cvt{font-size:clamp(17px,4.4vw,21px);-webkit-line-clamp:5;line-height:1.12}
@@ -810,6 +810,30 @@ async function pdfPages(buf){
   const doc=await lib.getDocument({data:new Uint8Array(buf)}).promise;
   return Array.from({length:doc.numPages},(_,k)=>({pdfdoc:doc,pn:k+1,n:'Trang '+(k+1)}));
 }
+/* PDF lớn trên Drive (>100 MB): Drive không cho xem trước, nên đọc dần từng phần qua Drive API (cần khoá API miễn phí) */
+const DRIVE_KEY='';
+const BIGPDF=100*1048576;
+async function driveSize(id){
+  if(!DRIVE_KEY)return -1;
+  const r=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=size&supportsAllDrives=true&key=${encodeURIComponent(DRIVE_KEY)}`);
+  if(!r.ok)return -1;const j=await r.json();return j&&j.size!=null?+j.size:-1;
+}
+async function pdfRangePages(id,size){
+  const lib=await libJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');
+  lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const url=`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media&supportsAllDrives=true&key=${encodeURIComponent(DRIVE_KEY)}`;
+  let bad;const failed=new Promise((_,no)=>bad=no);
+  const tr=new lib.PDFDataRangeTransport(size,null);
+  tr.requestDataRange=(b,e)=>{
+    const ac=new AbortController();
+    fetch(url,{headers:{Range:`bytes=${b}-${e-1}`},signal:ac.signal}).then(r=>{
+      if(r.status!==206){ac.abort();throw {message:r.status===403?'Drive từ chối tải file này (có thể đã hết lượt tải trong ngày)':'Drive trả lỗi '+r.status}}
+      return r.arrayBuffer()}).then(buf=>tr.onDataRange(b,new Uint8Array(buf))).catch(err=>bad(err));
+  };
+  const task=lib.getDocument({range:tr,length:size,rangeChunkSize:1<<20,disableAutoFetch:true,disableStream:true});
+  const doc=await Promise.race([task.promise,failed]);
+  return Array.from({length:doc.numPages},(_,k)=>({pdfdoc:doc,pn:k+1,n:'Trang '+(k+1)}));
+}
 async function zipPages(buf){
   const ff=await libJs('https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js','fflate');
   const files=ff.unzipSync(new Uint8Array(buf),{filter:x=>IMGX.test(x.name)&&!/__MACOSX/.test(x.name)});
@@ -857,7 +881,7 @@ function showPdf(d,r,i,c,name,next){
   $('#r-pgn').textContent='PDF';
   $('#r-pages').innerHTML=id?`<div class="pdfw"><iframe class="pdf" src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay" title="${esc(name)}"></iframe></div>`:`<div class="pg"><div class="err">Không tìm được file PDF của chap này.</div></div>`;
   const markRead=()=>{const s=st(r);const k=ckey(c);setS(r,{read:{...(s.read||{}),[k]:1}})};
-  $('#r-end').innerHTML=`<p id="e-note">Cuộn trong khung để đọc hết các trang. Đọc xong thì bấm nút bên dưới.</p><button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Đã đọc, sang ${esc(shortName(next.c.name))}</button>`:`<button class="pri" id="e-done">Đã đọc chap này</button>`}`;
+  $('#r-end').innerHTML=`<p id="e-note">Cuộn trong khung để đọc hết các trang. Đọc xong thì bấm nút bên dưới.</p>${id?`<p class="pdfhint">Khung báo <b>Không xem trước được tệp</b>? Drive chỉ cho xem trước file PDF dưới 100 MB, file lớn hơn hoặc bị lỗi thì phải <a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener">mở trên Drive để tải về</a>.</p>`:''}<button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Đã đọc, sang ${esc(shortName(next.c.name))}</button>`:`<button class="pri" id="e-done">Đã đọc chap này</button>`}`;
   $('#e-list').onclick=()=>location.hash='bo-'+r;
   if(next)$('#e-next').onclick=()=>{markRead();location.hash=`doc-${r}-${next.k}`};
   else $('#e-done').onclick=()=>{markRead();$('#e-done').textContent='Đã đánh dấu';$('#e-done').disabled=true};
@@ -879,10 +903,20 @@ async function showReader(r,i){
   $('#r-prev').disabled=!prev;$('#r-next').disabled=!next;
   $('#r-prev').onclick=()=>prev&&(location.hash=`doc-${r}-${prev.k}`);
   $('#r-next').onclick=()=>next&&(location.hash=`doc-${r}-${next.k}`);
-  if(c.pdf){showPdf(d,r,i,c,name,next);return}
+  if(c.pdf&&!c.cache){
+    const id=pdfId(c);let sz=-1;
+    if(id&&DRIVE_KEY){$('#r-pages').innerHTML='<div class="pg">Đang mở file PDF…</div>';try{sz=await driveSize(id)}catch(e){}}
+    if(t!==token)return;
+    if(sz===0){$('#r-pages').innerHTML=`<div class="pg"><div class="err">File PDF của chap này trên Drive bị rỗng (0 byte), người chia sẻ có thể tải lên chưa xong. Thử bản khác của bộ này nếu có.</div></div>`;$('#r-end').innerHTML='<button id="e-list">Danh sách chap</button>';$('#e-list').onclick=()=>location.hash='bo-'+r;return}
+    if(sz<=BIGPDF){showPdf(d,r,i,c,name,next);return}
+    $('#r-pages').innerHTML=`<div class="pg">File PDF lớn (${Math.round(sz/1048576)} MB), đang đọc dần từng trang…</div>`;
+    try{c.cache=await pdfRangePages(id,sz)}catch(e){if(t===token)showPdf(d,r,i,c,name,next);return}
+    if(t!==token)return;
+  }
   let pages;
   try{
-    if(c.pages)pages=c.pages;
+    if(c.cache)pages=c.cache;
+    else if(c.pages)pages=c.pages;
     else if(c.mpdf||c.mzip){
       const m=c.mpdf||c.mzip,mb=m.s?` (${(m.s/1048576).toFixed(m.s>1e8?0:1)} MB)`:'';
       $('#r-pages').innerHTML=`<div class="pg">Đang tải file từ Mega${mb}…</div>`;
@@ -1247,7 +1281,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen'||SEC==='cu')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261218u';
+const VER='20261218v';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
