@@ -602,8 +602,11 @@ const fileUrl=f=>safeUrl(f.viewUrl)||('https://drive.google.com/file/d/'+encodeU
 let SRC=null,srcP=null;
 const getJ=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}));
 // src2.json: kho truyện lớn, quét dần mỗi ngày; bìa tìm được thì hiện luôn
-function loadSrc(){return srcP||(srcP=Promise.all([getJ('data/src.json'),getJ('data/src2.json')]).then(([j,k])=>{SRC=j||{};k=k||{};SRC.drive=Object.assign({},k.drive||{},SRC.drive||{});
-  const kc=k.covers||{};let ch=0;for(const d of D)if(d.kho&&!d.cv&&kc[d.r]){d.cv=1;ch=1}
+// khometa.json: thể loại, mô tả, điểm MAL cho kho (GitHub tự lấy); kho-vi.json: mô tả tiếng Việt dịch tay
+function loadSrc(){return srcP||(srcP=Promise.all([getJ('data/src.json'),getJ('data/src2.json'),getJ('data/khometa.json'),getJ('tools/kho-vi.json')]).then(([j,k,km,kv])=>{SRC=j||{};k=k||{};SRC.drive=Object.assign({},k.drive||{},SRC.drive||{});
+  const kc=k.covers||{},mm=(km&&km.m)||{};kv=kv||{};let ch=0;for(const d of D)if(d.kho){if(!d.cv&&kc[d.r]){d.cv=1;ch=1}
+    const x=mm[d.r]||{};if(!d.g&&x.g){d.g=x.g;ch=1}if(!d.sum&&(kv[d.r]||x.sum)){d.sum=kv[d.r]||x.sum;if(!kv[d.r]&&x.lang==='en')d.sumen=1;ch=1}
+    if(!d.mal&&x.mal){d.mal=String(x.mal);ch=1}if(!d.tot&&x.tot){d.tot=String(x.tot);ch=1}}
   if(ch&&SEC==='cu'&&!$('#manga').hidden&&$('#lib').style.display!=='none')setTimeout(lib);return SRC}))}
 const IMGX=/\.(jpe?g|jfif|png|webp|gif|avif|bmp)$/i,PDFX=/\.pdf$/i,ZIPX=/\.(zip|cbz)$/i;
 const cut=n=>String(n).replace(/\.(pdf|zip|cbz)$/i,'').trim();
@@ -706,7 +709,7 @@ async function showSeries(r){
   const f=[['Tình trạng',d.st],['Tác giả',d.au],['Điểm MAL',d.mal],['Tổng chap gốc',d.tot],['Chap tiếng Việt',d.vi],['Discord',d.src]].filter(x=>x[1]);
   $('#s-head').innerHTML=`<div class="stop">${cover(d,'big')}<div class="stt"><h2>${esc(d.t)}</h2><div class="facts">${f.map(([k,v])=>`<span>${k}: <b>${esc(v)}</b></span>`).join('')}</div></div></div>
   ${d.g?`<div class="facts">Thể loại: <b>${esc(d.g)}</b></div>`:''}
-  ${d.sum?`<p class="sum">${esc(d.sum)}</p>`:''}
+  ${d.sum?`<p class="sum">${esc(d.sum)}</p>${d.sumen?'<p class="meta">Mô tả tiếng Anh, chưa có bản tiếng Việt.</p>':''}`:''}
   ${d.ln?`<div class="note"><b>${esc(d.ls)}.</b> ${esc(d.ln)}</div>`:''}`;
   mdLink(d);
   panel(d);
@@ -1244,7 +1247,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen'||SEC==='cu')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261218q';
+const VER='20261218r';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();

@@ -34,6 +34,10 @@ jobs:
         run: node tools/kho.mjs
         continue-on-error: true
         timeout-minutes: 60
+      - name: Thể loại và mô tả kho truyện lớn
+        run: node tools/khometa.mjs
+        continue-on-error: true
+        timeout-minutes: 20
       - name: Tìm bản tiếng Việt trên MangaDex
         run: node tools/mdvi.mjs
         continue-on-error: true
@@ -53,5 +57,11 @@ jobs:
           if [ -d books ] || git ls-files --error-unmatch books >/dev/null 2>&1; then git add -A books; fi
           git diff --cached --quiet && exit 0
           git commit -m "Cập nhật danh sách chap, sách và bìa"
-          git pull --rebase -X theirs || { git checkout --theirs data && git add data && GIT_EDITOR=true git rebase --continue; }
-          git push
+          # GitHub đôi khi trả lỗi 503: thử lại vài lần để không mất kết quả
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase -X theirs; then git push && exit 0
+            elif git rebase --show-current-patch >/dev/null 2>&1; then git checkout --theirs data && git add data && GIT_EDITOR=true git rebase --continue && git push && exit 0
+            fi
+            echo "thử lại lần $i"; sleep $((i*20))
+          done
+          exit 1
