@@ -70,6 +70,7 @@ for (const it of input) {
     const ch = new Set();
     for (const v of Object.values(ag.volumes || {})) for (const k of Object.keys(v.chapters || {})) if (k !== 'none') ch.add(k);
     const nums = [...ch].map(Number).filter(n => !isNaN(n));
+    if (!ch.size) { log.push(`${it.r} ${it.t}: có cờ tiếng Việt nhưng 0 chap đọc được`); continue; }
     out[it.r] = { id: m.id, n: ch.size, last: nums.length ? Math.max(...nums) : null };
     log.push(`${it.r} ${it.t}: tiếng Việt ${ch.size} chap (${m.id})`);
   } catch (e) { log.push(`${it.r} ${it.t}: lỗi ${e.message}`); }
