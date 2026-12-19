@@ -1,11 +1,31 @@
-<!doctype html><meta charset=utf-8><pre id=o>...</pre><script>
-const o=document.getElementById('o'),L=s=>o.textContent+=s+'\n';
-const id='1889xFZZuBUumZen7fsjMDGEfw88K53MR';
-(async()=>{
-for(const [n,u,h] of [
- ['size nokey',`https://www.googleapis.com/drive/v3/files/${id}?fields=size`,{}],
- ['media range badkey',`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=AIzaBAD`,{Range:'bytes=0-99'}],
- ['media range nokey',`https://www.googleapis.com/drive/v3/files/${id}?alt=media`,{Range:'bytes=0-99'}],
-]){try{const r=await fetch(u,{headers:h});L(n+': '+r.status+' '+(await r.text()).slice(0,160).replace(/\s+/g,' '))}catch(e){L(n+': FAIL '+e)}}
-L('done')})();
+<!doctype html><meta charset=utf-8><pre id=o></pre><canvas id=c></canvas><script>
+const o=document.getElementById('o'),L=x=>o.textContent+=x+'\n';
+async function driveErr(r){return 'err '+r.status}
+function libJs(src,glob){return window[glob]?Promise.resolve(window[glob]):new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=()=>ok(window[glob]);e.onerror=()=>no({message:'Không tải được thư viện đọc file'});document.head.appendChild(e)})}
+async function pdfPages(buf){
+  const lib=await libJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');
+  lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const doc=await lib.getDocument({data:new Uint8Array(buf)}).promise;
+  return Array.from({length:doc.numPages},(_,k)=>({pdfdoc:doc,pn:k+1,n:'Trang '+(k+1)}));
+}
+async function pdfRangePages(id,size){
+  const lib=await libJs('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');
+  lib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const url=id;
+  let bad;const failed=new Promise((_,no)=>bad=no);
+  const tr=new lib.PDFDataRangeTransport(size,null);
+  tr.requestDataRange=(b,e)=>{
+    const ac=new AbortController();
+    fetch(url,{headers:{Range:`bytes=${b}-${e-1}`},signal:ac.signal}).then(r=>{
+      if(r.status!==206){return driveErr(r).then(m=>{throw new Error(r.status===200?'Drive không trả từng đoạn file (mã 200).':m)})}
+      return r.arrayBuffer()}).then(buf=>tr.onDataRange(b,new Uint8Array(buf))).catch(err=>bad(err));
+  };
+  const task=lib.getDocument({range:tr,length:size,rangeChunkSize:1<<20,disableAutoFetch:true,disableStream:true});
+  const doc=await Promise.race([task.promise,failed]);
+  return Array.from({length:doc.numPages},(_,k)=>({pdfdoc:doc,pn:k+1,n:'Trang '+(k+1)}));
+}
+
+(async()=>{try{const h=await fetch('rt.pdf',{method:'HEAD'});const size=+h.headers.get('content-length');L('size '+size);
+const pages=await pdfRangePages(new URL('rt.pdf',location).href,size);L('pages '+pages.length);
+const pg=await pages[2].pdfdoc.getPage(3);const vp=pg.getViewport({scale:0.5});const c=document.getElementById('c');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;L('rendered p3 OK')}catch(e){L('FAIL '+(e&&e.message||e))}L('done')})();
 </script>
