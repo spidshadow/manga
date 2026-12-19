@@ -101,6 +101,33 @@ function pickMAL(cands) {
   c.sort((a, b) => b.mem - a.mem);
   return c[0].mem >= 1000 && c[0].mem >= 3 * (c[1].mem || 0) ? c[0] : null;
 }
+// Wikipedia (tiếng Việt rồi tiếng Anh): cho truyện Việt, truyện Trung, comic Âu Mỹ mà MangaDex/AniList không có.
+// Chỉ nhận khi tên trang (bỏ phần trong ngoặc) khớp đúng tên bộ và trang nói về truyện tranh.
+const COMIC = /comic|manga|manhua|manhwa|truyện tranh|graphic novel|bande dessinée|webtoon|lianhuanhua/i;
+async function wikiFind(it) {
+  const want = new Set(names(it).map(norm));
+  for (const lang of ['vi', 'en']) for (const q of names(it).slice(0, 3)) {
+    const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&redirects=1&generator=search&gsrlimit=5&gsrsearch=${encodeURIComponent(q + (lang === 'vi' ? ' truyện tranh' : ' comic'))}`
+      + '&prop=pageimages|description|extracts|langlinks&piprop=thumbnail&pithumbsize=512&exintro=1&explaintext=1&exsentences=4&exlimit=5&lllang=en';
+    let j; try { j = await getJSON(u); } catch (e) { continue; }
+    await sleep(300);
+    const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
+    for (const pg of pages) {
+      if (!want.has(norm(pg.title.replace(/\s*\([^)]*\)\s*$/, '')))) continue;
+      if (!COMIC.test((pg.description || '') + ' ' + (pg.extract || '').slice(0, 400) + ' ' + pg.title)) continue;
+      let img = pg.thumbnail?.source, from = lang + ':' + pg.title;
+      if (!img && lang === 'vi' && pg.langlinks?.[0]?.['*']) {
+        try {
+          const e = await getJSON('https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=512&titles=' + encodeURIComponent(pg.langlinks[0]['*']));
+          img = Object.values(e.query?.pages || {})[0]?.thumbnail?.source; from = 'en:' + pg.langlinks[0]['*'];
+        } catch (e) {}
+      }
+      if (!img || /\.svg/i.test(img) || /logo/i.test(img)) continue;
+      return { src: 'wikipedia', id: from, name: pg.title, url: img, sum: lang === 'vi' ? String(pg.extract || '').slice(0, 900) : '', sumen: lang === 'en' ? String(pg.extract || '').slice(0, 900) : '' };
+    }
+  }
+  return null;
+}
 async function findCover(it) {
   const want = new Set(names(it).map(norm)), cands = [];
   for (const q of names(it).slice(0, 5)) {
@@ -131,6 +158,7 @@ async function findCover(it) {
     if (al.some(c => c.main)) break;
   }
   { const p = pickMAL(al.map(c => ({ ...c, mem: c.mem * 10 }))); if (p) return p; }
+  { const w = await wikiFind(it); if (w) return w; }
   const mal = [];
   for (const q of names(it).slice(0, 3)) {
     let j; try { j = await getJSON('https://api.jikan.moe/v4/manga?limit=10&q=' + encodeURIComponent(q)); } catch (e) { await sleep(1500); continue; }
@@ -151,12 +179,12 @@ for (const it of input) {
   if (Date.now() - T1 > COVER_MIN * 60e3) { log.push('bìa: hết giờ, lần sau làm tiếp'); break; }
   if (it.nocv || out.covers[it.r] || fs.existsSync(`covers/${it.r}.jpg`)) continue;
   // Đổi tên thì thử lại ngay, còn không thì chờ 10 ngày
-  const key = names(it).join('|') + '|al1'; // al1: đã thử cả AniList
+  const key = names(it).join('|') + '|al1|wk1'; // al1/wk1: đã thử cả AniList, Wikipedia
   if (out.tk[it.r] === key && Date.now() - Date.parse(out.tried[it.r] || 0) < 10 * 864e5) continue;
   out.tried[it.r] = out.gen; out.tk[it.r] = key;
   try {
     const c = await findCover(it);
-    if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name, ...(c.mal ? { mal: c.mal } : {}) }; nc++; }
+    if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name, ...(c.mal ? { mal: c.mal } : {}), ...(c.sum ? { sum: c.sum } : {}), ...(c.sumen ? { sumen: c.sumen } : {}) }; nc++; }
     log.push(`bìa ${it.r} ${it.t}: ${c ? c.src + ' ' + c.name : 'không thấy'}`);
   } catch (e) { log.push(`bìa ${it.r} ${it.t}: lỗi ${e.message}`); }
 }
