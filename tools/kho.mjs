@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 
 const input = JSON.parse(fs.readFileSync('tools/kho.json', 'utf8'));
+// Bộ của trang chính (dòng dưới 2000) chưa có bìa: chỉ tìm bìa, không quét Drive
+const extra = fs.existsSync('tools/old-cover.json') ? JSON.parse(fs.readFileSync('tools/old-cover.json', 'utf8')) : [];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const UA = 'manga-reader-scraper/1.0 (github.com/spidshadow/manga)';
 const natural = (a, b) => a.n.localeCompare(b.n, undefined, { numeric: true, sensitivity: 'base' });
@@ -175,7 +177,7 @@ async function findCover(it) {
 }
 let nc = 0;
 const T1 = Date.now();
-for (const it of input) {
+for (const it of [...input, ...extra]) {
   if (Date.now() - T1 > COVER_MIN * 60e3) { log.push('bìa: hết giờ, lần sau làm tiếp'); break; }
   if (it.nocv || out.covers[it.r] || fs.existsSync(`covers/${it.r}.jpg`)) continue;
   // Đổi tên thì thử lại ngay, còn không thì chờ 10 ngày
