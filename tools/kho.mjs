@@ -111,7 +111,7 @@ async function wikiFind(it) {
   for (const lang of ['vi', 'en']) for (const q of names(it).slice(0, 3)) {
     const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&redirects=1&generator=search&gsrlimit=5&gsrsearch=${encodeURIComponent(q + (lang === 'vi' ? ' truyện tranh' : ' comic'))}`
       + '&prop=pageimages|description|extracts|langlinks&piprop=thumbnail&pithumbsize=512&pilicense=any&exintro=1&explaintext=1&exsentences=4&exlimit=5&lllang=en';
-    let j; try { j = await getJSON(u); } catch (e) { continue; }
+    let j; try { j = await getJSON(u); } catch (e) { log.push(`wiki ${it.r} ${lang}: ${e.message}`); continue; }
     await sleep(300);
     const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
     for (const pg of pages) {
