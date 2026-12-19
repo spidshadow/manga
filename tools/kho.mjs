@@ -110,7 +110,7 @@ async function wikiFind(it) {
   const want = new Set(names(it).map(norm));
   for (const lang of ['vi', 'en']) for (const q of names(it).slice(0, 3)) {
     const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&redirects=1&generator=search&gsrlimit=5&gsrsearch=${encodeURIComponent(q + (lang === 'vi' ? ' truyện tranh' : ' comic'))}`
-      + '&prop=pageimages|description|extracts|langlinks&piprop=thumbnail&pithumbsize=512&exintro=1&explaintext=1&exsentences=4&exlimit=5&lllang=en';
+      + '&prop=pageimages|description|extracts|langlinks&piprop=thumbnail&pithumbsize=512&pilicense=any&exintro=1&explaintext=1&exsentences=4&exlimit=5&lllang=en';
     let j; try { j = await getJSON(u); } catch (e) { continue; }
     await sleep(300);
     const pages = Object.values(j.query?.pages || {}).sort((a, b) => a.index - b.index);
@@ -120,7 +120,7 @@ async function wikiFind(it) {
       let img = pg.thumbnail?.source, from = lang + ':' + pg.title;
       if (!img && lang === 'vi' && pg.langlinks?.[0]?.['*']) {
         try {
-          const e = await getJSON('https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=512&titles=' + encodeURIComponent(pg.langlinks[0]['*']));
+          const e = await getJSON('https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=512&pilicense=any&titles=' + encodeURIComponent(pg.langlinks[0]['*']));
           img = Object.values(e.query?.pages || {})[0]?.thumbnail?.source; from = 'en:' + pg.langlinks[0]['*'];
         } catch (e) {}
       }
@@ -130,7 +130,8 @@ async function wikiFind(it) {
   }
   return null;
 }
-async function findCover(it) {
+async function findCover(it, onlyNew) {
+  if (onlyNew) return wikiFind(it); // MangaDex và AniList đã thử với đúng tên này rồi
   const want = new Set(names(it).map(norm)), cands = [];
   for (const q of names(it).slice(0, 5)) {
     let j; try { j = await getJSON('https://api.mangadex.org/manga?limit=10&includes[]=cover_art&title=' + encodeURIComponent(q) + ['safe', 'suggestive', 'erotica'].map(x => '&contentRating[]=' + x).join('')); } catch (e) { continue; }
@@ -181,11 +182,12 @@ for (const it of [...input, ...extra]) {
   if (Date.now() - T1 > COVER_MIN * 60e3) { log.push('bìa: hết giờ, lần sau làm tiếp'); break; }
   if (it.nocv || out.covers[it.r] || fs.existsSync(`covers/${it.r}.jpg`)) continue;
   // Đổi tên thì thử lại ngay, còn không thì chờ 10 ngày
-  const key = names(it).join('|') + '|al1|wk1'; // al1/wk1: đã thử cả AniList, Wikipedia
+  const base = names(it).join('|'), key = base + '|al1|wk2'; // al1/wk2: đã thử cả AniList, Wikipedia
+  const onlyNew = (out.tk[it.r] || '').startsWith(base + '|al1');
   if (out.tk[it.r] === key && Date.now() - Date.parse(out.tried[it.r] || 0) < 10 * 864e5) continue;
   out.tried[it.r] = out.gen; out.tk[it.r] = key;
   try {
-    const c = await findCover(it);
+    const c = await findCover(it, onlyNew);
     if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name, ...(c.mal ? { mal: c.mal } : {}), ...(c.sum ? { sum: c.sum } : {}), ...(c.sumen ? { sumen: c.sumen } : {}) }; nc++; }
     log.push(`bìa ${it.r} ${it.t}: ${c ? c.src + ' ' + c.name : 'không thấy'}`);
   } catch (e) { log.push(`bìa ${it.r} ${it.t}: lỗi ${e.message}`); }
