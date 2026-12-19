@@ -821,14 +821,16 @@ async function driveErr(r){
   if(low.includes('referer')||low.includes('referrer'))return inApp?'Khoá chỉ chạy trên bản web spidshadow.github.io/manga, không chạy trong app trong Claude. Mở trang web bằng Chrome để đọc PDF lớn.':'Khoá đang chặn trang này. Trong Google Cloud, mục Application restrictions của khoá, chọn Websites và thêm đúng dòng spidshadow.github.io/* rồi Save, chờ vài phút.';
   if(low.includes('has not been used')||low.includes('is disabled')||low.includes('service_disabled'))return 'Google Drive API chưa được bật cho project của khoá. Vào Google Cloud, tìm Google Drive API và bấm Enable. Nếu vừa bật thì chờ vài phút.';
   if(low.includes('api_key_service_blocked')||low.includes('are blocked'))return 'Khoá đang không cho dùng Google Drive API. Ở mục API restrictions của khoá, tick Google Drive API rồi Save.';
-  if(low.includes('quota')||low.includes('ratelimit')||low.includes('rate limit'))return 'File này đã hết lượt tải trong ngày trên Drive. Thử lại sau vài tiếng.';
+  if(low.includes('downloadquotaexceeded')||low.includes('download quota'))return 'File này đã hết lượt tải trong ngày trên Drive gốc (giới hạn của người chia sẻ, không phải của khoá). Thử lại sau vài tiếng, hoặc tạo bản sao file vào Drive của bạn.';
+  if(r.status===429||low.includes('ratelimit')||low.includes('rate limit'))return 'RATE:Drive báo gọi quá dày ('+(m.match(/"reason":"(\w+)"/)||[,'rate limit'])[1]+'). Đợi một lúc rồi mở lại chap.';
+  if(low.includes('quota'))return 'Khoá đã hết hạn mức gọi Drive API ('+(m.match(/"reason":"(\w+)"/)||[,'quota'])[1]+'). Thử lại sau.';
   if(r.status===404)return 'Drive không cho xem file này công khai bằng khoá (404).';
   return 'Drive trả lỗi '+r.status+(m.trim()?': '+m.trim().slice(0,160):'');
 }
 async function driveSize(id){
   if(!DRIVE_KEY)return -1;
   const r=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?fields=size&supportsAllDrives=true&key=${encodeURIComponent(DRIVE_KEY)}`);
-  if(!r.ok)throw new Error(await driveErr(r));
+  if(!r.ok)throw new Error((await driveErr(r)).replace(/^RATE:/,''));
   const j=await r.json();return j&&j.size!=null?+j.size:-1;
 }
 async function pdfRangePages(id,size){
@@ -837,12 +839,19 @@ async function pdfRangePages(id,size){
   const url=`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media&supportsAllDrives=true&key=${encodeURIComponent(DRIVE_KEY)}`;
   let bad;const failed=new Promise((_,no)=>bad=no);
   const tr=new lib.PDFDataRangeTransport(size,null);
-  tr.requestDataRange=(b,e)=>{
-    const ac=new AbortController();
-    fetch(url,{headers:{Range:`bytes=${b}-${e-1}`},signal:ac.signal}).then(r=>{
-      if(r.status!==206){return driveErr(r).then(m=>{throw new Error(r.status===200?'Drive không trả từng đoạn file (mã 200).':m)})}
-      return r.arrayBuffer()}).then(buf=>tr.onDataRange(b,new Uint8Array(buf))).catch(err=>bad(err));
+  let running=0;const waitq=[];
+  const slot=()=>running<2?(running++,Promise.resolve()):new Promise(ok=>waitq.push(ok));
+  const free=()=>{const n=waitq.shift();n?n():running--};
+  const getRange=async(b,e)=>{
+    for(let t=0;;t++){
+      const r=await fetch(url,{headers:{Range:`bytes=${b}-${e-1}`}});
+      if(r.status===206)return r.arrayBuffer();
+      const m=r.status===200?'Drive không trả từng đoạn file (mã 200).':await driveErr(r);
+      if(m.startsWith('RATE:')&&t<5){await new Promise(ok=>setTimeout(ok,1500*2**t));continue}
+      throw new Error(m.replace(/^RATE:/,''));
+    }
   };
+  tr.requestDataRange=(b,e)=>{slot().then(()=>getRange(b,e)).then(buf=>{free();tr.onDataRange(b,new Uint8Array(buf))},err=>{free();bad(err)})};
   const task=lib.getDocument({range:tr,length:size,rangeChunkSize:1<<20,disableAutoFetch:true,disableStream:true});
   const doc=await Promise.race([task.promise,failed]);
   return Array.from({length:doc.numPages},(_,k)=>({pdfdoc:doc,pn:k+1,n:'Trang '+(k+1)}));
@@ -1294,7 +1303,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen'||SEC==='cu')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261219b';
+const VER='20261219c';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
