@@ -47,7 +47,7 @@ h1 span{color:var(--acc)}
 .cv .mo{position:absolute;right:-14%;top:4%;width:82%;height:auto;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.28;z-index:0}
 .cv:not(.fb) .mo{display:none}
 .cv::after{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(0,0,0,.82));z-index:1}
-.pdfhint{font-size:13px;color:var(--mut,#aaa);max-width:640px;margin:6px auto 10px}.pdfhint a{color:#ff8a84}.pdfw{width:100%;max-width:var(--pw,900px);margin:0 auto}.pdf{display:block;width:100%;height:calc(100vh - 120px);min-height:480px;border:0;background:#111}
+#totop{position:fixed;right:16px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(20,20,24,.88);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}#totop.on{opacity:1;pointer-events:auto}.pdfhint{font-size:13px;color:var(--mut,#aaa);max-width:640px;margin:6px auto 10px}.pdfhint a{color:#ff8a84}.pdfw{width:100%;max-width:var(--pw,900px);margin:0 auto}.pdf{display:block;width:100%;height:calc(100vh - 120px);min-height:480px;border:0;background:#111}
 details.orig{margin-top:18px}details.orig summary{cursor:pointer;color:var(--mut,#aaa);font-size:13px;padding:6px 0}
 .cvt{position:absolute;left:10px;right:10px;bottom:12px;z-index:2;font-weight:800;font-size:15px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.7);overflow-wrap:anywhere}
 .cv.fb .cvt{font-size:clamp(17px,4.4vw,21px);-webkit-line-clamp:5;line-height:1.12}
@@ -763,8 +763,8 @@ $('#s-body').addEventListener('click',e=>{
 $('#s-back').addEventListener('click',()=>location.hash=cur&&cur.old?'cu':'');
 
 /* ---------- reader ---------- */
-let urls=[],io=null,io2=null,io3=null,queue=[],active=0,token=0,rd=null;
-function cleanup(){token++;active=0;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];queue=[];for(const o of [io,io2,io3])if(o)o.disconnect();$('#r-pages').innerHTML='';$('#r-end').innerHTML='';$('#r-resume').innerHTML='';$('#r-pgn').textContent=''}
+let urls=[],io=null,io2=null,io3=null,queue=[],active=0,token=0,rd=null,anchorEnd=null;
+function cleanup(){token++;anchorEnd&&anchorEnd();active=0;urls.forEach(u=>URL.revokeObjectURL(u));urls=[];queue=[];for(const o of [io,io2,io3])if(o)o.disconnect();$('#r-pages').innerHTML='';$('#r-end').innerHTML='';$('#r-resume').innerHTML='';$('#r-pgn').textContent=''}
 function b64Blob(b64,type){const bin=atob(b64),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type})}
 function imgFrom(res){
   for(const c of res.content||[]){
@@ -982,8 +982,13 @@ async function showReader(r,i){
   scrollTo(0,0);
   if(resume){
     $('#r-resume').innerHTML=`Đang mở tiếp từ trang ${resume+1}.<button id="r-top">Đọc từ trang 1</button>`;
-    $('#r-top').onclick=()=>{$('#r-resume').innerHTML='';scrollTo(0,0)};
-    requestAnimationFrame(()=>{const el=$('#r-pages').children[resume];if(el)el.scrollIntoView({block:'start'})});
+    $('#r-top').onclick=()=>{anchorEnd&&anchorEnd();$('#r-resume').innerHTML='';scrollTo(0,0)};
+    const tgt=()=>$('#r-pages').children[resume];let stop=false;
+    const fix=()=>{if(stop||t!==token)return;const el=tgt();if(el)el.scrollIntoView({block:'start'})};
+    const ro=new ResizeObserver(fix);ro.observe($('#r-pages'));requestAnimationFrame(fix);
+    // trang phía trên tải xong sẽ đẩy trang cần đọc xuống, nên giữ chỗ tới khi bạn tự cuộn hoặc sau 10 giây
+    anchorEnd=()=>{if(stop)return;stop=true;ro.disconnect();for(const ev of ['touchstart','wheel','keydown','mousedown'])removeEventListener(ev,anchorEnd);anchorEnd=null};
+    setTimeout(()=>{for(const ev of ['touchstart','wheel','keydown','mousedown'])addEventListener(ev,anchorEnd,{passive:true})},300);setTimeout(()=>anchorEnd&&anchorEnd(),10000);
   }
 }
 $('#r-sel').addEventListener('change',e=>location.hash=`doc-${cur.r}-${e.target.value}`);
@@ -1314,7 +1319,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen'||SEC==='cu')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261219d';
+const VER='20261219e';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
@@ -1328,4 +1333,9 @@ startSync();
   if(location.hash.startsWith('#bo-')||location.hash.startsWith('#doc-'))route();else if(SEC==='truyen'||SEC==='cu')lib();
 })();
 }
-</script></body></html>
+</script><button id="totop" aria-label="Lên đầu trang" title="Lên đầu trang">↑</button>
+<script>
+{const b=document.getElementById('totop');const upd=()=>b.classList.toggle('on',scrollY>700);addEventListener('scroll',upd,{passive:true});upd();
+b.addEventListener('click',()=>{if(typeof anchorEnd==='function')anchorEnd();scrollTo({top:0,behavior:'smooth'})});}
+</script>
+</body></html>
