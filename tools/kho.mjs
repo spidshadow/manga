@@ -61,6 +61,17 @@ async function getJSON(u) {
   }
   throw new Error('429');
 }
+// AniList (GraphQL, không cần khoá): dùng khi MangaDex không khớp. Giới hạn ~30 lượt/phút nên nghỉ 2,2 giây mỗi lượt.
+const ALQ = `query($s:String){Page(perPage:10){media(search:$s,type:MANGA){id idMal format popularity title{romaji english native} synonyms coverImage{extraLarge large}}}}`;
+async function alSearch(q) {
+  for (let t = 0; t < 3; t++) {
+    const r = await fetch('https://graphql.anilist.co', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': UA }, body: JSON.stringify({ query: ALQ, variables: { s: q } }) });
+    if (r.status === 429) { await sleep(+(r.headers.get('retry-after') || 30) * 1000); continue; }
+    if (!r.ok) throw new Error('AniList HTTP ' + r.status);
+    const j = await r.json(); return j.data?.Page?.media || [];
+  }
+  throw new Error('AniList 429');
+}
 async function save(url, file) {
   const r = await fetch(url, { headers: { 'User-Agent': UA } });
   if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -106,6 +117,20 @@ async function findCover(it) {
     }
   }
   if (cands.length) { const p = await pickMD(cands); if (p) return p; }
+  const al = [];
+  for (const q of names(it).slice(0, 3)) {
+    let list; try { list = await alSearch(q); } catch (e) { log.push(`bìa ${it.r}: ${e.message}`); break; }
+    await sleep(2200);
+    for (const m of list) {
+      const mains = [m.title?.romaji, m.title?.english, m.title?.native];
+      const all = [...mains, ...(m.synonyms || [])];
+      const img = m.coverImage?.extraLarge || m.coverImage?.large;
+      if (img && all.some(x => want.has(norm(x))) && !al.some(c => c.id === m.id))
+        al.push({ src: 'anilist', id: m.id, mal: m.idMal || 0, type: m.format, mem: m.popularity || 0, main: mains.some(x => want.has(norm(x))), name: m.title?.romaji || m.title?.english, url: img });
+    }
+    if (al.some(c => c.main)) break;
+  }
+  { const p = pickMAL(al.map(c => ({ ...c, mem: c.mem * 10 }))); if (p) return p; }
   const mal = [];
   for (const q of names(it).slice(0, 3)) {
     let j; try { j = await getJSON('https://api.jikan.moe/v4/manga?limit=10&q=' + encodeURIComponent(q)); } catch (e) { await sleep(1500); continue; }
@@ -126,12 +151,12 @@ for (const it of input) {
   if (Date.now() - T1 > COVER_MIN * 60e3) { log.push('bìa: hết giờ, lần sau làm tiếp'); break; }
   if (it.nocv || out.covers[it.r] || fs.existsSync(`covers/${it.r}.jpg`)) continue;
   // Đổi tên thì thử lại ngay, còn không thì chờ 10 ngày
-  const key = names(it).join('|');
+  const key = names(it).join('|') + '|al1'; // al1: đã thử cả AniList
   if (out.tk[it.r] === key && Date.now() - Date.parse(out.tried[it.r] || 0) < 10 * 864e5) continue;
   out.tried[it.r] = out.gen; out.tk[it.r] = key;
   try {
     const c = await findCover(it);
-    if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name }; nc++; }
+    if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name, ...(c.mal ? { mal: c.mal } : {}) }; nc++; }
     log.push(`bìa ${it.r} ${it.t}: ${c ? c.src + ' ' + c.name : 'không thấy'}`);
   } catch (e) { log.push(`bìa ${it.r} ${it.t}: lỗi ${e.message}`); }
 }

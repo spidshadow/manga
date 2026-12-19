@@ -66,24 +66,43 @@ for (let i = 0; i < md.length && Date.now() - T0 < BUDGET; i += 100) {
     out.m[r] = { id: String(c.id), md: m.id, g: gOf((a.tags || []).map(t => t.attributes?.name?.en)), sum: vi || en, lang: vi ? 'vi' : en ? 'en' : '', malid: +(a.links?.mal || 0) || 0 };
   }
 }
-// MAL: bộ tìm qua MAL, và bộ MangaDex có link MAL (lấy điểm, số chap, thể loại, mô tả nếu MangaDex thiếu)
-const mal = Object.entries(out.m).filter(([r, x]) => x.malid && x.mal === undefined)
-  .concat(todo.filter(([, c]) => c.src === 'myanimelist').map(([r, c]) => [r, { id: String(c.id), malid: +c.id, mal0: 1 }]));
-let nm = 0;
-for (const [r, x] of mal) {
-  if (Date.now() - T0 > BUDGET) { log.push('MAL: hết giờ, lần sau làm tiếp'); break; }
-  let j; try { j = await getJSON('https://api.jikan.moe/v4/manga/' + x.malid); } catch (e) { log.push(`MAL ${r}: ${e.message}`); await sleep(2000); continue; }
-  await sleep(1200);
-  const m = j.data || {}, g = gOf([...(m.genres || []), ...(m.themes || []), ...(m.demographics || [])].map(y => y.name));
-  const y = { ...x, mal: m.score || 0, tot: m.chapters || 0 };
-  delete y.mal0;
-  if (g) y.g = g;
-  if (!y.sum) { y.sum = clean(m.synopsis); y.lang = y.sum ? 'en' : ''; }
-  out.m[r] = y; nm++;
+// AniList thay Jikan (Jikan không vào được từ GitHub): lấy thể loại, mô tả, số chap cho bộ có link MAL hoặc bìa lấy từ AniList.
+const ALF = 'id idMal chapters genres tags{name rank} description(asHtml:false)';
+async function alBatch(field, ids) {
+  const q = `query($ids:[Int]){Page(perPage:50){media(${field}:$ids,type:MANGA){${ALF}}}}`;
+  for (let t = 0; t < 3; t++) {
+    const r = await fetch('https://graphql.anilist.co', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': UA }, body: JSON.stringify({ query: q, variables: { ids } }) });
+    if (r.status === 429) { await sleep(+(r.headers.get('retry-after') || 30) * 1000); continue; }
+    if (!r.ok) throw new Error('AniList HTTP ' + r.status);
+    return (await r.json()).data?.Page?.media || [];
+  }
+  throw new Error('AniList 429');
 }
+const alg = m => gOf([...(m.genres || []), ...(m.tags || []).filter(t => t.rank >= 60).map(t => t.name)]);
+const fill = (y, m) => { const g = alg(m); if (g && !y.g) y.g = g; if (!y.sum) { y.sum = clean(m.description); y.lang = y.sum ? 'en' : ''; } if (m.chapters) y.tot = m.chapters; return y; };
+let nm = 0;
+// 1) bìa lấy từ AniList
+const alc = todo.filter(([, c]) => c.src === 'anilist');
+for (let i = 0; i < alc.length && Date.now() - T0 < BUDGET; i += 50) {
+  const part = alc.slice(i, i + 50);
+  let list; try { list = await alBatch('id_in', part.map(([, c]) => +c.id)); } catch (e) { log.push('AniList lỗi ' + e.message); break; }
+  await sleep(2200);
+  const by = Object.fromEntries(list.map(m => [m.id, m]));
+  for (const [r, c] of part) { const m = by[+c.id]; if (!m) continue; out.m[r] = fill({ id: String(c.id), malid: m.idMal || 0, al: m.id, mal: 0 }, m); nm++; }
+}
+// 2) bộ MangaDex có link MAL mà chưa có số chap / thể loại / mô tả
+const need = Object.entries(out.m).filter(([, x]) => x.malid && x.al === undefined);
+for (let i = 0; i < need.length && Date.now() - T0 < BUDGET; i += 50) {
+  const part = need.slice(i, i + 50);
+  let list; try { list = await alBatch('idMal_in', part.map(([, x]) => x.malid)); } catch (e) { log.push('AniList lỗi ' + e.message); break; }
+  await sleep(2200);
+  const by = Object.fromEntries(list.map(m => [m.idMal, m]));
+  for (const [r, x] of part) { const m = by[x.malid]; out.m[r] = m ? fill({ ...x, al: m.id }, m) : { ...x, al: 0 }; if (m) nm++; }
+}
+if (Date.now() - T0 > BUDGET) log.push('AniList: hết giờ, lần sau làm tiếp');
 out.gen = new Date().toISOString();
 fs.writeFileSync('data/khometa.json', JSON.stringify(out));
 const all = Object.values(out.m);
-log.unshift(`${out.gen}: ${all.length} bộ có thông tin, ${all.filter(x => x.g).length} có thể loại, ${all.filter(x => x.lang === 'vi').length} mô tả tiếng Việt, ${all.filter(x => x.lang === 'en').length} tiếng Anh; MAL thêm ${nm}.`);
+log.unshift(`${out.gen}: ${all.length} bộ có thông tin, ${all.filter(x => x.g).length} có thể loại, ${all.filter(x => x.lang === 'vi').length} mô tả tiếng Việt, ${all.filter(x => x.lang === 'en').length} tiếng Anh; AniList thêm ${nm}.`);
 fs.writeFileSync('data/khometa-log.txt', log.join('\n') + '\n');
 console.log(log.slice(0, 20).join('\n'));
