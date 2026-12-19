@@ -896,12 +896,23 @@ function pump(){
 }
 function want(el){const n=+el.dataset.n;const all=[...$('#r-pages').children];for(let k=n;k<Math.min(n+4,all.length);k++)if(!all[k].dataset.st&&!queue.includes(all[k]))queue.push(all[k]);pump()}
 $('#r-pages').addEventListener('click',e=>{if(e.target.classList.contains('retry')){const el=e.target.closest('.pg');el.textContent='Đang tải…';queue.unshift(el);pump()}});
-function pdfId(c){if(c.pid)return c.pid;const m=String(c.pdf).match(/\/d\/([\w-]+)/)||String(c.pdf).match(/[?&]id=([\w-]+)/);return m&&m[1]}
+let PCOPY=lsGet('manga-pdf-copies',{})||{};
+function pdfId(c){const o=pdfId0(c);return o&&PCOPY[o]||o}
+function copyBtn(c,d){const o=pdfId0(c);if(!o||PCOPY[o])return '';return gas?`<br><button class="cpbtn" data-id="${esc(o)}" data-name="${esc(d.t+' - '+(c.name||'')).slice(0,180)}">Chép file này về Drive của bạn rồi đọc</button>`:'<br><small>Muốn chép file về Drive của bạn để đọc: bật Đồng bộ máy khác trước (dùng chung Apps Script).</small>'}
+document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.target.closest('.cpbtn');if(!b)return;
+  b.disabled=true;b.textContent='Đang chép vào Drive của bạn…';
+  try{const r=await fetch(gasUrl(),{method:'POST',body:JSON.stringify({copy:{id:b.dataset.id,name:b.dataset.name}})});const j=await r.json();
+    if(!j.ok)throw new Error(j.err||'Apps Script báo lỗi');
+    if(!j.data||!j.data.copy)throw new Error('Mã Apps Script của bạn là bản cũ, chưa có phần chép file. Dán lại mã sync/sync.gs mới rồi triển khai Phiên bản mới.');
+    PCOPY[b.dataset.id]=j.data.copy;lsSet('manga-pdf-copies',PCOPY);b.textContent='Đã chép, đang mở bản của bạn…';route();
+  }catch(e){b.disabled=false;b.textContent='Thử chép lại';const m=document.createElement('small');m.textContent=' '+((e&&e.message)||e)+(/makeCopy|quota|limit|cannot/i.test(String(e&&e.message))?' (file gốc đang hết lượt thì Drive có thể chặn cả bước chép, thử lại sau)':'');b.after(m)}
+});
+function pdfId0(c){if(c.pid)return c.pid;const m=String(c.pdf).match(/\/d\/([\w-]+)/)||String(c.pdf).match(/[?&]id=([\w-]+)/);return m&&m[1]}
 function showPdf(d,r,i,c,name,next,why){
   const id=pdfId(c);
   const s0=st(r);setS(r,{last:{i,name,pg:0},st:!s0.st||s0.st==='plan'||s0.st==='hold'?'reading':s0.st});
   $('#r-pgn').textContent='PDF';
-  $('#r-pages').innerHTML=(why?`<div class="pg"><div class="err">${esc(why)}</div></div>`:'')+(id?`<div class="pdfw"><iframe class="pdf" src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay" title="${esc(name)}"></iframe></div>`:`<div class="pg"><div class="err">Không tìm được file PDF của chap này.</div></div>`);
+  $('#r-pages').innerHTML=(why?`<div class="pg"><div class="err">${esc(why)}${copyBtn(c,d)}</div></div>`:'')+(id?`<div class="pdfw"><iframe class="pdf" src="https://drive.google.com/file/d/${encodeURIComponent(id)}/preview" allow="autoplay" title="${esc(name)}"></iframe></div>`:`<div class="pg"><div class="err">Không tìm được file PDF của chap này.</div></div>`);
   const markRead=()=>{const s=st(r);const k=ckey(c);setS(r,{read:{...(s.read||{}),[k]:1}})};
   $('#r-end').innerHTML=`<p id="e-note">Cuộn trong khung để đọc hết các trang. Đọc xong thì bấm nút bên dưới.</p>${id?`<p class="pdfhint">Khung báo <b>Không xem trước được tệp</b>? Drive chỉ cho xem trước file PDF dưới 100 MB, file lớn hơn hoặc bị lỗi thì phải <a href="https://drive.google.com/file/d/${encodeURIComponent(id)}/view" target="_blank" rel="noopener">mở trên Drive để tải về</a>.</p><details class="pdfhint"><summary>Khoá Drive API (để đọc PDF lớn ngay trên trang)</summary><p>Dán khoá vào đây. Khoá chỉ lưu trên máy và trình duyệt này, không gửi đi đâu khác ngoài Google.</p><input id="dk-in" type="password" autocomplete="off" placeholder="AIza..." style="width:100%;max-width:360px"> <button class="btn" onclick="saveDriveKey()">Lưu</button> <span id="dk-msg">${DRIVE_KEY?'Đã có khoá trên máy này.':''}</span></details>`:''}<button id="e-list">Danh sách chap</button>${next?`<button class="pri" id="e-next">Đã đọc, sang ${esc(shortName(next.c.name))}</button>`:`<button class="pri" id="e-done">Đã đọc chap này</button>`}`;
   $('#e-list').onclick=()=>location.hash='bo-'+r;
@@ -1303,7 +1314,7 @@ function refresh(){
   if(v==='lib'){if(SEC==='truyen'||SEC==='cu')lib();else if(!$('#'+SEC).contains(document.activeElement))secRender()}
   else if(v==='series'&&cur&&!$('#series').contains(document.activeElement)){panel(cur);if(CH[cur.r])renderChaps(cur)}
 }
-const VER='20261219c';
+const VER='20261219d';
 if(/github\.io$/.test(location.hostname))fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.v&&j.v!==VER){let k;try{k=sessionStorage.getItem('upd')}catch(e){}if(k===j.v)return;try{sessionStorage.setItem('upd',j.v)}catch(e){}location.replace(location.pathname+'?v='+j.v+location.hash)}}).catch(()=>{});
 addEventListener('hashchange',route);
 route();
