@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><pre id=o>...</pre><script>
+const o=document.getElementById('o'),L=s=>o.textContent+=s+'\n';
+const id='1889xFZZuBUumZen7fsjMDGEfw88K53MR';
+(async()=>{
+for(const [n,u,h] of [
+ ['size nokey',`https://www.googleapis.com/drive/v3/files/${id}?fields=size`,{}],
+ ['media range badkey',`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=AIzaBAD`,{Range:'bytes=0-99'}],
+ ['media range nokey',`https://www.googleapis.com/drive/v3/files/${id}?alt=media`,{Range:'bytes=0-99'}],
+]){try{const r=await fetch(u,{headers:h});L(n+': '+r.status+' '+(await r.text()).slice(0,160).replace(/\s+/g,' '))}catch(e){L(n+': FAIL '+e)}}
+L('done')})();
+</script>
