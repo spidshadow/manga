@@ -1,1 +1,1 @@
-2026-12-20T00:50:11.325Z: 933 bộ có thông tin, 916 có thể loại, 109 mô tả tiếng Việt, 802 tiếng Anh; AniList thêm 3.
+2026-12-20T01:23:06.269Z: 932 bộ có thông tin, 906 có thể loại, 113 mô tả tiếng Việt, 799 tiếng Anh; AniList thêm 0.
