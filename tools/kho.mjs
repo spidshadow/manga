@@ -134,6 +134,7 @@ async function muFind(it) {
 // Chỉ nhận khi tên trang (bỏ phần trong ngoặc) khớp đúng tên bộ và trang nói về truyện tranh.
 const COMIC = /comic|manga|manhua|manhwa|truyện tranh|graphic novel|bande dessinée|webtoon|lianhuanhua/i;
 async function wikiFind(it) {
+  if (it.nowiki) return null; // trang Wikipedia khớp tên nhưng không phải bộ này
   const want = new Set(names(it).map(norm));
   for (const lang of ['vi', 'en']) for (const q of names(it).slice(0, 3)) {
     const u = `https://${lang}.wikipedia.org/w/api.php?action=query&format=json&redirects=1&generator=search&gsrlimit=5&gsrsearch=${encodeURIComponent(q + (lang === 'vi' ? ' truyện tranh' : ' comic'))}`
