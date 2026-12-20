@@ -103,6 +103,33 @@ function pickMAL(cands) {
   c.sort((a, b) => b.mem - a.mem);
   return c[0].mem >= 1000 && c[0].mem >= 3 * (c[1].mem || 0) ? c[0] : null;
 }
+// MangaUpdates: tìm được cả theo tên tiếng Việt (mục Associated Names), cho ra tên gốc, bìa, thể loại, mô tả.
+async function muFind(it) {
+  const want = new Set(names(it).map(norm)), hits = [];
+  for (const q of names(it).slice(0, 3)) {
+    let j;
+    try {
+      const r = await fetch('https://api.mangaupdates.com/v1/series/search', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'User-Agent': UA }, body: JSON.stringify({ search: q, perpage: 10 }) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      j = await r.json();
+    } catch (e) { log.push(`mu ${it.r}: ${e.message}`); break; }
+    await sleep(1000);
+    for (const x of j.results || []) {
+      const m = x.record || {}, img = m.image?.url?.original;
+      if (!img || hits.some(h => h.id === m.series_id)) continue;
+      const main = want.has(norm(m.title));
+      if (main || want.has(norm(x.hit_title))) hits.push({ id: m.series_id, name: m.title, main, type: m.type || '', votes: m.rating_votes || 0, url: img, gen: (m.genres || []).map(g => g.genre) });
+    }
+    if (hits.some(h => h.main)) break;
+  }
+  let c = hits.filter(h => !/novel/i.test(h.type)); if (!c.length) return null;
+  const main = c.filter(h => h.main); if (main.length) c = main;
+  if (c.length > 1) { c.sort((a, b) => b.votes - a.votes); if (!(c[0].votes >= 20 && c[0].votes >= 3 * (c[1].votes || 0))) return null; }
+  const h = c[0];
+  let sumen = '';
+  try { const d = await (await fetch('https://api.mangaupdates.com/v1/series/' + h.id, { headers: { Accept: 'application/json', 'User-Agent': UA } })).json(); sumen = String(d.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 900); await sleep(1000); } catch (e) {}
+  return { src: 'mangaupdates', id: h.id, name: h.name, url: h.url, gen: h.gen, sumen };
+}
 // Wikipedia (tiếng Việt rồi tiếng Anh): cho truyện Việt, truyện Trung, comic Âu Mỹ mà MangaDex/AniList không có.
 // Chỉ nhận khi tên trang (bỏ phần trong ngoặc) khớp đúng tên bộ và trang nói về truyện tranh.
 const COMIC = /comic|manga|manhua|manhwa|truyện tranh|graphic novel|bande dessinée|webtoon|lianhuanhua/i;
@@ -131,7 +158,7 @@ async function wikiFind(it) {
   return null;
 }
 async function findCover(it, onlyNew) {
-  if (onlyNew) return wikiFind(it); // MangaDex và AniList đã thử với đúng tên này rồi
+  if (onlyNew) return (await muFind(it)) || wikiFind(it); // MangaDex và AniList đã thử với đúng tên này rồi
   const want = new Set(names(it).map(norm)), cands = [];
   for (const q of names(it).slice(0, 5)) {
     let j; try { j = await getJSON('https://api.mangadex.org/manga?limit=10&includes[]=cover_art&title=' + encodeURIComponent(q) + ['safe', 'suggestive', 'erotica'].map(x => '&contentRating[]=' + x).join('')); } catch (e) { continue; }
@@ -161,6 +188,7 @@ async function findCover(it, onlyNew) {
     if (al.some(c => c.main)) break;
   }
   { const p = pickMAL(al.map(c => ({ ...c, mem: c.mem * 10 }))); if (p) return p; }
+  { const u = await muFind(it); if (u) return u; }
   { const w = await wikiFind(it); if (w) return w; }
   const mal = [];
   for (const q of names(it).slice(0, 3)) {
@@ -182,13 +210,13 @@ for (const it of [...input, ...extra]) {
   if (Date.now() - T1 > COVER_MIN * 60e3) { log.push('bìa: hết giờ, lần sau làm tiếp'); break; }
   if (it.nocv || out.covers[it.r] || fs.existsSync(`covers/${it.r}.jpg`)) continue;
   // Đổi tên thì thử lại ngay, còn không thì chờ 10 ngày
-  const base = names(it).join('|'), key = base + '|al1|wk2'; // al1/wk2: đã thử cả AniList, Wikipedia
+  const base = names(it).join('|'), key = base + '|al1|mu1|wk2'; // đã thử cả AniList, MangaUpdates, Wikipedia
   const onlyNew = (out.tk[it.r] || '').startsWith(base + '|al1');
   if (out.tk[it.r] === key && Date.now() - Date.parse(out.tried[it.r] || 0) < 10 * 864e5) continue;
   out.tried[it.r] = out.gen; out.tk[it.r] = key;
   try {
     const c = await findCover(it, onlyNew);
-    if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name, ...(c.mal ? { mal: c.mal } : {}), ...(c.sum ? { sum: c.sum } : {}), ...(c.sumen ? { sumen: c.sumen } : {}) }; nc++; }
+    if (c) { await save(c.url, `covers/${it.r}.jpg`); out.covers[it.r] = { src: c.src, id: c.id, name: c.name, ...(c.mal ? { mal: c.mal } : {}), ...(c.sum ? { sum: c.sum } : {}), ...(c.sumen ? { sumen: c.sumen } : {}), ...(c.gen ? { gen: c.gen } : {}) }; nc++; }
     log.push(`bìa ${it.r} ${it.t}: ${c ? c.src + ' ' + c.name : 'không thấy'}`);
   } catch (e) { log.push(`bìa ${it.r} ${it.t}: lỗi ${e.message}`); }
 }

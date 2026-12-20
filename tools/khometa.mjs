@@ -67,9 +67,9 @@ for (let i = 0; i < md.length && Date.now() - T0 < BUDGET; i += 100) {
   }
 }
 // Bìa lấy từ Wikipedia: mô tả là đoạn mở đầu bài viết (tiếng Việt nếu là trang vi)
-for (const [r, c] of todo.filter(([, c]) => c.src === 'wikipedia')) {
+for (const [r, c] of todo.filter(([, c]) => c.src === 'wikipedia' || c.src === 'mangaupdates')) {
   const sum = c.sum || c.sumen || '';
-  out.m[r] = { id: String(c.id), g: '', sum, lang: c.sum ? 'vi' : sum ? 'en' : '', al: 0 };
+  out.m[r] = { id: String(c.id), g: gOf(c.gen || []), sum, lang: c.sum ? 'vi' : sum ? 'en' : '', al: 0 };
 }
 // AniList thay Jikan (Jikan không vào được từ GitHub): lấy thể loại, mô tả, số chap cho bộ có link MAL hoặc bìa lấy từ AniList.
 const ALF = 'id idMal chapters genres tags{name rank} description(asHtml:false)';
