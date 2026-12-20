@@ -1,4 +1,4 @@
-2026-12-19T22:41:50.700Z: quét 0 thư mục, thêm 0 bìa. Đã có 937/937 thư mục, 650 bìa.
+2026-12-19T23:37:40.711Z: quét 0 thư mục, thêm 24 bìa. Đã có 937/937 thư mục, 674 bìa.
 bìa 2004 1-00 AM - 1 Giờ Sáng: không thấy
 bìa 2020 Abase The Ace: không thấy
 bìa 2026 Ai Hơn Ai: không thấy
@@ -9,7 +9,7 @@ bìa 2044 Anh Hùng Ta Không Làm Lâu Lắm Rồi: không thấy
 bìa 2046 Anh Hùng, Quỷ Vương Và Phản Diện: không thấy
 bìa 2052 Ảo Long Vương: không thấy
 bìa 2059 Asterix: không thấy
-bìa 2061 Avatar: The Last Airbender: không thấy
+bìa 2061 Avatar: The Last Airbender: wikipedia Avatar: The Last Airbender (comics)
 bìa 2062 Ayoko: không thấy
 bìa 2063 Ẩn Số: không thấy
 bìa 2072 Bạn Gái Tôi Là Sát Thủ: không thấy
@@ -26,7 +26,7 @@ bìa 2158 Chung Cực Đấu La (Đấu La Đại Lục 4): không thấy
 bìa 2171 Con Gái Con Trai: không thấy
 bìa 2181 Cô Bé Mồ Côi: không thấy
 bìa 2183 Cô Gái Trung Hoa: không thấy
-bìa 2184 Cô Mèo Bàn Bên Và Cậu Bạn Nai Tơ: không thấy
+bìa 2184 Cô Mèo Bàn Bên Và Cậu Bạn Nai Tơ: wikipedia Cô mèo bàn bên và cậu bạn nai tơ
 bìa 2185 Cô Nàng Ngổ Ngáo: không thấy
 bìa 2186 Cô Nàng Sandwich: không thấy
 bìa 2187 Công Chúa Giả Mạo: không thấy
@@ -37,9 +37,9 @@ bìa 2204 Dangerous Female Teacher Ok: không thấy
 bìa 2211 Deserter: Junji Ito Story Collection: không thấy
 bìa 2216 Disney Stories: không thấy
 bìa 2219 Donald Và Bạn Hữu: không thấy
-bìa 2229 Dracula - Truyền Thuyết Về Ma Cà Rồng: không thấy
+bìa 2229 Dracula - Truyền Thuyết Về Ma Cà Rồng: wikipedia Dracula (Marvel Comics)
 bìa 2234 Dũng Sĩ Avan: không thấy
-bìa 2235 Dũng Sĩ Hesman: không thấy
+bìa 2235 Dũng Sĩ Hesman: wikipedia Dũng sĩ Hesman
 bìa 2240 Đại Đường Song Long Truyện - Twin of Brothers: không thấy
 bìa 2242 Đại Quân Phiệt: không thấy
 bìa 2243 Đại Thánh Vương: không thấy
@@ -57,8 +57,8 @@ bìa 2302 Giấc mơ vô địch: không thấy
 bìa 2323 Hành Trình Của Uduchi: không thấy
 bìa 2326 Hảo Đồ Nhi Hãy Tha Cho Vi Sư: không thấy
 bìa 2332 Hãy Đợi Đấy: không thấy
-bìa 2342 Herman: không thấy
-bìa 2347 Hiệp sĩ lợn: không thấy
+bìa 2342 Herman: wikipedia Herman (comic strip)
+bìa 2347 Hiệp sĩ lợn: wikipedia Hiệp sĩ Lợn
 bìa 2349 Hiệp Sĩ Phép Màu: không thấy
 bìa 2350 Himemosu no Notari Nikki: không thấy
 bìa 2356 Hỏa hồng niên đại hắc cốt đường: không thấy
@@ -77,9 +77,9 @@ bìa 2449 Lạc Vào Thời Chiến Quốc: không thấy
 bìa 2453 Lãng Tử: không thấy
 bìa 2456 Lâu Đài Bình Minh: không thấy
 bìa 2459 Lịch Sử Thế Giới Bằng Tranh (11 tập): không thấy
-bìa 2462 Long Thần Tướng: không thấy
+bìa 2462 Long Thần Tướng: wikipedia Long thần tướng
 bìa 2465 Lộc Đỉnh Ký: không thấy
-bìa 2469 Lucky Luke - Chàng Cao Bồi Miền Viễn Tây: không thấy
+bìa 2469 Lucky Luke - Chàng Cao Bồi Miền Viễn Tây: wikipedia Lucky Luke
 bìa 2472 Lữ Bố Truyền Kỳ: không thấy
 bìa 2473 Lữ Hân và Phi Lục: không thấy
 bìa 2476 Ma Vương - Maoh: không thấy
@@ -98,11 +98,11 @@ bìa 2550 Người Trong Giang Hồ: không thấy
 bìa 2556 Nhật nguyệt đồng thác: không thấy
 bìa 2559 Nhị Thập Tứ Hiếu 199x: không thấy
 bìa 2562 Nhỏ Con Trai: không thấy
-bìa 2567 Những Cuộc Phiêu Lưu Của Tintin: không thấy
+bìa 2567 Những Cuộc Phiêu Lưu Của Tintin: wikipedia Những cuộc phiêu lưu của Tintin
 bìa 2568 Những Đứa Con Của Gió: không thấy
 bìa 2570 Nine: không thấy
 bìa 2576 Ninja Quytaro: không thấy
-bìa 2577 No Longer Human: không thấy
+bìa 2577 No Longer Human: wikipedia No Longer Human (Ito manga)
 bìa 2581 Nụ Hôn Tử Thần: không thấy
 bìa 2582 Núi Khỉ: không thấy
 bìa 2593 Oumpah Pah-Anh Chàng Da Đỏ: không thấy
@@ -124,7 +124,7 @@ bìa 2651 SAMURAI SHODOWN AMAKUSA: không thấy
 bìa 2680 Siêu Nhân Loke: không thấy
 bìa 2682 Siêu Nhân Việt Nam: không thấy
 bìa 2683 Siêu Quậy Teppi: không thấy
-bìa 2685 SILENT HILL: không thấy
+bìa 2685 SILENT HILL: wikipedia Silent Hill (comics)
 bìa 2690 Soichi: Junji Ito Story Collection: không thấy
 bìa 2692 Song Hùng Kỳ Hiệp: không thấy
 bìa 2695 Sống Sót Trên Hoang Đảo: không thấy
@@ -132,7 +132,7 @@ bìa 2697 Sống Trong Ngôi Nhà Cấ: không thấy
 bìa 2698 Sơn Hải Nghịch Chiến: không thấy
 bìa 2710 Sự Trở Lại Của Anh Hùng Diệt Thế: không thấy
 bìa 2712 Ta Là Tà Đế: không thấy
-bìa 2714 Tam Quốc Diễn Nghĩa - Liên Hoàn Họa: không thấy
+bìa 2714 Tam Quốc Diễn Nghĩa - Liên Hoàn Họa: wikipedia Liên hoàn họa
 bìa 2716 Tasogare Otome x Amnesia: không thấy
 bìa 2717 Tầm Tần Ký - A Step into the Past: không thấy
 bìa 2718 Tân tác long hổ môn: không thấy
@@ -140,7 +140,7 @@ bìa 2719 Tân Teppi - Siêu Quậy Đánh Golf: không thấy
 bìa 2721 Tây Du Ký bản màu: không thấy
 bìa 2727 Thám Tử Eji: không thấy
 bìa 2730 Thám Tử Kindaichi R: không thấy
-bìa 2731 Thám Tử Loạn Trí - Ron Kamonohashi: không thấy
+bìa 2731 Thám Tử Loạn Trí - Ron Kamonohashi: wikipedia Ron Kamonohashi
 bìa 2734 Thám Tử Toma - Q.E.D. Chứng Minh Xong: không thấy
 bìa 2735 Thành Cát Tư Hãn: không thấy
 bìa 2739 Thần Binh Huyền Kỳ 3+3.5: không thấy
@@ -163,9 +163,9 @@ bìa 2790 Tiểu Hòa Thượng 12 Con Giáp: không thấy
 bìa 2797 Tinh Võ Môn - Hộ Pháp Thái Tử: không thấy
 bìa 2809 Tombs: Junji Ito Story Collection: không thấy
 bìa 2819 Tôi Đi Tìm Tôi - Thầy Giáo Vĩ Đại Onizuka - GTO: không thấy
-bìa 2824 Trace: không thấy
+bìa 2824 Trace: wikipedia Trace (manga)
 bìa 2831 Trở Lại Thời Kì Đồ Đá: không thấy
-bìa 2832 Trung Hoa Anh Hùng: không thấy
+bìa 2832 Trung Hoa Anh Hùng: wikipedia Trung Hoa Anh hùng
 bìa 2834 Truyen Thiên Thần Và Ác Quỷ: không thấy
 bìa 2837 Truyền Thuyết 100 Câu Chuyện Mà: không thấy
 bìa 2839 Trường Học Siêu Anh Hùng: không thấy
@@ -183,18 +183,32 @@ bìa 2856 U Minh ngụy tượng: không thấy
 bìa 2866 Vạn cổ thần đế: không thấy
 bìa 2873 Vịt hành có độc - Bài giảng của giáo sư Kamo về Kinh tế học con người: không thấy
 bìa 2876 Võ Sĩ Đạo Samurai: không thấy
-bìa 2877 Võ Thần: không thấy
+bìa 2877 Võ Thần: wikipedia Võ Thần
 bìa 2879 Vô Kiếm Tiểu Tử: không thấy
 bìa 2880 Vợ Chồng Trẻ Con: không thấy
 bìa 2881 Vợ Tôi Là Chủ Tịch Hội Học Sinh: không thấy
 bìa 2883 Vua Ăn Phá Án: không thấy
 bìa 2897 Vương Quốc Động Vật: không thấy
 bìa 2898 Vương Tử Takeru: không thấy
-bìa 2900 Warhammer 40,000 - Damnation Crusade: không thấy
+bìa 2900 Warhammer 40,000 - Damnation Crusade: wikipedia Damnation Crusade
 bìa 2906 Wind Breaker - Thiết Quyền Đường Phố: không thấy
 bìa 2910 X-Men Những Người Bạn Bí Ẩn: không thấy
-bìa 2911 Xì Trum - Les Schtroumpfs: không thấy
-bìa 2912 XIII - Mật Danh XIII: không thấy
+bìa 2911 Xì Trum - Les Schtroumpfs: wikipedia Xì Trum (truyện tranh)
+bìa 2912 XIII - Mật Danh XIII: wikipedia XIII (comics)
 bìa 2913 Xuân Thu Bá Đồ: không thấy
 bìa 2914 Ỷ Thiên Đồ Long Ký: không thấy
-bìa: hết giờ, lần sau làm tiếp
+bìa 2931 Yureka: Lost Saga: không thấy
+bìa 181 Tổng hợp kinh dị: không thấy
+bìa 1006 My Year: anilist Nannyeon
+bìa 1009 Guardians of the Louvre: wikipedia Guardians of the Louvre
+bìa 1010 Trời mùa hè: không thấy
+bìa 1014 Venezia: không thấy
+bìa 1015 L'art de Jiro Taniguchi: không thấy
+bìa 1022 Trạng Quỳnh: không thấy
+bìa 1023 Thần Đồng Đất Việt: wikipedia Thần đồng Đất Việt
+bìa 1024 Ô Long Viện: không thấy
+bìa 1047 The Legend of Zelda: không thấy
+bìa 1050 Megaman: anilist Rockman
+bìa 1052 Monster - Quái Vật: anilist MONSTER
+bìa 1053 Người Máy Siêu Đẳng: không thấy
+bìa 1056 Đội Quân Nhí Nhố: không thấy
