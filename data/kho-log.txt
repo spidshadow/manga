@@ -1,4 +1,4 @@
-2026-12-19T23:37:40.711Z: quét 0 thư mục, thêm 24 bìa. Đã có 937/937 thư mục, 674 bìa.
+2026-12-20T00:24:39.513Z: quét 0 thư mục, thêm 86 bìa. Đã có 937/937 thư mục, 736 bìa.
 bìa 2004 1-00 AM - 1 Giờ Sáng: không thấy
 bìa 2020 Abase The Ace: không thấy
 bìa 2026 Ai Hơn Ai: không thấy
@@ -7,208 +7,274 @@ bìa 2041 Anh Em Hồ Lô: không thấy
 bìa 2043 Anh Hùng Chết Yểu: không thấy
 bìa 2044 Anh Hùng Ta Không Làm Lâu Lắm Rồi: không thấy
 bìa 2046 Anh Hùng, Quỷ Vương Và Phản Diện: không thấy
+wiki 2052 vi: 429
+wiki 2052 en: 429
 bìa 2052 Ảo Long Vương: không thấy
+wiki 2059 vi: 429
+wiki 2059 en: 429
 bìa 2059 Asterix: không thấy
-bìa 2061 Avatar: The Last Airbender: wikipedia Avatar: The Last Airbender (comics)
+bìa 2061 Avatar: The Last Airbender: mangaupdates Avatar: The Last Airbender
 bìa 2062 Ayoko: không thấy
-bìa 2063 Ẩn Số: không thấy
+bìa 2063 Ẩn Số: mangaupdates Number
 bìa 2072 Bạn Gái Tôi Là Sát Thủ: không thấy
-bìa 2073 Bạn Gái Zombie Của Tôi: không thấy
+bìa 2073 Bạn Gái Zombie Của Tôi: mangaupdates My Girlfriend Is a Zombie
 bìa 2081 Bắc Du Ký: không thấy
 bìa 2099 Bleach Ichigo: không thấy
 bìa 2119 Cặp Đôi Địa Ngục: không thấy
-bìa 2124 Cậu Bé Đế Vương - Chân Mệnh Thiên Tử: không thấy
+bìa 2124 Cậu Bé Đế Vương - Chân Mệnh Thiên Tử: mangaupdates Destined Emperor
+wiki 2126 vi: 429
+wiki 2126 en: 429
 bìa 2126 Cậu Bé Ngoài Hành Tinh: không thấy
-bìa 2135 Chàng Dược Sư Sẽ Khiến Nàng Elf Được Hạnh Phúc: không thấy
-bìa 2145 Chiến Binh Origami (Origami Fighter): không thấy
+bìa 2135 Chàng Dược Sư Sẽ Khiến Nàng Elf Được Hạnh Phúc: mangaupdates Boroboro no Elf-san o Shiawase ni Suru Kusuriuri-san
+bìa 2145 Chiến Binh Origami (Origami Fighter): mangaupdates Zhezhi Zhanshi
 bìa 2152 Chú Bé Quyền Năng: không thấy
-bìa 2158 Chung Cực Đấu La (Đấu La Đại Lục 4): không thấy
-bìa 2171 Con Gái Con Trai: không thấy
+bìa 2158 Chung Cực Đấu La (Đấu La Đại Lục 4): mangaupdates Soul Land IV: Ultimate Fighting
+bìa 2171 Con Gái Con Trai: mangaupdates I Accept You
 bìa 2181 Cô Bé Mồ Côi: không thấy
-bìa 2183 Cô Gái Trung Hoa: không thấy
-bìa 2184 Cô Mèo Bàn Bên Và Cậu Bạn Nai Tơ: wikipedia Cô mèo bàn bên và cậu bạn nai tơ
-bìa 2185 Cô Nàng Ngổ Ngáo: không thấy
-bìa 2186 Cô Nàng Sandwich: không thấy
-bìa 2187 Công Chúa Giả Mạo: không thấy
+bìa 2183 Cô Gái Trung Hoa: mangaupdates Invincible Yeonbyeongeol
+bìa 2184 Cô Mèo Bàn Bên Và Cậu Bạn Nai Tơ: mangaupdates Tonari no Neko to Koi Shirazu
+bìa 2185 Cô Nàng Ngổ Ngáo: mangaupdates Power (Han Yu-Rang)
+bìa 2186 Cô Nàng Sandwich: mangaupdates Sandwich Girl
+bìa 2187 Công Chúa Giả Mạo: mangaupdates Princess of Setbacks
 bìa 2189 Cốt binh trở lại: không thấy
-bìa 2193 Cũng Vì Em: không thấy
+bìa 2193 Cũng Vì Em: mangaupdates For the Sake of Dulcinea
 bìa 2195 Cuốn Từ Điển Kỳ Bí: không thấy
 bìa 2204 Dangerous Female Teacher Ok: không thấy
-bìa 2211 Deserter: Junji Ito Story Collection: không thấy
+bìa 2211 Deserter: Junji Ito Story Collection: mangaupdates Dassouhei no Iru Ie
+wiki 2216 vi: 429
 bìa 2216 Disney Stories: không thấy
 bìa 2219 Donald Và Bạn Hữu: không thấy
-bìa 2229 Dracula - Truyền Thuyết Về Ma Cà Rồng: wikipedia Dracula (Marvel Comics)
+bìa 2229 Dracula - Truyền Thuyết Về Ma Cà Rồng: mangaupdates Dracula
 bìa 2234 Dũng Sĩ Avan: không thấy
-bìa 2235 Dũng Sĩ Hesman: wikipedia Dũng sĩ Hesman
+bìa 2235 Dũng Sĩ Hesman: mangaupdates Hero Hesman
+wiki 2240 en: 429
 bìa 2240 Đại Đường Song Long Truyện - Twin of Brothers: không thấy
+wiki 2242 vi: 429
+wiki 2242 en: 429
 bìa 2242 Đại Quân Phiệt: không thấy
-bìa 2243 Đại Thánh Vương: không thấy
+bìa 2243 Đại Thánh Vương: mangaupdates The Sage King
 bìa 2250 Đấu La Đại Lục Ngoại Truyện Đường Môn: không thấy
 bìa 2252 Đấu yếm thần: không thấy
 bìa 2258 Đọa Nhân - Jagaaaan: không thấy
+wiki 2260 vi: 429
+wiki 2260 en: 429
 bìa 2260 Đông Chu Liệt Quốc: không thấy
+wiki 2262 vi: 429
+wiki 2262 en: 429
 bìa 2262 Đông Phương Bất Bại: không thấy
-bìa 2269 Em Là Tất Cả: không thấy
-bìa 2279 Frankenstein: Junji Ito Story Collection: không thấy
+bìa 2269 Em Là Tất Cả: mangaupdates You Are My Everything
+bìa 2279 Frankenstein: Junji Ito Story Collection: mangaupdates Frankenstein (ITO Junji)
 bìa 2282 Fuku-Fuku Funya~nn: không thấy
 bìa 2285 Full one-shot của Fujiko F. Fujio: không thấy
-bìa 2296 GhostBlade: không thấy
+bìa 2296 GhostBlade: mangaupdates GhostBlade
 bìa 2302 Giấc mơ vô địch: không thấy
 bìa 2323 Hành Trình Của Uduchi: không thấy
-bìa 2326 Hảo Đồ Nhi Hãy Tha Cho Vi Sư: không thấy
+bìa 2326 Hảo Đồ Nhi Hãy Tha Cho Vi Sư: mangaupdates Please Spare Me! Apprentice!
+wiki 2332 vi: 429
+wiki 2332 en: 429
 bìa 2332 Hãy Đợi Đấy: không thấy
+wiki 2342 vi: 429
 bìa 2342 Herman: wikipedia Herman (comic strip)
 bìa 2347 Hiệp sĩ lợn: wikipedia Hiệp sĩ Lợn
 bìa 2349 Hiệp Sĩ Phép Màu: không thấy
 bìa 2350 Himemosu no Notari Nikki: không thấy
 bìa 2356 Hỏa hồng niên đại hắc cốt đường: không thấy
 bìa 2364 Học Giả Và Thợ Săn: không thấy
+wiki 2378 vi: 429
+wiki 2378 vi: 429
+wiki 2378 vi: 429
 bìa 2378 Hôm Nay - Tôi Hóa Kaiju: không thấy
 bìa 2380 Hùng Kiếm Khách Bureida - Comic Blader: không thấy
-bìa 2388 Ichigo: không thấy
+bìa 2388 Ichigo: mangaupdates Ichigo: Nito Monogatari
+wiki 2389 en: 429
 bìa 2389 Ido Ido: không thấy
+wiki 2391 vi: 429
+wiki 2391 en: 429
 bìa 2391 Ihon Series: không thấy
 bìa 2399 Ito Junji: không thấy
 bìa 2404 Jindo 1 &: không thấy
 bìa 2427 Kịch trường của Takemichi: không thấy
-bìa 2445 Kỷ nguyên kỳ lạ: không thấy
+bìa 2445 Kỷ nguyên kỳ lạ: mangaupdates Era of the Haunted
 bìa 2446 Kỷ Nguyên Siêu Anh Hùng: không thấy
 bìa 2449 Lạc Vào Thời Chiến Quốc: không thấy
-bìa 2453 Lãng Tử: không thấy
+bìa 2453 Lãng Tử: mangaupdates Lover Boy
+wiki 2456 vi: 429
+wiki 2456 en: 429
 bìa 2456 Lâu Đài Bình Minh: không thấy
+wiki 2459 vi: 429
 bìa 2459 Lịch Sử Thế Giới Bằng Tranh (11 tập): không thấy
-bìa 2462 Long Thần Tướng: wikipedia Long thần tướng
+bìa 2462 Long Thần Tướng: mangaupdates Holy Dragon Imperator
 bìa 2465 Lộc Đỉnh Ký: không thấy
 bìa 2469 Lucky Luke - Chàng Cao Bồi Miền Viễn Tây: wikipedia Lucky Luke
 bìa 2472 Lữ Bố Truyền Kỳ: không thấy
 bìa 2473 Lữ Hân và Phi Lục: không thấy
-bìa 2476 Ma Vương - Maoh: không thấy
-bìa 2487 Malisa: không thấy
+bìa 2476 Ma Vương - Maoh: mangaupdates Maoh
+bìa 2487 Malisa: mangaupdates First Love Malisa
+wiki 2492 vi: 429
+wiki 2492 en: 429
 bìa 2492 Mao sơn hậu duệ: không thấy
+wiki 2496 vi: 429
 bìa 2496 Marvel: không thấy
 bìa 2510 Mikio: không thấy
-bìa 2514 MIXiM: không thấy
+bìa 2514 MIXiM: mangaupdates MiXiM 11
 bìa 2519 Món Quà Của Thần: không thấy
 bìa 2530 Mười Tám La Hán Đấu Tôn Ngộ Không: không thấy
-bìa 2537 Nam Đình Cốc Vi - Cốc Vi Nam Đình: không thấy
+bìa 2537 Nam Đình Cốc Vi - Cốc Vi Nam Đình: mangaupdates Last Dynasty
 bìa 2543 Ngầu: không thấy
+wiki 2546 en: 429
 bìa 2546 Ngự Dùng Kim: không thấy
-bìa 2548 Người Đưa Thư Vô Hạn: không thấy
+bìa 2548 Người Đưa Thư Vô Hạn: mangaupdates Infinity Mailman
+wiki 2550 vi: 429
+wiki 2550 en: 429
 bìa 2550 Người Trong Giang Hồ: không thấy
 bìa 2556 Nhật nguyệt đồng thác: không thấy
 bìa 2559 Nhị Thập Tứ Hiếu 199x: không thấy
 bìa 2562 Nhỏ Con Trai: không thấy
 bìa 2567 Những Cuộc Phiêu Lưu Của Tintin: wikipedia Những cuộc phiêu lưu của Tintin
 bìa 2568 Những Đứa Con Của Gió: không thấy
-bìa 2570 Nine: không thấy
+bìa 2570 Nine: mangaupdates Nine
+wiki 2576 vi: 429
+wiki 2576 en: 429
 bìa 2576 Ninja Quytaro: không thấy
-bìa 2577 No Longer Human: wikipedia No Longer Human (Ito manga)
+bìa 2577 No Longer Human: mangaupdates Ningen Shikkaku
+wiki 2581 vi: 429
 bìa 2581 Nụ Hôn Tử Thần: không thấy
 bìa 2582 Núi Khỉ: không thấy
 bìa 2593 Oumpah Pah-Anh Chàng Da Đỏ: không thấy
-bìa 2594 Over Fence: không thấy
+bìa 2594 Over Fence: mangaupdates Asaoka Koukou Yakyuubu Nisshi - Over Fence
 bìa 2598 Ô Long Viện Siêu Buồn Cười: không thấy
-bìa 2599 Ô Long Viện - Tình Huynh Đệ: không thấy
-bìa 2603 Phi Thuyền Thời Gian: không thấy
+bìa 2599 Ô Long Viện - Tình Huynh Đệ: mangaupdates Wu Long Yuan
+bìa 2603 Phi Thuyền Thời Gian: mangaupdates TP Bon
 bìa 2605 Phòng 999: không thấy
+wiki 2609 en: 429
 bìa 2609 Plus +1: không thấy
+wiki 2613 vi: 429
 bìa 2613 Pokemon Pippi: không thấy
-bìa 2619 Quả Bóng Vàng: không thấy
+bìa 2619 Quả Bóng Vàng: mangaupdates Viva! Calcio
 bìa 2625 Quần Hiệp Truyện: không thấy
-bìa 2627 Rai - Võ Tướng Ngân Hà: không thấy
+bìa 2627 Rai - Võ Tướng Ngân Hà: mangaupdates Ginga Sengoku Gunyuuden Rai
 bìa 2629 RakuenStory SummerRain: không thấy
 bìa 2637 ReMonster: không thấy
 bìa 2647 Rurouni Kenshin Remake: không thấy
-bìa 2650 Samurai - Tu La Chi Thời: không thấy
+bìa 2650 Samurai - Tu La Chi Thời: mangaupdates Samurai
+wiki 2651 en: 429
 bìa 2651 SAMURAI SHODOWN AMAKUSA: không thấy
+wiki 2680 vi: 429
+wiki 2680 en: 429
 bìa 2680 Siêu Nhân Loke: không thấy
 bìa 2682 Siêu Nhân Việt Nam: không thấy
 bìa 2683 Siêu Quậy Teppi: không thấy
 bìa 2685 SILENT HILL: wikipedia Silent Hill (comics)
-bìa 2690 Soichi: Junji Ito Story Collection: không thấy
+bìa 2690 Soichi: Junji Ito Story Collection: mangaupdates Souichi no Katte na Noroi
 bìa 2692 Song Hùng Kỳ Hiệp: không thấy
 bìa 2695 Sống Sót Trên Hoang Đảo: không thấy
+wiki 2697 vi: 429
+wiki 2697 en: 429
 bìa 2697 Sống Trong Ngôi Nhà Cấ: không thấy
-bìa 2698 Sơn Hải Nghịch Chiến: không thấy
+bìa 2698 Sơn Hải Nghịch Chiến: mangaupdates Shan Hai Ni Zhan
+wiki 2710 vi: 429
 bìa 2710 Sự Trở Lại Của Anh Hùng Diệt Thế: không thấy
-bìa 2712 Ta Là Tà Đế: không thấy
+bìa 2712 Ta Là Tà Đế: mangaupdates Way to Be the Evil Emperor
 bìa 2714 Tam Quốc Diễn Nghĩa - Liên Hoàn Họa: wikipedia Liên hoàn họa
-bìa 2716 Tasogare Otome x Amnesia: không thấy
+bìa 2716 Tasogare Otome x Amnesia: mangaupdates Tasogare Otome × Amnesia
+wiki 2717 en: 429
 bìa 2717 Tầm Tần Ký - A Step into the Past: không thấy
+wiki 2718 vi: 429
+wiki 2718 en: 429
 bìa 2718 Tân tác long hổ môn: không thấy
-bìa 2719 Tân Teppi - Siêu Quậy Đánh Golf: không thấy
+bìa 2719 Tân Teppi - Siêu Quậy Đánh Golf: mangaupdates Ashita Tenki ni Naare
 bìa 2721 Tây Du Ký bản màu: không thấy
 bìa 2727 Thám Tử Eji: không thấy
-bìa 2730 Thám Tử Kindaichi R: không thấy
+bìa 2730 Thám Tử Kindaichi R: mangaupdates Kindaichi Shounen no Jikenbo R
 bìa 2731 Thám Tử Loạn Trí - Ron Kamonohashi: wikipedia Ron Kamonohashi
-bìa 2734 Thám Tử Toma - Q.E.D. Chứng Minh Xong: không thấy
+bìa 2734 Thám Tử Toma - Q.E.D. Chứng Minh Xong: mangaupdates Q.E.D. - Shoumei Shuuryou
+wiki 2735 vi: 429
+wiki 2735 en: 429
 bìa 2735 Thành Cát Tư Hãn: không thấy
 bìa 2739 Thần Binh Huyền Kỳ 3+3.5: không thấy
-bìa 2740 Thần Điêu Hiệp Lữ: không thấy
+bìa 2740 Thần Điêu Hiệp Lữ: mangaupdates Legendary Couple
 bìa 2741 Thần Đồng: không thấy
-bìa 2756 The Walking Dead: không thấy
+bìa 2756 The Walking Dead: wikipedia The Walking Dead (truyện tranh)
 bìa 2758 Thế giới hậu tận thế: không thấy
-bìa 2763 Thị trấn mèo: không thấy
+bìa 2763 Thị trấn mèo: mangaupdates Neko to Jii-chan
+wiki 2766 en: 429
 bìa 2766 Thích khách Tín Điều: không thấy
-bìa 2767 Thiên Địa Nam Nhi - Bất Tử Xử Nữ Thiên: không thấy
+bìa 2767 Thiên Địa Nam Nhi - Bất Tử Xử Nữ Thiên: mangaupdates Cold Blood Warm Heart
+wiki 2770 vi: 429
+wiki 2770 en: 429
 bìa 2770 Thiện Lương Tử Thần: không thấy
-bìa 2773 Thiết Tướng Tung Hoành: không thấy
-bìa 2774 Thoát Kiếp Hồ Ly: không thấy
+bìa 2773 Thiết Tướng Tung Hoành: mangaupdates Tie Jiang Zong Heng
+bìa 2774 Thoát Kiếp Hồ Ly: mangaupdates The Thousand-Year Fox's Operation-Human
 bìa 2783 Tí Quậy: không thấy
-bìa 2784 Tiên võ đế tôn: không thấy
-bìa 2786 Tiếng Hát Từ Trái Tim: không thấy
+bìa 2784 Tiên võ đế tôn: mangaupdates King of Martial Arts
+bìa 2786 Tiếng Hát Từ Trái Tim: mangaupdates Kokoro ga Sakebitagatteru n da.
 bìa 2788 Tiểu Đầu Bếp Cung Đình P2 RAW: không thấy
 bìa 2789 Tiểu Đầu Bếp Cung Đình P3 RAW: không thấy
 bìa 2790 Tiểu Hòa Thượng 12 Con Giáp: không thấy
-bìa 2797 Tinh Võ Môn - Hộ Pháp Thái Tử: không thấy
-bìa 2809 Tombs: Junji Ito Story Collection: không thấy
+bìa 2797 Tinh Võ Môn - Hộ Pháp Thái Tử: mangaupdates Fist of Fury
+bìa 2809 Tombs: Junji Ito Story Collection: mangaupdates Bohyou no Machi
+wiki 2819 vi: 429
+wiki 2819 en: 429
 bìa 2819 Tôi Đi Tìm Tôi - Thầy Giáo Vĩ Đại Onizuka - GTO: không thấy
-bìa 2824 Trace: wikipedia Trace (manga)
+bìa 2824 Trace: mangaupdates Trace
 bìa 2831 Trở Lại Thời Kì Đồ Đá: không thấy
-bìa 2832 Trung Hoa Anh Hùng: wikipedia Trung Hoa Anh hùng
+bìa 2832 Trung Hoa Anh Hùng: mangaupdates Chinese Hero: Tales of the Blood Sword
 bìa 2834 Truyen Thiên Thần Và Ác Quỷ: không thấy
 bìa 2837 Truyền Thuyết 100 Câu Chuyện Mà: không thấy
 bìa 2839 Trường Học Siêu Anh Hùng: không thấy
-bìa 2842 Tu Tiên Giả Đại Chiến Siêu Năng Lực: không thấy
+bìa 2842 Tu Tiên Giả Đại Chiến Siêu Năng Lực: mangaupdates Cultivator Against Hero Society
+wiki 2843 vi: 429
+wiki 2843 en: 429
 bìa 2843 Tuyển Tập Fujiko F. Fujio: không thấy
+wiki 2844 vi: 429
 bìa 2844 Tuyển Tập Hwang Mi-ri (6 bộ manhwa kinh điển 8x-9x): không thấy
 bìa 2845 Tuyển Tập Osamu Tezuka: không thấy
 bìa 2846 Tuyển Tập Chiba Tetsuya (Kinh Điển): không thấy
+wiki 2847 en: 429
 bìa 2847 Tuyển Tập Truyện Ngắn: không thấy
-bìa 2849 Tuyết Sơn Phi Hồ: không thấy
+bìa 2849 Tuyết Sơn Phi Hồ: mangaupdates Flying Fox of Snowy Mountain
+wiki 2851 vi: 429
+wiki 2851 en: 429
 bìa 2851 Tứ Đại Danh Tác Bằng Tranh: không thấy
-bìa 2853 Từ trong gian khó: không thấy
+bìa 2853 Từ trong gian khó: mangaupdates Dr. Noguchi - Shin Kaishaku no Noguchi Hideyo Monogatari
 bìa 2854 Tương Lai Mà Tôi Đã Nhìn Thấy: không thấy
 bìa 2856 U Minh ngụy tượng: không thấy
-bìa 2866 Vạn cổ thần đế: không thấy
+bìa 2866 Vạn cổ thần đế: mangaupdates Eternal God Emperor
 bìa 2873 Vịt hành có độc - Bài giảng của giáo sư Kamo về Kinh tế học con người: không thấy
+wiki 2876 vi: 429
+wiki 2876 en: 429
 bìa 2876 Võ Sĩ Đạo Samurai: không thấy
-bìa 2877 Võ Thần: wikipedia Võ Thần
+bìa 2877 Võ Thần: mangaupdates Warlord
+wiki 2879 vi: 429
 bìa 2879 Vô Kiếm Tiểu Tử: không thấy
-bìa 2880 Vợ Chồng Trẻ Con: không thấy
+bìa 2880 Vợ Chồng Trẻ Con: mangaupdates Nan Eomma Nun Appa
 bìa 2881 Vợ Tôi Là Chủ Tịch Hội Học Sinh: không thấy
-bìa 2883 Vua Ăn Phá Án: không thấy
+bìa 2883 Vua Ăn Phá Án: mangaupdates Kui Tan
 bìa 2897 Vương Quốc Động Vật: không thấy
-bìa 2898 Vương Tử Takeru: không thấy
+bìa 2898 Vương Tử Takeru: mangaupdates Haou Densetsu Takeru
 bìa 2900 Warhammer 40,000 - Damnation Crusade: wikipedia Damnation Crusade
-bìa 2906 Wind Breaker - Thiết Quyền Đường Phố: không thấy
+bìa 2906 Wind Breaker - Thiết Quyền Đường Phố: mangaupdates Wind Breaker
+wiki 2910 en: 429
 bìa 2910 X-Men Những Người Bạn Bí Ẩn: không thấy
+wiki 2911 vi: 429
 bìa 2911 Xì Trum - Les Schtroumpfs: wikipedia Xì Trum (truyện tranh)
 bìa 2912 XIII - Mật Danh XIII: wikipedia XIII (comics)
-bìa 2913 Xuân Thu Bá Đồ: không thấy
-bìa 2914 Ỷ Thiên Đồ Long Ký: không thấy
+bìa 2913 Xuân Thu Bá Đồ: mangaupdates Millenniums of Warring States
+bìa 2914 Ỷ Thiên Đồ Long Ký: mangaupdates The Heaven Sword and Dragon Saber
 bìa 2931 Yureka: Lost Saga: không thấy
 bìa 181 Tổng hợp kinh dị: không thấy
 bìa 1006 My Year: anilist Nannyeon
-bìa 1009 Guardians of the Louvre: wikipedia Guardians of the Louvre
+bìa 1009 Guardians of the Louvre: mangaupdates Sennen no Tsubasa, Hyakunen no Yume - Les Gardiens du Louvre
+wiki 1010 vi: 429
+wiki 1010 en: 429
 bìa 1010 Trời mùa hè: không thấy
 bìa 1014 Venezia: không thấy
 bìa 1015 L'art de Jiro Taniguchi: không thấy
 bìa 1022 Trạng Quỳnh: không thấy
 bìa 1023 Thần Đồng Đất Việt: wikipedia Thần đồng Đất Việt
-bìa 1024 Ô Long Viện: không thấy
+bìa 1024 Ô Long Viện: mangaupdates Wu Long Yuan
 bìa 1047 The Legend of Zelda: không thấy
 bìa 1050 Megaman: anilist Rockman
 bìa 1052 Monster - Quái Vật: anilist MONSTER
 bìa 1053 Người Máy Siêu Đẳng: không thấy
-bìa 1056 Đội Quân Nhí Nhố: không thấy
+bìa 1056 Đội Quân Nhí Nhố: mangaupdates Kung Fu Komang
