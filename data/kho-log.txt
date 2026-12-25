@@ -1,2 +1,26 @@
-2026-12-24T22:39:37.256Z: quét 0 thư mục, thêm 0 bìa. Đã có 937/937 thư mục, 735 bìa.
-
+2026-12-25T22:41:16.708Z: quét 25 thư mục, thêm 0 bìa. Đã có 937/937 thư mục, 735 bìa.
+drive 2083 Bậc Thầy Thiết Kế Điền Trang - The Greatest Estate Developer: 3 mục
+drive 2101 Blue Lock - Tiền Đạo Số 1: 2 mục
+drive 2143 Chiếc Hộp Xanh - Blue Box: 3 mục
+drive 2173 Thám Tử Lừng Danh Conan - Detective Conan: 1 mục
+drive 2174 Thám Tử Lừng Danh Conan (Bộ Đặc Biệt): 1 mục
+drive 2175 Thám Tử Lừng Danh Conan (Tập Đặc Biệt): 0 mục
+drive 2202 Dandadan - Thế Lực Siêu Nhiên: 3 mục
+drive 2236 Dược Sư Tự Sự - Kusuriya no Hitorigoto: 5 mục
+drive 2239 Đại Chiến Nhân Thần - Shuumatsu no Valkyrie: 2 mục
+drive 2244 Đạo Làm Chồng Đảm - Gokushufudou: 3 mục
+drive 2288 Gachiakuta - Chiến Binh Bãi Rác: 2 mục
+drive 2297 Gia Đình Điệp Viên - Spy x Family: 2 mục
+drive 2360 Hoa Thơm Kiêu Hãnh - Kaoru Hana wa Rin to Saku: 3 mục
+drive 2381 Hunter X Hunter: 4 mục
+drive 2382 Huyết Quỷ Đào Nguyên - Tougen Anki: 2 mục
+drive 2409 Kagurabachi - Kiếm Thuật Huyết Chiến: 2 mục
+drive 2588 One Piece - Đảo Hải Tặc: 5 mục
+drive 2589 One-Punch Man - Đấm Phát Chết Luôn: 4 mục
+drive 2602 Pháp Sư Tiễn Táng - Sousou no Frieren: 3 mục
+drive 2655 Sát Thủ Về Vườn - Sakamoto Days: 3 mục
+drive 2663 Shangri-La Frontier - Thợ Săn Game Rác: 3 mục
+drive 2732 Thám Tử Lừng Danh Conan: 11 mục
+drive 2852 Tứ Kỵ Sĩ Khải Huyền - Four Knights of the Apocalypse (Hậu Truyện Thất Hình Đại Tội): 2 mục
+drive 2868 Văn Hào Lưu Lạc - Bungou Stray Dogs: 2 mục
+drive 2906 Wind Breaker - Thiết Quyền Đường Phố: 3 mục
