@@ -4,7 +4,7 @@
 5 Akagi: có trên MangaDex, chưa có tiếng Việt
 6 Tobaku Haouden Zero: có trên MangaDex, chưa có tiếng Việt
 7 Liar Game: có cờ tiếng Việt nhưng 0 chap đọc được
-8 Usogui: có trên MangaDex, chưa có tiếng Việt
+8 Usogui: tiếng Việt 1 chap (a07320a4-afcd-413a-a451-d69a448d0c28)
 9 One Outs: có trên MangaDex, chưa có tiếng Việt
 10 Gamble Fish: tiếng Việt 168 chap (2cf55b94-1793-41c2-8a0c-97a0c7e81eae)
 11 Talentless Nana: có trên MangaDex, chưa có tiếng Việt
@@ -253,7 +253,7 @@
 1051 Mixim 11: có trên MangaDex, chưa có tiếng Việt
 1052 Monster: không khớp
 1053 Người Máy Siêu Đẳng: không khớp
-1054 Pokemon Đặc Biệt: có trên MangaDex, chưa có tiếng Việt
+1054 Pokemon Đặc Biệt: tiếng Việt 2 chap (47e5c76d-1420-4bfa-a973-90524c9d6f13)
 1055 Ớt Bảy Màu: tiếng Việt 109 chap (92034046-01cd-4995-a54d-634da0d9257f)
 1056 Đội quân nhí nhố: không khớp
 1057 Hoa Nắng: tiếng Việt 26 chap (e8f0649a-4807-42b7-9df6-990f52ee3854)
