@@ -1,1 +1,1 @@
-2027-01-01T06:30:56.961Z: 937 bộ có thông tin, 911 có thể loại, 114 mô tả tiếng Việt, 803 tiếng Anh; AniList thêm 4.
+2027-01-02T02:36:07.271Z: 937 bộ có thông tin, 911 có thể loại, 114 mô tả tiếng Việt, 803 tiếng Anh; AniList thêm 0.
